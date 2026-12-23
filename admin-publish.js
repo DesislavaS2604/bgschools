@@ -1,0 +1,224 @@
+/* Вход и публикуване на съдържанието през GitHub.
+   Ключът се пази само в браузъра на редактора и се изпраща единствено към api.github.com. */
+const GITHUB_API="https://api.github.com";
+const TOKEN_KEY="bsa_admin_token";
+const REPO_KEY="bsa_admin_repo";
+const CONTENT_FILE="content.js";
+const CONTENT_HEAD="/* Публикувано съдържание. Този файл се обновява автоматично от панела за редакция. */\nwindow.BSA_PUBLISHED=";
+let session=null;
+
+function isLocalCopy(){
+  return location.protocol==="file:"||["localhost","127.0.0.1"].includes(location.hostname);
+}
+function guessRepo(){
+  const saved=localStorage.getItem(REPO_KEY);
+  if(saved) return saved;
+  const match=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  if(!match) return "";
+  const parts=location.pathname.split("/").filter(Boolean);
+  return parts.length>1?`${match[1]}/${parts[0]}`:`${match[1]}/${match[1]}.github.io`;
+}
+async function github(path,{token=session.token,method="GET",body,raw=false}={}){
+  let response;
+  try{
+    response=await fetch(GITHUB_API+path,{
+      method,
+      cache:"no-store",
+      headers:{
+        Accept:raw?"application/vnd.github.raw+json":"application/vnd.github+json",
+        Authorization:`Bearer ${token}`,
+        "X-GitHub-Api-Version":"2022-11-28"
+      },
+      body:body?JSON.stringify(body):undefined
+    });
+  }catch(error){
+    throw new Error("Няма връзка с GitHub. Проверете интернета и опитайте пак.");
+  }
+  if(!response.ok){
+    const messages={
+      401:"Ключът не е валиден или е изтекъл.",
+      403:"Ключът няма право да променя този сайт.",
+      404:"Хранилището не е намерено или ключът няма достъп до него.",
+      409:"Сайтът беше променен междувременно. Опитайте пак.",
+      422:"Сайтът беше променен междувременно. Опитайте пак."
+    };
+    const error=new Error(messages[response.status]||`GitHub отговори с грешка ${response.status}.`);
+    error.status=response.status;
+    throw error;
+  }
+  return raw?response.text():response.json();
+}
+function parseContentFile(text){
+  const start=text.indexOf("window.BSA_PUBLISHED=");
+  if(start<0) throw new Error("Файлът със съдържанието е повреден.");
+  return JSON.parse(text.slice(start+"window.BSA_PUBLISHED=".length).trim().replace(/;$/,""));
+}
+async function fetchPublished(ref){
+  try{
+    return parseContentFile(await github(`/repos/${session.repo}/contents/${CONTENT_FILE}?ref=${encodeURIComponent(ref)}`,{raw:true}));
+  }catch(error){
+    if(error.status===404) return null;
+    throw error;
+  }
+}
+async function login(repo,token){
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error("Напишете хранилището така: потребител/хранилище.");
+  const info=await github(`/repos/${repo}`,{token});
+  if(!info.permissions?.push) throw new Error("Ключът няма право да променя този сайт.");
+  return {repo:info.full_name,token,branch:info.default_branch};
+}
+
+/* Качените снимки стават отделни файлове, а в съдържанието остава само пътят до тях. */
+function extractImages(data){
+  const files=new Map();
+  const extensions={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","image/svg+xml":"svg"};
+  const stamp=Date.now().toString(36);
+  const walk=value=>{
+    if(typeof value==="string"){
+      const match=value.match(/^data:([^;,]+);base64,(.+)$/s);
+      if(!match||!extensions[match[1]]) return value;
+      if(!files.has(value)) files.set(value,{path:`assets/uploads/${stamp}-${files.size+1}.${extensions[match[1]]}`,base64:match[2]});
+      return files.get(value).path;
+    }
+    if(Array.isArray(value)) return value.map(walk);
+    if(value&&typeof value==="object") return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,walk(item)]));
+    return value;
+  };
+  return {content:walk(data),files:[...files.values()]};
+}
+async function publish(){
+  const base=`/repos/${session.repo}/git`;
+  const head=(await github(`${base}/ref/heads/${session.branch}`)).object.sha;
+  const live=await fetchPublished(head);
+  if((live?.revision||"")!==(adminData.revision||"")&&
+    !confirm("Някой друг е публикувал промени, след като сте започнали. Ако продължите, неговите промени ще бъдат заменени. Да продължа ли?")) return false;
+
+  const {content,files}=extractImages(adminData);
+  content.revision=new Date().toISOString();
+  const tree=[];
+  for(const file of files){
+    const blob=await github(`${base}/blobs`,{method:"POST",body:{content:file.base64,encoding:"base64"}});
+    tree.push({path:file.path,mode:"100644",type:"blob",sha:blob.sha});
+  }
+  tree.push({path:CONTENT_FILE,mode:"100644",type:"blob",content:`${CONTENT_HEAD}${JSON.stringify(content,null,1)};\n`});
+  const parent=await github(`${base}/commits/${head}`);
+  const newTree=await github(`${base}/trees`,{method:"POST",body:{base_tree:parent.tree.sha,tree}});
+  const commit=await github(`${base}/commits`,{method:"POST",body:{message:"Обновено съдържание от панела",tree:newTree.sha,parents:[head]}});
+  await github(`${base}/refs/heads/${session.branch}`,{method:"PATCH",body:{sha:commit.sha,force:false}});
+  adminData=content;
+  draftOverflow=false;
+  localStorage.removeItem(DRAFT_KEY);
+  return true;
+}
+
+function refreshPublishBar(){
+  const draft=hasDraft()||draftOverflow;
+  document.getElementById("publishTitle").textContent=draft?"Имате непубликувани промени":"Всичко е публикувано";
+  document.getElementById("publishText").textContent=!session
+    ?"Пробен режим: промените се виждат само на този компютър. За да ги видят всички, влезте с ключ."
+    :draft?"Посетителите ще ги видят, след като натиснете „Публикувай“.":"Посетителите виждат последната версия.";
+  if(!session&&!draft) document.getElementById("publishTitle").textContent="Няма направени промени";
+  document.getElementById("publishButton").hidden=!session;
+  document.getElementById("publishButton").disabled=!draft;
+  document.getElementById("resetData").disabled=!draft;
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const byId=id=>document.getElementById(id);
+  const status=byId("loginStatus");
+
+  function open(published){
+    byId("adminLogin").hidden=true;
+    byId("adminWorkspace").hidden=false;
+    startAdmin(normalizeData(readStoredJson(DRAFT_KEY)||published));
+    byId("importLegacy").hidden=!localStorage.getItem(LEGACY_KEY);
+    refreshPublishBar();
+  }
+  async function enter(repo,token,remember){
+    byId("loginSubmit").disabled=true;
+    status.textContent="Проверявам...";
+    try{
+      session=await login(repo,token);
+      const published=await fetchPublished(session.branch);
+      localStorage.setItem(REPO_KEY,session.repo);
+      (remember?localStorage:sessionStorage).setItem(TOKEN_KEY,token);
+      status.textContent="";
+      open(published);
+    }catch(error){
+      session=null;
+      if(error.status===401){ localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); }
+      status.textContent=error.message;
+    }finally{
+      byId("loginSubmit").disabled=false;
+    }
+  }
+  function replaceContent(source,message){
+    const revision=adminData.revision;
+    const next=normalizeData(source);
+    if(revision) next.revision=revision; else delete next.revision;
+    try{
+      saveData(next);
+    }catch(error){
+      showToast("Копието е твърде голямо за този браузър.");
+      return;
+    }
+    alert(message);
+    location.reload();
+  }
+
+  byId("loginRepo").value=guessRepo();
+  byId("loginLocal").hidden=!isLocalCopy();
+  byId("loginLocal").addEventListener("click",()=>open(window.BSA_PUBLISHED));
+  byId("adminLoginForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    enter(byId("loginRepo").value.trim(),byId("loginToken").value.trim(),byId("loginRemember").checked);
+  });
+  byId("logoutButton").addEventListener("click",()=>{
+    localStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(TOKEN_KEY);
+    location.reload();
+  });
+  byId("publishButton").addEventListener("click",async event=>{
+    const button=event.currentTarget;
+    button.disabled=true;
+    button.textContent="Публикувам...";
+    try{
+      if(await publish()) showToast("Публикувано. Сайтът се обновява до няколко минути.");
+    }catch(error){
+      showToast(error.message);
+    }
+    button.textContent="Публикувай";
+    refreshPublishBar();
+    renderAdminLists();
+  });
+  byId("resetData").addEventListener("click",()=>{
+    if(!confirm("Да изтрия ли промените, които още не са публикувани?")) return;
+    localStorage.removeItem(DRAFT_KEY);
+    location.reload();
+  });
+  byId("exportData").addEventListener("click",()=>{
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(adminData,null,1)],{type:"application/json"}));
+    link.download=`sadarzhanie-${new Date().toISOString().slice(0,10)}.json`;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  });
+  byId("importData").addEventListener("click",()=>byId("importFile").click());
+  byId("importFile").addEventListener("change",async event=>{
+    const file=event.target.files[0];
+    event.target.value="";
+    if(!file) return;
+    let data=null;
+    try{ data=JSON.parse(await file.text()); }catch(error){ data=null; }
+    if(!data?.settings||!Array.isArray(data.news)) return showToast("Това не е копие от панела.");
+    if(confirm("Копието ще замени съдържанието в панела. Да продължа ли?")) replaceContent(data,"Копието е заредено като чернова.");
+  });
+  byId("importLegacy").addEventListener("click",()=>{
+    const data=readStoredJson(LEGACY_KEY);
+    if(!data) return showToast("Няма запазени промени от старата версия.");
+    if(confirm("Съдържанието от старата версия ще замени това в панела. Да продължа ли?")) replaceContent(data,"Промените са заредени като чернова.");
+  });
+
+  const token=sessionStorage.getItem(TOKEN_KEY)||localStorage.getItem(TOKEN_KEY);
+  if(token&&guessRepo()) enter(guessRepo(),token,Boolean(localStorage.getItem(TOKEN_KEY)));
+});

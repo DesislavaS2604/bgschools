@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Безплатно образователно съдържание за българските училища и общности в чужбина.">
+  <meta name="theme-color" content="#fafdff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dairy.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mobile.css">
+  <title>В помощ на българските училища в чужбина</title>
+
+  
+</head>
+<body data-page="start">
+  <div id="site-header"></div>
+  <main>
+    <section class="st-hero" id="homeHero">
+      <video class="st-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="assets/videos/6035647_Portrait_Children_1280x720.mp4" type="video/mp4">
+      </video>
+      <div class="st-writing" id="heroWritingStage" aria-hidden="true"><span id="heroScriptTyping"></span></div>
+      <div class="st-wrap st-hero-grid">
+        <div class="st-copy">
+          <span class="st-script" id="heroScriptStatic" data-i18n="freeSchools">Безплатно съдържание за българските училища зад граница</span>
+          <h1 id="heroTitle"></h1>
+          <p id="heroText"></p>
+          <div class="st-actions">
+            <a class="btn btn-primary" id="heroButton" href="resources.html">Разгледай ресурсите</a>
+            <a class="btn st-btn-ghost" href="partners.html">Нашите партньори</a>
+          </div>
+        </div>
+        <div class="st-slider" id="newsSlider" aria-label="Водещи новини"></div>
+      </div>
+    </section>
+
+    <section class="st-explore">
+      <div class="st-wrap">
+        <h2 data-i18n="quickText">Основни секции на платформата</h2>
+        <div class="st-mosaic">
+          <a class="st-tile st-resources" href="resources.html">
+            <div><h3>Ресурси</h3><p>Безплатни учебни материали за работа в клас и у дома.</p></div>
+            <div class="st-sheets" aria-hidden="true">
+              <img src="assets/images/resources/balgarski-tradicii-praznici.jpg" alt="" loading="lazy">
+              <img src="assets/images/resources/raboten-list-bulgaria-europe.jpg" alt="" loading="lazy">
+              <img src="assets/images/resources/balgarski-vazrozhdentsi.jpg" alt="" loading="lazy">
+            </div>
+          </a>
+          <a class="st-tile st-photo" href="projects.html">
+            <img src="assets/images/news/burgos-ishirkov-03.jpg" alt="" loading="lazy">
+            <div><h3>Реализирани проекти</h3><p>Успешни образователни, културни и дигитални инициативи.</p></div>
+          </a>
+          <a class="st-tile st-products" href="products.html">
+            <div><h3>Продукти</h3><p>Книги и учебни помагала, създадени от нашия екип.</p></div>
+            <span class="product-status">Очаквайте</span>
+          </a>
+          <a class="st-tile st-photo" href="gallery.html">
+            <img src="assets/images/news/ishirkov-cyprus-04.jpg" alt="" loading="lazy">
+            <div><h3>Галерия</h3><p>Снимки и видео от събития, инициативи и училищен живот.</p></div>
+          </a>
+        </div>
+        <nav class="st-index">
+          <a href="news.html"><strong>Новини</strong><span>Актуална информация, инициативи и важни съобщения.</span></a>
+          <a href="partners.html"><strong>Партньори</strong><span>Училищата и организациите, с които работим.</span></a>
+          <a href="parents.html"><strong>За родители</strong><span>Мнения, идеи и полезна информация за семействата.</span></a>
+          <a href="about.html"><strong>За нас</strong><span>Нашите цели, екип и основните насоки на платформата.</span></a>
+          <a href="contacts.html"><strong>Контакти</strong><span>Връзка с екипа за партньорства, ресурси и предложения.</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="st-facts"><div class="st-wrap" id="homeFacts"></div></section>
+
+    <section class="st-news">
+      <div class="st-wrap">
+        <div class="st-head">
+          <h2 data-i18n="latest">Последни новини</h2>
+          <a class="card-link" href="news.html?view=all"><span data-i18n="allNews">Всички новини</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="st-news-grid" id="latestNews"></div>
+      </div>
+    </section>
+
+    <section class="st-subscribe">
+      <div class="st-wrap">
+        <div>
+          <h2 data-i18n="newsletter">Абониране за новости</h2>
+          <p>Оставете имейл и ще ви пишем, когато има нови материали и събития.</p>
+        </div>
+        <form id="newsletterForm">
+          <input name="email" type="email" required autocomplete="email" aria-label="Имейл" data-placeholder-i18n="emailPlaceholder" placeholder="Вашият имейл">
+          <button class="btn" type="submit" data-i18n="subscribe">Абонирай ме</button>
+          <p class="form-status" id="newsletterStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n-content.js"></script>
+
+  <script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Безплатно образователно съдържание за българските училища и общности в чужбина.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dairy.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mobile.css">
+
+  <title>Контакти | В помощ на българските училища в чужбина</title>
+</head>
+<body data-page="contacts">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero"><div class="container"><div class="page-hero-box"><span class="eyebrow">Връзка с нас</span><h1>Контакти</h1><p>За предложения, партньорства, материали, училищни профили и идеи за развитие на платформата.</p></div></div></section>
+    <section class="section"><div class="container contact-grid">
+      <article class="card" id="contact-info">
+        <h2>Контактна информация</h2>
+        <p>Пишете ни по всяко време. Ще се радваме да чуем от вас.</p>
+        <div style="margin-top:24px;display:grid;gap:14px">
+          <div><strong>Имейл</strong><br><a id="contactInfoEmail" class="contact-info-value" href="mailto:bulgarianschoolsabroad@gmail.com">bulgarianschoolsabroad@gmail.com</a></div>
+          <div id="contactPhoneRow" hidden><strong>Телефон</strong><br><a id="contactInfoPhone" class="contact-info-value" href="#"></a></div>
+          <div id="contactSocialRow" hidden><strong>Социални мрежи</strong><br><span class="contact-social-row"><a id="contactInfoFacebook" href="#">Facebook</a><a id="contactInfoInstagram" href="#">Instagram</a></span></div>
+        </div>
+      </article>
+      <article class="card form-card" id="contact-form">
+        <h2>Изпратете съобщение</h2>
+        <form id="contactForm">
+          <div class="form-group"><label for="contactName">Име</label><input class="form-control" id="contactName" name="Име" autocomplete="name" maxlength="120" required></div>
+          <div class="form-group"><label for="contactEmail">Имейл</label><input class="form-control" id="contactEmail" name="email" type="email" autocomplete="email" required></div>
+          <div class="form-group"><label for="contactSubject">Тема</label><input class="form-control" id="contactSubject" name="Тема" maxlength="160" required></div>
+          <div class="form-group"><label for="contactMessage">Съобщение</label><textarea class="form-control" id="contactMessage" name="Съобщение" maxlength="5000" required></textarea></div>
+          <button class="btn btn-primary" type="submit">Изпрати</button>
+          <p class="form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+          <p class="form-note"><span>Съобщението се доставя чрез услугата FormSubmit. Може да ни пишете и направо на</span> <a id="contactFormEmail" href="mailto:bulgarianschoolsabroad@gmail.com">bulgarianschoolsabroad@gmail.com</a></p>
+        </form>
+      </article>
+    </div></section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n-content.js"></script>
+
+  <script src="content-pages.js"></script>
+</body>
+</html>

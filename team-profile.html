@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Професионално портфолио на член от екипа.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dairy.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mobile.css">
+  <title>Портфолио | Български училища по света</title>
+</head>
+<body data-page="team-profile">
+  <div id="site-header"></div>
+  <main id="profilePage">
+    <section class="section">
+      <div class="container">
+        <div class="card empty-state">Зареждане на профила…</div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <div class="publications-modal" id="publicationsModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="publicationsModalTitle">
+    <div class="publications-modal-dialog">
+      <button class="publications-modal-close" id="closePublicationsModal" type="button" aria-label="Затвори списъка">×</button>
+      <span class="kicker">Научна дейност</span>
+      <h2 id="publicationsModalTitle">Списък на публикациите</h2>
+      <div class="publications-modal-content" id="publicationsModalContent"></div>
+    </div>
+  </div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n-content.js"></script>
+  <script src="team-profile.js"></script>
+</body>
+</html>

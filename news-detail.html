@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Подробна новина от платформата в помощ на българските училища в чужбина.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dairy.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mobile.css">
+  <title>Новина | В помощ на българските училища в чужбина</title>
+</head>
+<body data-page="news-detail">
+  <div id="site-header"></div>
+  <main id="newsDetailPage">
+    <section class="section">
+      <div class="container">
+        <div class="card empty-state">Зареждане на новината…</div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <div class="news-lightbox" id="newsLightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Увеличено изображение">
+    <button class="news-lightbox-close" id="newsLightboxClose" type="button" aria-label="Затвори">×</button>
+    <button class="news-lightbox-arrow news-lightbox-prev" id="newsLightboxPrev" type="button" aria-label="Предишно изображение">←</button>
+    <figure class="news-lightbox-stage">
+      <img id="newsLightboxImage" src="" alt="">
+      <figcaption id="newsLightboxCaption"></figcaption>
+    </figure>
+    <button class="news-lightbox-arrow news-lightbox-next" id="newsLightboxNext" type="button" aria-label="Следващо изображение">→</button>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n-content.js"></script>
+  <script src="news-detail.js"></script>
+</body>
+</html>

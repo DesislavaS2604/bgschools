@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Мнения, идеи и полезна информация за родителите в българските училища в чужбина.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dairy.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mobile.css">
+  <title>За родители | В помощ на българските училища в чужбина</title>
+</head>
+<body data-page="parents">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero parents-video-hero">
+      <div class="container">
+        <div class="page-hero-box parents-video-box">
+          <video class="parents-hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <source src="assets/videos/parents-background.mp4" type="video/mp4">
+          </video>
+          <span class="parents-hero-shade" aria-hidden="true"></span>
+          <div class="parents-hero-copy">
+            <span class="eyebrow">Семейство и образование</span>
+            <h1>За родители</h1>
+            <p>Пространство за мнения, идеи, споделен опит и полезни насоки за семействата на българските деца зад граница.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container parents-intro-grid">
+        <article class="card parents-intro-card">
+          <div class="card-icon" data-icon="users"></div>
+          <h2>Заедно в обучението</h2>
+          <p>Родителите са ключови партньори в съхраняването на българския език, култура и връзка с родината. Тук ще събираме идеи за работа у дома, семейни инициативи и полезни образователни практики.</p>
+        </article>
+        <article class="card parents-intro-card">
+          <div class="card-icon" data-icon="lightbulb"></div>
+          <h2>Мнения и предложения</h2>
+          <p>Споделяйте опит, препоръки за ресурси, теми, които са важни за семействата, и предложения за нови дейности на платформата.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section parents-opinions-section">
+      <div class="container">
+        <div class="section-head section-head-centered">
+          <div><span class="kicker">Споделен опит</span><h2>Мнения на родители</h2><p>Истории и идеи от българските общности по света.</p></div>
+        </div>
+        <div class="parents-opinions-grid" id="parentsOpinionsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container parents-form-layout">
+        <div class="parents-form-copy">
+          <span class="kicker">Вашият глас</span>
+          <h2>Споделете мнение или идея</h2>
+          <p>Разкажете какво помага на Вашето дете да поддържа връзката си с България, кои материали използвате или какво бихте искали да бъде добавено в платформата.</p>
+          <p class="parents-local-note">Мнението се доставя до нашия екип чрез услугата FormSubmit и се публикува след преглед.</p>
+        </div>
+        <form class="card parents-form" id="parentsOpinionForm">
+          <label>Име или семейство<input class="form-control" name="Име" required maxlength="90" placeholder="Например: Семейство Иванови"></label>
+          <label>Град / държава / училище<input class="form-control" name="Място" maxlength="120" placeholder="Например: Никозия, Кипър"></label>
+          <label>Вашето мнение<textarea class="form-control" name="Мнение" required maxlength="900" placeholder="Споделете мнение, идея или добра практика..."></textarea></label>
+          <button class="btn btn-primary" type="submit">Изпрати мнението</button>
+          <p class="form-status" id="parentsFormStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n-content.js"></script>
+  <script src="parents.js"></script>
+</body>
+</html>

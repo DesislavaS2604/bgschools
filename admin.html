@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Безплатно образователно съдържание за българските училища и общности в чужбина.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dairy.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mobile.css">
+
+  <meta name="robots" content="noindex, nofollow">
+  <title>Редакция | Български училища по света</title>
+</head>
+<body data-page="admin">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero"><div class="container"><div class="page-hero-box"><span class="eyebrow">Администрация</span><h1>Редактиране на съдържанието</h1><p>Панел само за екипа на сайта.</p></div></div></section>
+    <section class="section" id="adminLogin"><div class="container">
+      <form class="card form-card admin-login" id="adminLoginForm">
+        <h2>Вход за екипа</h2>
+        <p>Влиза се с ключ за достъп от GitHub. Без него никой не може да променя сайта.</p>
+        <div class="form-group"><label for="loginRepo">Хранилище в GitHub</label><input class="form-control" id="loginRepo" name="username" autocomplete="username" placeholder="потребител/хранилище" autocapitalize="off" spellcheck="false" required></div>
+        <div class="form-group"><label for="loginToken">Ключ за достъп</label><input class="form-control" id="loginToken" name="password" type="password" autocomplete="current-password" required></div>
+        <label class="admin-remember"><input type="checkbox" id="loginRemember"> Запомни ме на този компютър</label>
+        <button class="btn btn-primary" id="loginSubmit" type="submit">Вход</button>
+        <button class="btn btn-outline" id="loginLocal" type="button" hidden>Пробвай без вход на този компютър</button>
+        <p class="form-status" id="loginStatus" role="alert"></p>
+      </form>
+    </div></section>
+    <section class="section" id="adminWorkspace" hidden><div class="container">
+      <div class="card admin-publish">
+        <div><strong id="publishTitle"></strong><p id="publishText"></p></div>
+        <div class="admin-publish-actions">
+          <button class="btn btn-primary" id="publishButton" type="button">Публикувай</button>
+          <a class="btn btn-outline" href="index.html">Виж сайта</a>
+          <button class="btn btn-outline" id="logoutButton" type="button">Изход</button>
+        </div>
+      </div>
+      <div class="admin-layout">
+        <aside class="card admin-sidebar">
+          <div class="admin-menu">
+            <button class="active" data-panel="panel-settings">Настройки</button>
+            <button data-panel="panel-slider">Слайдер</button>
+            <button data-panel="panel-news">Новини</button>
+            <button data-panel="panel-resources">Ресурси</button>
+            <button data-panel="panel-projects">Проекти</button>
+            <button data-panel="panel-partners">Партньори</button>
+            <button data-panel="panel-products">Продукти</button>
+            <button data-panel="panel-gallery">Галерия</button>
+            <button data-panel="panel-parents">За родители</button>
+            <button data-panel="panel-about">За нас</button>
+          </div>
+          <div class="admin-tools">
+            <button class="btn btn-outline" id="exportData" type="button">Изтегли копие</button>
+            <button class="btn btn-outline" id="importData" type="button">Зареди копие</button>
+            <input id="importFile" type="file" accept="application/json,.json" hidden>
+            <button class="btn btn-outline" id="importLegacy" type="button" hidden>Вземи промените от старата версия</button>
+            <button class="btn btn-danger" id="resetData" type="button">Откажи непубликуваното</button>
+          </div>
+        </aside>
+        <div>
+          <section class="admin-panel active" id="panel-settings">
+            <form class="card form-card" id="settingsForm">
+              <h2>Основни настройки</h2>
+              <div class="grid grid-2">
+                <div class="form-group"><label>Име на сайта</label><input class="form-control" name="siteName"></div>
+                <div class="form-group"><label>Подзаглавие</label><input class="form-control" name="siteSubtitle"></div>
+                <div class="form-group"><label>Имейл</label><input class="form-control" name="email" type="email"></div>
+                <div class="form-group"><label>Телефон</label><input class="form-control" name="phone"></div>
+                <div class="form-group"><label>Facebook адрес</label><input class="form-control" name="facebook"></div>
+                <div class="form-group"><label>Instagram адрес</label><input class="form-control" name="instagram"></div>
+              </div>
+              <div class="form-group"><label>Основно заглавие</label><input class="form-control" name="heroTitle"></div>
+              <div class="form-group"><label>Основен текст</label><textarea class="form-control" name="heroText"></textarea></div>
+              <div class="form-group"><label>Текст на бутона</label><input class="form-control" name="heroButton"></div>
+              <button class="btn btn-primary" type="submit">Запази настройките</button>
+            </form>
+          </section>
+
+          <section class="admin-panel" id="panel-slider">
+            <form class="card form-card" id="announcementForm">
+              <input type="hidden" name="announcementId">
+              <h2 id="announcementFormTitle">Добавяне на слайд</h2>
+              <div class="form-group"><label>Заглавие</label><input class="form-control" name="title" required></div>
+              <div class="form-group"><label>Кратък текст</label><textarea class="form-control" name="text" required></textarea></div>
+              <div class="grid grid-2">
+                <div class="form-group"><label>Етикет</label><input class="form-control" name="badge" value="Новост"></div>
+                <div class="form-group"><label>Адрес или път до изображение</label><input class="form-control" name="image" placeholder="https://... или assets/images/..."></div>
+              </div>
+              <div class="form-group"><label>или качете изображение</label><input class="form-control" id="announcementImageFile" type="file" accept="image/*"></div>
+              <div class="admin-form-actions">
+                <button class="btn btn-primary" id="announcementSubmit" type="submit">Добави слайд</button>
+                <button class="btn btn-outline hidden" id="announcementCancel" type="button">Отказ</button>
+              </div>
+            </form>
+            <div class="card" style="margin-top:20px"><h2>Текущи слайдове</h2><div class="admin-list" id="announcementList"></div></div>
+          </section>
+
+          <section class="admin-panel" id="panel-news">
+            <form class="card form-card" id="newsForm">
+              <input type="hidden" name="newsId">
+              <h2 id="newsFormTitle">Добавяне на новина</h2>
+              <div class="form-group"><label>Заглавие</label><input class="form-control" name="title" required></div>
+              <div class="form-group"><label>Резюме</label><textarea class="form-control" name="summary" required></textarea></div>
+              <div class="form-group">
+                <label>Пълен текст на новината</label>
+                <textarea class="form-control admin-large-textarea" name="fullContent" placeholder="Въведете подробния текст. Оставете празен ред между отделните абзаци."></textarea>
+              </div>
+              <div class="grid grid-2">
+                <div class="form-group"><label>Дата</label><input class="form-control" name="date" placeholder="14.07.2026" required></div>
+                <div class="form-group"><label>Категория</label><input class="form-control" name="category" value="Новини"></div>
+              </div>
+              <div class="form-group"><label>Основна снимка – адрес или път</label><input class="form-control" name="image" placeholder="https://... или assets/images/..."></div>
+              <div class="form-group"><label>или качете основна снимка</label><input class="form-control" id="newsImageFile" type="file" accept="image/*"></div>
+
+              <div class="form-group">
+                <label>Допълнителни снимки – по един адрес на нов ред</label>
+                <textarea class="form-control" name="galleryUrls" placeholder="https://...&#10;assets/images/..."></textarea>
+              </div>
+              <div class="form-group">
+                <label>или качете няколко снимки за галерията</label>
+                <input class="form-control" id="newsGalleryFiles" type="file" accept="image/*" multiple>
+              </div>
+              <label class="admin-checkbox">
+                <input type="checkbox" name="keepExistingGallery" checked>
+                <span>Запази вече добавените снимки при редактиране</span>
+              </label>
+              <div class="admin-form-actions">
+                <button class="btn btn-primary" id="newsSubmit" type="submit">Добави новина</button>
+                <button class="btn btn-outline hidden" id="newsCancel" type="button">Отказ</button>
+              </div>
+            </form>
+            <div class="card" style="margin-top:20px"><h2>Текущи новини</h2><div class="admin-list" id="newsList"></div></div>
+          </section>
+
+          <section class="admin-panel" id="panel-resources">
+            <form class="card form-card" id="resourceForm">
+              <input type="hidden" name="resourceId">
+              <h2 id="resourceFormTitle">Добавяне на ресурс</h2>
+              <div class="form-group"><label>Заглавие</label><input class="form-control" name="title" required></div>
+              <div class="form-group"><label>Описание</label><textarea class="form-control" name="description" required></textarea></div>
+              <div class="grid grid-2">
+                <div class="form-group"><label>Категория</label><input class="form-control" name="category" required></div>
+                <div class="form-group"><label>Формат</label><input class="form-control" name="type" placeholder="PDF, DOCX, PPTX..."></div>
+              </div>
+              <div class="form-group"><label>Връзка за преглед</label><input class="form-control" name="link" placeholder="PDF или https://..."></div>
+              <div class="form-group"><label>Връзка за изтегляне</label><input class="form-control" name="downloadLink" placeholder="DOCX, PPTX или друг файл"></div>
+              <div class="grid grid-2">
+                <div class="form-group"><label>Текст на основния бутон</label><input class="form-control" name="viewLabel" placeholder="Преглед или Изтегли PPTX"></div>
+                <div class="form-group"><label>Текст на втория бутон</label><input class="form-control" name="downloadLabel" placeholder="Изтегли DOCX"></div>
+              </div>
+              <div class="form-group"><label>Снимка / тъмбнейл</label><input class="form-control" name="image" placeholder="assets/images/... или https://..."></div>
+              <div class="admin-form-actions">
+                <button class="btn btn-primary" id="resourceSubmit" type="submit">Добави ресурс</button>
+                <button class="btn btn-outline hidden" id="resourceCancel" type="button">Отказ</button>
+              </div>
+            </form>
+            <div class="card" style="margin-top:20px"><h2>Текущи ресурси</h2><div class="admin-list" id="resourceList"></div></div>
+          </section>
+
+          <section class="admin-panel" id="panel-projects">
+            <form class="card form-card" id="projectForm">
+              <input type="hidden" name="projectId">
+              <h2 id="projectFormTitle">Добавяне на реализиран проект</h2>
+              <div class="grid grid-2">
+                <div class="form-group"><label>Заглавие</label><input class="form-control" name="title" required></div>
+                <div class="form-group"><label>Адресен идентификатор</label><input class="form-control" name="slug" placeholder="ime-na-proekta"></div>
+              </div>
+              <div class="grid grid-3">
+                <div class="form-group"><label>Година</label><input class="form-control" name="year" placeholder="2026"></div>
+                <div class="form-group"><label>Период</label><input class="form-control" name="period" placeholder="2025–2026"></div>
+                <div class="form-group"><label>Поредност</label><input class="form-control" name="order" type="number" min="1"></div>
+              </div>
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label>Раздел на проекта</label>
+                  <select class="form-control" name="experienceType">
+                    <option value="ours">Нашите проекти</option>
+                    <option value="shared">Вашият споделен опит</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>Държава или обхват</label><input class="form-control" name="country" required></div>
+              </div>
+              <div class="form-group"><label>Подзаглавие</label><input class="form-control" name="subtitle"></div>
+              <div class="form-group"><label>Кратко описание</label><textarea class="form-control" name="summary" required></textarea></div>
+              <div class="form-group"><label>Подробно представяне</label><textarea class="form-control" name="fullDescription"></textarea></div>
+              <div class="form-group"><label>Адрес или път до изображение</label><input class="form-control" name="image" placeholder="https://... или assets/images/..."></div>
+              <div class="form-group"><label>или качете изображение</label><input class="form-control" id="projectImageFile" type="file" accept="image/*"></div>
+              <div class="form-group"><label>Връзка към проекта – при обикновен външен проект</label><input class="form-control" name="link" placeholder="https://..."></div>
+              <div class="admin-form-actions">
+                <button class="btn btn-primary" id="projectSubmit" type="submit">Добави проект</button>
+                <button class="btn btn-outline hidden" id="projectCancel" type="button">Отказ</button>
+              </div>
+            </form>
+            <div class="card" style="margin-top:20px"><h2>Текущи проекти</h2><div class="admin-list" id="projectList"></div></div>
+          </section>
+
+          <section class="admin-panel" id="panel-partners">
+            <form class="card form-card" id="partnerForm">
+              <input type="hidden" name="partnerId">
+              <h2 id="partnerFormTitle">Добавяне на партньор</h2>
+              <div class="form-group"><label>Име на организацията или училището</label><input class="form-control" name="name" required></div>
+              <div class="grid grid-2">
+                <div class="form-group"><label>Град</label><input class="form-control" name="city" required></div>
+                <div class="form-group"><label>Държава</label><input class="form-control" name="country" required></div>
+              </div>
+              <div class="form-group"><label>Уебсайт или Facebook страница</label><input class="form-control" name="website" placeholder="https://..."></div>
+              <div class="form-group"><label>Описание на партньорството</label><textarea class="form-control" name="description"></textarea></div>
+              <div class="admin-form-actions">
+                <button class="btn btn-primary" id="partnerSubmit" type="submit">Добави партньор</button>
+                <button class="btn btn-outline hidden" id="partnerCancel" type="button">Отказ</button>
+              </div>
+            </form>
+            <div class="card" style="margin-top:20px"><h2>Текущи партньори</h2><div class="admin-list" id="partnerList"></div></div>
+          </section>
+
+
+          <section class="admin-panel" id="panel-products">
+            <form class="card form-card" id="productForm">
+              <input type="hidden" name="productId">
+              <h2 id="productFormTitle">Добавяне на продукт</h2>
+              <div class="form-group"><label>Заглавие</label><input class="form-control" name="title" required></div>
+              <div class="form-group"><label>Подзаглавие</label><textarea class="form-control" name="subtitle"></textarea></div>
+              <div class="grid grid-2">
+                <div class="form-group"><label>Състояние</label><select class="form-control" name="status"><option value="soon">Очаквайте</option><option value="sale">В продажба</option></select></div>
+                <div class="form-group"><label>Цена</label><input class="form-control" name="price"></div>
+              </div>
+              <div class="form-group"><label>Адрес за покупка</label><input class="form-control" name="buyLink" type="url" placeholder="https://..."></div>
+              <div class="form-group"><label>Корица</label><input class="form-control" id="productImageFile" type="file" accept="image/*"></div>
+              <div class="admin-form-actions">
+                <button class="btn btn-primary" id="productSubmit" type="submit">Добави продукт</button>
+                <button class="btn btn-outline hidden" id="productCancel" type="button">Отказ</button>
+              </div>
+            </form>
+            <div class="card" style="margin-top:20px"><h2>Текущи продукти</h2><div class="admin-list" id="productList"></div></div>
+          </section>
+
+          <section class="admin-panel" id="panel-gallery">
+            <form class="card form-card" id="galleryForm">
+              <input type="hidden" name="eventId">
+              <h2 id="galleryFormTitle">Добавяне на събитие</h2>
+              <div class="form-group"><label>Събитие</label><input class="form-control" name="title" required></div>
+              <div class="form-group"><label>Кратко описание</label><input class="form-control" name="text"></div>
+              <div class="form-group"><label for="galleryFiles">Снимки (може няколко наведнъж)</label><input class="form-control" id="galleryFiles" type="file" accept="image/*" multiple></div>
+              <div class="admin-photos" id="galleryPhotos"></div>
+              <div class="admin-form-actions">
+                <button class="btn btn-primary" id="gallerySubmit" type="submit">Добави събитие</button>
+                <button class="btn btn-outline hidden" id="galleryCancel" type="button">Отказ</button>
+              </div>
+            </form>
+            <div class="card" style="margin-top:20px"><h2>Текущи събития</h2><div class="admin-list" id="galleryList"></div></div>
+          </section>
+
+          <section class="admin-panel" id="panel-parents">
+            <form class="card form-card" id="parentOpinionAdminForm">
+              <input type="hidden" name="opinionId">
+              <h2 id="parentOpinionFormTitle">Добавяне на родителско мнение</h2>
+              <div class="grid grid-2">
+                <div class="form-group"><label>Име или инициали</label><input class="form-control" name="name" required></div>
+                <div class="form-group"><label>Роля</label><input class="form-control" name="role" value="Родител"></div>
+              </div>
+              <div class="form-group"><label>Държава, град или училище</label><input class="form-control" name="location"></div>
+              <div class="form-group"><label>Мнение</label><textarea class="form-control admin-large-textarea" name="text" required></textarea></div>
+              <div class="admin-form-actions">
+                <button class="btn btn-primary" id="parentOpinionSubmit" type="submit">Добави мнение</button>
+                <button class="btn btn-outline hidden" id="parentOpinionCancel" type="button">Отказ</button>
+              </div>
+            </form>
+            <div class="card" style="margin-top:20px"><h2>Текущи мнения</h2><div class="admin-list" id="parentOpinionList"></div></div>
+          </section>
+
+
+          <section class="admin-panel" id="panel-about">
+            <div class="card">
+              <h2>Цели</h2>
+              <p style="color:var(--muted)">Тук могат да се редактират и допълват целите, показани в раздел „За нас“.</p>
+              <form class="form-card" id="goalForm">
+                <input type="hidden" name="goalId">
+                <div class="grid grid-2">
+                  <div class="form-group">
+                    <label>Икона</label>
+                    <select class="form-control" name="icon">
+                      <option value="target">Цел</option>
+                      <option value="graduation">Образование</option>
+                      <option value="globe">Международно сътрудничество</option>
+                      <option value="lightbulb">Иновации и идеи</option>
+                      <option value="book">Учебни ресурси</option>
+                      <option value="users">Общност</option>
+                      <option value="handshake">Партньорство</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Заглавие</label>
+                    <input class="form-control" name="title" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Описание</label>
+                  <textarea class="form-control" name="text" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Подцели – по една на нов ред</label>
+                  <textarea class="form-control" name="subgoals" placeholder="Първа подцел&#10;Втора подцел&#10;Трета подцел"></textarea>
+                </div>
+                <div class="admin-form-actions">
+                  <button class="btn btn-primary" type="submit" id="goalSubmit">Добави цел</button>
+                  <button class="btn btn-outline hidden" type="button" id="goalCancel">Отказ</button>
+                </div>
+              </form>
+              <div class="admin-list" id="goalList" style="margin-top:22px"></div>
+            </div>
+
+            <div class="card" style="margin-top:22px">
+              <h2>Екип и портфолиа</h2>
+              <p style="color:var(--muted)">Всеки профил автоматично получава индивидуална портфолио страница.</p>
+              <form class="form-card" id="teamForm">
+                <input type="hidden" name="teamId">
+                <div class="grid grid-2">
+                  <div class="form-group">
+                    <label>Име и академична длъжност</label>
+                    <input class="form-control" name="name" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Идентификатор за адреса</label>
+                    <input class="form-control" name="slug" placeholder="ime-familiya" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Роля в екипа</label>
+                  <input class="form-control" name="role" required>
+                </div>
+                <div class="form-group">
+                  <label>Кратко представяне в картата</label>
+                  <textarea class="form-control" name="shortBio" required></textarea>
+                </div>
+                <div class="grid grid-2">
+                  <div class="form-group">
+                    <label>Адрес на изображението</label>
+                    <input class="form-control" name="image" placeholder="assets/images/... или https://...">
+                  </div>
+                  <div class="form-group">
+                    <label>или качете ново изображение</label>
+                    <input class="form-control" id="teamImageFile" type="file" accept="image/*">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Биография</label>
+                  <textarea class="form-control" name="biography"></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Области на експертиза – по една на ред</label>
+                  <textarea class="form-control" name="expertise"></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Професионален и академичен опит</label>
+                  <textarea class="form-control" name="experience"></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Реализирани проекти</label>
+                  <textarea class="form-control" name="projects"></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Научни публикации</label>
+                  <textarea class="form-control" name="publications"></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Списък на публикациите – по една на нов ред</label>
+                  <textarea class="form-control admin-large-textarea" name="publicationItems" placeholder="Пълно библиографско описание на първата публикация&#10;Пълно библиографско описание на втората публикация"></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Имейл за контакт</label>
+                  <input class="form-control" name="email" type="email">
+                </div>
+                <div class="admin-form-actions">
+                  <button class="btn btn-primary" type="submit" id="teamSubmit">Добави член</button>
+                  <button class="btn btn-outline hidden" type="button" id="teamCancel">Отказ</button>
+                </div>
+              </form>
+              <div class="admin-list" id="teamList" style="margin-top:22px"></div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div></section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n-content.js"></script>
+
+  <script src="admin-publish.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

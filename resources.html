@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Безплатно образователно съдържание за българските училища и общности в чужбина.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dairy.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mobile.css">
+
+  <title>Ресурси | В помощ на българските училища в чужбина</title>
+</head>
+<body data-page="resources">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero resources-video-hero">
+      <div class="container">
+        <div class="page-hero-box resources-video-box">
+          <video class="resources-hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <source src="assets/videos/resources-background.mp4" type="video/mp4">
+          </video>
+          <span class="resources-hero-shade" aria-hidden="true"></span>
+          <div class="resources-hero-copy">
+            <span class="eyebrow">Библиотека</span>
+            <h1>Безплатни учебни ресурси</h1>
+            <p>Материали за български език, литература, история, география, култура, празници и извънкласни дейности.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section resource-browser-section"><div class="container">
+      <div class="resource-audience-heading">
+        <span class="kicker">Изберете според възрастта и ролята</span>
+        <h2>Ресурси за всеки</h2>
+        <p>Изберете за кого е предназначен материалът, а след това предмет или тематична област.</p>
+      </div>
+      <div class="resource-audience-tabs" id="resourceAudienceTabs"></div>
+      <div class="resource-subject-panel" id="resourceSubjectPanel">
+        <div class="resource-subject-label" id="resourceSubjectLabel">Предмети и теми</div>
+        <div class="filter-bar resource-subject-filters" id="resourceFilters"></div>
+      </div>
+      <div class="grid grid-3" id="resourceGrid"></div>
+    </div></section>
+  </main>
+
+
+  <div class="resource-preview-modal" id="resourcePreviewModal" hidden aria-modal="true" role="dialog" aria-label="Преглед на ресурс">
+    <div class="resource-preview-dialog">
+      <button class="resource-preview-close" id="resourcePreviewClose" type="button" aria-label="Затвори">×</button>
+      <div class="resource-preview-header">
+        <div>
+          <span class="resource-preview-kicker">Визуализация на ресурс</span>
+          <h2 id="resourcePreviewTitle">Ресурс</h2>
+        </div>
+        <a class="btn btn-outline resource-preview-download" id="resourcePreviewDownload" href="#" download>Изтегли файла</a>
+      </div>
+      <div class="resource-preview-content">
+        <div class="resource-preview-frame-wrap" id="resourcePreviewFrameWrap" hidden>
+          <iframe id="resourcePreviewFrame" title="Преглед на документ"></iframe>
+        </div>
+        <div class="resource-preview-slider" id="resourcePreviewSlider" hidden>
+          <button class="resource-preview-nav prev" id="resourcePreviewPrev" type="button" aria-label="Предишен слайд">←</button>
+          <figure class="resource-preview-figure">
+            <img id="resourcePreviewImage" src="" alt="Преглед на слайд">
+            <figcaption id="resourcePreviewCaption"></figcaption>
+          </figure>
+          <button class="resource-preview-nav next" id="resourcePreviewNext" type="button" aria-label="Следващ слайд">→</button>
+        </div>
+        <div class="resource-preview-html" id="resourcePreviewHtml" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n-content.js"></script>
+
+  <script src="content-pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,743 @@
+function revealHashTarget(){
+  const hash=decodeURIComponent(location.hash.replace(/^#/,""));
+  if(!hash) return;
+  requestAnimationFrame(()=>{
+    const target=document.getElementById(hash);
+    if(!target) return;
+    target.classList.add("highlight-target");
+    target.scrollIntoView({behavior:"smooth",block:"center"});
+    setTimeout(()=>target.classList.remove("highlight-target"),2600);
+  });
+}
+
+function compactPageNumbers(current,total){
+  if(total<=7) return Array.from({length:total},(_,index)=>index+1);
+  const pages=new Set([1,total,current-2,current-1,current,current+1,current+2]);
+  const sorted=[...pages].filter(page=>page>=1&&page<=total).sort((a,b)=>a-b);
+  const result=[];
+  sorted.forEach((page,index)=>{
+    if(index&&page-sorted[index-1]>1) result.push("ellipsis");
+    result.push(page);
+  });
+  return result;
+}
+
+
+const RESOURCE_PREVIEWS={
+  r3:{
+    mode:"alphabet",
+    download:"",
+    downloadLabel:""
+  },
+  r1:{
+    mode:"document",
+    source:"assets/resources/Raboten_list_Bulgaria_na_kartata_na_Evropa.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Raboten_list_Bulgaria_na_kartata_na_Evropa.docx",
+    downloadLabel:"Изтегли DOCX"
+  },
+  r2:{
+    mode:"slides",
+    slides:Array.from({length:21},(_,index)=>`assets/previews/resources/r2/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Balgarski_tradicii_i_praznici_interaktivna_prezentacia.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  r5:{
+    mode:"slides",
+    slides:Array.from({length:18},(_,index)=>`assets/previews/resources/r5/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Interaktiven_urok_Balgarski_vazrozhdentsi.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  r6:{
+    mode:"document",
+    source:"assets/resources/I_Learn_Bulgarian_Book_2_preview_first20.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"https://www.amazon.com/dp/B0HNTNFVZF",
+    downloadLabel:"Купи от Amazon",
+    downloadMode:"external"
+  }
+};
+
+document.addEventListener("DOMContentLoaded",()=>{
+  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+  const page=document.body.dataset.page;
+  const data=getData();
+
+  if(page==="news"){
+    const PAGE_SIZE=6;
+    const featured=document.getElementById("newsFeatured");
+    const recentSection=document.getElementById("newsRecentSection");
+    const recentGrid=document.getElementById("newsRecentGrid");
+    const allSection=document.getElementById("allNewsSection");
+    const allGrid=document.getElementById("newsAllGrid");
+    const search=document.getElementById("newsSearch");
+    const count=document.getElementById("newsCount");
+    const pagination=document.getElementById("newsPagination");
+    const params=new URLSearchParams(location.search);
+    const showAll=params.get("view")==="all";
+    let currentPage=Math.max(1,Number(params.get("page"))||1);
+
+    const sortedNews=sortNewsNewest(data.news||[]);
+    const latest=sortedNews[0]||null;
+
+    function newsCard(item){
+      return `
+        <a class="card news-card news-card-link anchor-card" id="news-${escapeHtml(item.id)}" href="${escapeHtml(buildDetailUrl("news-detail.html","news",item.id,`news-${item.id}`))}">
+          <img src="${escapeHtml(item.image||"")}" alt="${escapeHtml(item.title)}">
+          <div class="news-body">
+            <div class="meta">
+              <span class="tag">${escapeHtml(item.category||"Новини")}</span>
+              <span>${escapeHtml(item.date||"")}</span>
+            </div>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.summary||"")}</p>
+            <span class="card-link">Прочети новината →</span>
+          </div>
+        </a>`;
+    }
+
+    function setNewsPageInAddress(pageNumber){
+      const currentFile=location.pathname.split("/").pop()||"news.html";
+      const url=new URL(location.href);
+      url.searchParams.set("view","all");
+      if(pageNumber<=1) url.searchParams.delete("page");
+      else url.searchParams.set("page",String(pageNumber));
+      history.replaceState(null,"",`${currentFile}${url.search}${url.hash}`);
+    }
+
+    function renderNewsPagination(totalPages){
+      if(totalPages<=1){
+        pagination.innerHTML="";
+        return;
+      }
+
+      const pageItems=compactPageNumbers(currentPage,totalPages);
+      pagination.innerHTML=`
+        <button class="pagination-button pagination-direction" data-news-page="${currentPage-1}" ${currentPage===1?"disabled":""}>← Назад</button>
+        <div class="pagination-pages">
+          ${pageItems.map(item=>item==="ellipsis"
+            ? `<span class="pagination-ellipsis" aria-hidden="true">…</span>`
+            : `<button class="pagination-button ${item===currentPage?"active":""}" data-news-page="${item}" ${item===currentPage?'aria-current="page"':""}>${item}</button>`
+          ).join("")}
+        </div>
+        <button class="pagination-button pagination-direction" data-news-page="${currentPage+1}" ${currentPage===totalPages?"disabled":""}>Напред →</button>`;
+    }
+
+    if(latest){
+      featured.id=`news-${latest.id}`;
+      featured.classList.add("anchor-card");
+      featured.innerHTML=`
+        <a class="news-lead" href="${escapeHtml(buildDetailUrl("news-detail.html","news",latest.id,`news-${latest.id}`))}">
+          <img src="${escapeHtml(latest.image||"")}" alt="">
+          <div>
+            <div class="meta"><span class="tag">Най-нова новина</span><span>${escapeHtml(latest.date||"")}</span></div>
+            <h2>${escapeHtml(latest.title)}</h2>
+            <p>${escapeHtml(latest.summary||"")}</p>
+            <span class="card-link">Прочети новината →</span>
+          </div>
+        </a>`;
+    }else{
+      featured.hidden=true;
+    }
+
+    recentGrid.innerHTML=sortedNews.slice(1,4).length
+      ? sortedNews.slice(1,4).map(newsCard).join("")
+      : `<div class="card empty-state">Очаквайте още новини.</div>`;
+
+    function renderAllNews({scrollToTop=false}={}){
+      const query=(search.value||"").toLowerCase().trim();
+      const filtered=sortedNews.filter(item=>
+        [item.title,item.summary,item.category,item.date].join(" ").toLowerCase().includes(query)
+      );
+
+      const totalPages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
+      currentPage=Math.min(Math.max(1,currentPage),totalPages);
+      const startIndex=(currentPage-1)*PAGE_SIZE;
+      const pageItems=filtered.slice(startIndex,startIndex+PAGE_SIZE);
+
+      count.textContent=filtered.length
+        ? `${filtered.length} ${filtered.length===1?"новина":"новини"} · Страница ${currentPage} от ${totalPages}`
+        : "0 новини";
+
+      setNewsPageInAddress(currentPage);
+
+      allGrid.innerHTML=pageItems.length
+        ? pageItems.map(newsCard).join("")
+        : `<div class="card empty-state">Няма намерени новини.</div>`;
+
+      renderNewsPagination(filtered.length?totalPages:0);
+
+      if(scrollToTop){
+        document.querySelector(".news-filter-bar")?.scrollIntoView({behavior:"smooth",block:"start"});
+      }
+    }
+
+    if(showAll){
+      recentSection.classList.add("hidden");
+      allSection.classList.remove("hidden");
+      renderAllNews();
+
+      search.addEventListener("input",()=>{
+        currentPage=1;
+        renderAllNews();
+      });
+
+      pagination.addEventListener("click",event=>{
+        const button=event.target.closest("[data-news-page]");
+        if(!button||button.disabled) return;
+        currentPage=Number(button.dataset.newsPage)||1;
+        renderAllNews({scrollToTop:true});
+      });
+    }else{
+      recentSection.classList.remove("hidden");
+      allSection.classList.add("hidden");
+    }
+
+    revealHashTarget();
+  }
+
+  if(page==="resources"){
+    const grid=document.getElementById("resourceGrid");
+    const bar=document.getElementById("resourceFilters");
+    const audienceTabs=document.getElementById("resourceAudienceTabs");
+    const subjectLabel=document.getElementById("resourceSubjectLabel");
+    const subjectPanel=document.getElementById("resourceSubjectPanel");
+    const resourceParams=new URLSearchParams(location.search);
+    const requestedCategory=resourceParams.get("category")||"Всички";
+    const requestedAudience=resourceParams.get("audience")||"teachers";
+    let activeCategory=requestedCategory==="Събития"?"Любопитно":requestedCategory;
+    let activeAudience=RESOURCE_AUDIENCES.some(item=>item.id===requestedAudience)?requestedAudience:"teachers";
+    const preferredCategories=[...RESOURCE_SUBJECTS];
+    const extraCategories=[...new Set((data.resources||[])
+      .map(item=>item.category)
+      .filter(category=>category&&category!=="Събития"&&!preferredCategories.includes(category)))];
+    const categories=[...preferredCategories,...extraCategories];
+
+    if(!categories.includes(activeCategory)) activeCategory="Всички";
+
+    function renderAudienceTabs(){
+      audienceTabs.innerHTML=RESOURCE_AUDIENCES.map(item=>`
+        <button class="resource-audience-tab ${item.id===activeAudience?"active":""}" type="button" data-audience="${escapeHtml(item.id)}">
+          <span class="resource-audience-icon">${iconSvg(item.icon)}</span>
+          <span><strong>${escapeHtml(resourceAudienceLabel(item.id))}</strong><small>${item.id==="teachers"?"Методически и готови материали":item.id==="students"?"Самостоятелна работа и упражнения":"Игрово и визуално учене"}</small></span>
+        </button>`).join("");
+    }
+
+    function syncSubjectPanel(){
+      const showSubjects=activeAudience==="teachers";
+      if(subjectPanel) subjectPanel.hidden=!showSubjects;
+      if(!showSubjects) activeCategory="Всички";
+    }
+
+    function renderCategories(){
+      const showSubjects=activeAudience==="teachers";
+      bar.innerHTML=showSubjects?categories.map(category=>`
+        <button class="filter-btn ${category===activeCategory?"active":""}" data-cat="${escapeHtml(category)}">${escapeHtml(resourceCategoryLabel(category))}</button>
+      `).join(""):"";
+      if(subjectLabel) subjectLabel.textContent=showSubjects
+        ? `${resourceAudienceLabel(activeAudience)} · ${resourceCategoryLabel(activeCategory)}`
+        : `${resourceAudienceLabel(activeAudience)} · Всички материали`;
+    }
+
+    function updateUrl(){
+      const currentFile=location.pathname.split("/").pop()||"resources.html";
+      const params=new URLSearchParams();
+      params.set("audience",activeAudience);
+      if(activeCategory!=="Всички") params.set("category",activeCategory);
+      history.replaceState(null,"",`${currentFile}?${params.toString()}`);
+    }
+
+    function render(){
+      syncSubjectPanel();
+      if(activeAudience==="students"){
+        grid.innerHTML=`<div class="resource-coming-soon card"><span class="resource-coming-icon">${iconSvg("lightbulb")}</span><h3>Очаквайте скоро!</h3><p>Подготвяме специални материали за самостоятелна работа и упражнения за ученици.</p></div>`;
+        hydrateIcons(document);
+        return;
+      }
+      const audienceItems=(data.resources||[]).filter(item=>resourceMatchesAudience(item,activeAudience));
+      const items=activeCategory==="Всички"
+        ? audienceItems
+        : audienceItems.filter(item=>item.category===activeCategory);
+
+      grid.innerHTML=items.length?items.map(item=>{
+        const preview=RESOURCE_PREVIEWS[item.id]||null;
+        const direct=String(item.link||"").trim();
+        const link=direct&&direct!=="#"?direct:`#resource-${encodeURIComponent(item.id)}`;
+        const downloadLink=String(item.downloadLink||"").trim();
+        const secondaryLink=String(item.secondaryLink||downloadLink||preview?.download||"").trim();
+        const external=/^https?:\/\//i.test(link);
+        const image=String(item.image||"").trim();
+        const linkLower=String(link).toLowerCase();
+        const downloadablePrimary=/\.(?:pptx|docx|zip)(?:$|[?#])/i.test(linkLower);
+        const hasPreview=Boolean(preview);
+        const viewLabel=String(item.viewLabel||"").trim()||(hasPreview?"Преглед":downloadablePrimary?"Изтегли файл":"Преглед");
+        const secondaryLower=secondaryLink.toLowerCase();
+        const downloadLabel=String(item.secondaryLabel||item.downloadLabel||preview?.downloadLabel||"").trim()||
+          (/\.pptx(?:$|[?#])/i.test(secondaryLower)?"Изтегли PPTX":
+            /\.pdf(?:$|[?#])/i.test(secondaryLower)?"Изтегли PDF":"Изтегли DOCX");
+        const primaryAttributes=external
+          ? 'target="_blank" rel="noopener"'
+          : linkLower.endsWith('.pdf')
+            ? 'target="_blank" rel="noopener"'
+            : downloadablePrimary
+              ? 'download'
+              : '';
+        const primaryAction=hasPreview
+          ? `<button class="btn btn-primary resource-action" type="button" data-resource-preview="${escapeHtml(item.id)}">${escapeHtml(viewLabel)}</button>`
+          : `<a class="btn btn-primary resource-action" href="${escapeHtml(link)}" ${primaryAttributes}>${escapeHtml(viewLabel)}</a>`;
+        const secondaryExternal=/^https?:\/\//i.test(secondaryLink);
+        const secondaryAction=secondaryLink
+          ? `<a class="btn btn-outline resource-action" href="${escapeHtml(secondaryLink)}" ${secondaryExternal?'target="_blank" rel="noopener"':'download'}>${escapeHtml(downloadLabel)}</a>`
+          : '';
+        return `
+          <article class="card resource-card anchor-card ${image?"has-image":""}" id="resource-${escapeHtml(item.id)}">
+            ${image?`<div class="resource-card-media"><img src="${escapeHtml(image)}" alt="Преглед на ${escapeHtml(item.title)}" loading="lazy"></div>`:""}
+            <div class="resource-card-body">
+              <span class="tag">${escapeHtml(resourceCategoryLabel(item.category))}</span>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.description)}</p>
+              <div class="meta resource-format"><span>Формат: ${escapeHtml(item.type)}</span></div>
+              <div class="resource-actions">
+                ${primaryAction}
+                ${secondaryAction}
+              </div>
+            </div>
+          </article>`;
+      }).join(""):`<div class="card empty-state">Няма ресурси в тази категория.</div>`;
+      hydrateIcons(document);
+    }
+
+    audienceTabs?.addEventListener("click",event=>{
+      const button=event.target.closest("[data-audience]");
+      if(!button) return;
+      activeAudience=button.dataset.audience;
+      activeCategory="Всички";
+      renderAudienceTabs();
+      renderCategories();
+      updateUrl();
+      render();
+    });
+
+    bar.addEventListener("click",event=>{
+      const button=event.target.closest(".filter-btn");
+      if(!button) return;
+      activeCategory=button.dataset.cat;
+      bar.querySelectorAll(".filter-btn").forEach(item=>item.classList.toggle("active",item===button));
+      if(subjectLabel) subjectLabel.textContent=`${resourceAudienceLabel(activeAudience)} · ${resourceCategoryLabel(activeCategory)}`;
+      updateUrl();
+      render();
+    });
+
+
+    const previewModal=document.getElementById("resourcePreviewModal");
+    const previewTitle=document.getElementById("resourcePreviewTitle");
+    const previewDownload=document.getElementById("resourcePreviewDownload");
+    const frameWrap=document.getElementById("resourcePreviewFrameWrap");
+    const previewFrame=document.getElementById("resourcePreviewFrame");
+    const slider=document.getElementById("resourcePreviewSlider");
+    const previewImage=document.getElementById("resourcePreviewImage");
+    const previewCaption=document.getElementById("resourcePreviewCaption");
+    const previewHtml=document.getElementById("resourcePreviewHtml");
+    const previewPrev=document.getElementById("resourcePreviewPrev");
+    const previewNext=document.getElementById("resourcePreviewNext");
+    const previewClose=document.getElementById("resourcePreviewClose");
+    let previewSlides=[];
+    let previewIndex=0;
+
+    function closePreview(){
+      if(!previewModal||previewModal.hidden) return;
+      previewModal.classList.remove("is-open");
+      document.body.classList.remove("resource-preview-open");
+      window.setTimeout(()=>{
+        previewModal.hidden=true;
+        previewFrame.src="about:blank";
+        if(previewHtml){ previewHtml.hidden=true; previewHtml.innerHTML=""; }
+        previewSlides=[];
+        previewIndex=0;
+      },180);
+    }
+
+    function updateSlidePreview(){
+      if(!previewSlides.length) return;
+      previewImage.src=previewSlides[previewIndex];
+      previewCaption.textContent=`Слайд ${previewIndex+1} от ${previewSlides.length}`;
+      previewPrev.disabled=previewIndex===0;
+      previewNext.disabled=previewIndex===previewSlides.length-1;
+    }
+
+    function openPreview(resourceId){
+      const resource=(data.resources||[]).find(item=>item.id===resourceId);
+      const preview=RESOURCE_PREVIEWS[resourceId];
+      if(!resource||!preview||!previewModal) return;
+      previewTitle.textContent=resource.title;
+      const previewAction=preview.download||resource.secondaryLink||resource.downloadLink||resource.link||"#";
+      const previewActionExternal=preview.downloadMode==="external"||/^https?:\/\//i.test(previewAction);
+      previewDownload.href=previewAction||"#";
+      previewDownload.textContent=preview.downloadLabel||"Изтегли файла";
+      previewDownload.hidden=!preview.download&&!resource.secondaryLink&&!resource.downloadLink;
+      if(previewActionExternal){
+        previewDownload.removeAttribute("download");
+        previewDownload.setAttribute("target","_blank");
+        previewDownload.setAttribute("rel","noopener");
+      }else{
+        previewDownload.setAttribute("download","");
+        previewDownload.removeAttribute("target");
+        previewDownload.removeAttribute("rel");
+      }
+      frameWrap.hidden=true;
+      slider.hidden=true;
+      if(previewHtml) previewHtml.hidden=true;
+      if(preview.mode==="document"){
+        frameWrap.hidden=false;
+        previewFrame.src=preview.source;
+      }else if(preview.mode==="slides"){
+        slider.hidden=false;
+        previewSlides=[...(preview.slides||[])];
+        previewIndex=0;
+        updateSlidePreview();
+      }else if(preview.mode==="alphabet"&&previewHtml){
+        previewHtml.hidden=false;
+        const letters="А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ь Ю Я".split(" ");
+        previewHtml.innerHTML=`
+          <div class="alphabet-preview">
+            <div class="alphabet-preview-intro">
+              <span class="tag">За най-малките</span>
+              <h3>Българската азбука</h3>
+              <p>Докосни буквите, произнеси ги на глас и открий любимите си.</p>
+            </div>
+            <div class="alphabet-grid">${letters.map(letter=>`<button type="button" class="alphabet-letter" aria-label="Буква ${letter}">${letter}</button>`).join("")}</div>
+            <div class="alphabet-activities">
+              <div><strong>1. Кажи</strong><span>Избери буква и я произнеси.</span></div>
+              <div><strong>2. Намери</strong><span>Назови дума, която започва с нея.</span></div>
+              <div><strong>3. Напиши</strong><span>Опитай да я изпишеш на лист.</span></div>
+            </div>
+          </div>`;
+        previewHtml.querySelectorAll(".alphabet-letter").forEach(button=>button.addEventListener("click",()=>{
+          previewHtml.querySelectorAll(".alphabet-letter").forEach(item=>item.classList.remove("active"));
+          button.classList.add("active");
+        }));
+      }
+      previewModal.hidden=false;
+      document.body.classList.add("resource-preview-open");
+      requestAnimationFrame(()=>previewModal.classList.add("is-open"));
+    }
+
+    grid.addEventListener("click",event=>{
+      const trigger=event.target.closest("[data-resource-preview]");
+      if(!trigger) return;
+      openPreview(trigger.dataset.resourcePreview);
+    });
+
+    previewPrev?.addEventListener("click",()=>{
+      if(previewIndex>0){
+        previewIndex-=1;
+        updateSlidePreview();
+      }
+    });
+    previewNext?.addEventListener("click",()=>{
+      if(previewIndex<previewSlides.length-1){
+        previewIndex+=1;
+        updateSlidePreview();
+      }
+    });
+    previewClose?.addEventListener("click",closePreview);
+    previewModal?.addEventListener("click",event=>{
+      if(event.target===previewModal) closePreview();
+    });
+    document.addEventListener("keydown",event=>{
+      if(previewModal?.hidden) return;
+      if(event.key==="Escape") closePreview();
+      if(event.key==="ArrowLeft"&&previewSlides.length&&previewIndex>0){
+        previewIndex-=1;
+        updateSlidePreview();
+      }
+      if(event.key==="ArrowRight"&&previewSlides.length&&previewIndex<previewSlides.length-1){
+        previewIndex+=1;
+        updateSlidePreview();
+      }
+    });
+
+    renderAudienceTabs();
+    renderCategories();
+    render();
+    revealHashTarget();
+  }
+
+  if(page==="projects"){
+    const PAGE_SIZE=5;
+    const grid=document.getElementById("projectGrid");
+    const search=document.getElementById("projectSearch");
+    const count=document.getElementById("projectCount");
+    const pagination=document.getElementById("projectPagination");
+    const scopeTabs=document.getElementById("projectScopeTabs");
+    const scopeKicker=document.getElementById("projectScopeKicker");
+    const scopeTitle=document.getElementById("projectScopeTitle");
+    const scopeText=document.getElementById("projectScopeText");
+    const queryParameters=new URLSearchParams(location.search);
+    const allowedScopes=["ours","shared","all"];
+    let activeScope=allowedScopes.includes(queryParameters.get("scope"))
+      ? queryParameters.get("scope")
+      : "ours";
+    let currentPage=Math.max(1,Number(queryParameters.get("page"))||1);
+
+    const scopeContent={
+      ours:{
+        kicker:"Нашият опит",
+        title:"Нашите реализирани проекти",
+        text:"Проекти, разработени и реализирани от екипа на платформата заедно с партньорски български училища и организации."
+      },
+      shared:{
+        kicker:"Вашият споделен опит",
+        title:"Проекти на българските училища в чужбина",
+        text:"Тук представяме проекти, дейности и добри практики, споделени от учители, училища и български общности по света."
+      },
+      all:{
+        kicker:"Общ образователен опит",
+        title:"Всички реализирани проекти",
+        text:"Обединена хронология на проектите на екипа и споделените инициативи на българските училища в чужбина."
+      }
+    };
+
+    function projectUrl(item){
+      if(item.slug) return buildDetailUrl("project-detail.html","project",item.slug,`project-${item.slug}`);
+      return item.link||"#";
+    }
+
+    function projectVisual(item){
+      if(item.image){
+        const logoClass=item.visual==="digital-bag"?" project-logo-image":"";
+        return `<img class="${logoClass.trim()}" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}">`;
+      }
+      return `<div class="project-card-placeholder">
+        <span class="project-placeholder-icon">${iconSvg("backpack")}</span>
+        <strong>Дигитална раница</strong>
+        <small>Моята България</small>
+      </div>`;
+    }
+
+    function projectType(item){
+      return item.experienceType==="shared"?"shared":"ours";
+    }
+
+    function typeLabel(item){
+      return projectType(item)==="shared"?"Вашият споделен опит":"Нашият опит";
+    }
+
+    function syncScopeView(){
+      const content=scopeContent[activeScope];
+      scopeKicker.textContent=content.kicker;
+      scopeTitle.textContent=content.title;
+      scopeText.textContent=content.text;
+      scopeTabs.querySelectorAll("[data-scope]").forEach(link=>{
+        const active=link.dataset.scope===activeScope;
+        link.classList.toggle("active",active);
+        if(active) link.setAttribute("aria-current","page");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function setAddress(pageNumber){
+      const currentFile=location.pathname.split("/").pop()||"projects.html";
+      const url=new URL(location.href);
+      url.searchParams.set("scope",activeScope);
+      if(pageNumber<=1) url.searchParams.delete("page");
+      else url.searchParams.set("page",String(pageNumber));
+      history.replaceState(null,"",`${currentFile}${url.search}${url.hash}`);
+    }
+
+    function renderPagination(totalPages){
+      if(totalPages<=1){
+        pagination.innerHTML="";
+        return;
+      }
+
+      const pageItems=compactPageNumbers(currentPage,totalPages);
+      pagination.innerHTML=`
+        <button class="pagination-button pagination-direction" data-page="${currentPage-1}" ${currentPage===1?"disabled":""} aria-label="Предишна страница">← Назад</button>
+        <div class="pagination-pages">
+          ${pageItems.map(item=>item==="ellipsis"
+            ? `<span class="pagination-ellipsis" aria-hidden="true">…</span>`
+            : `<button class="pagination-button ${item===currentPage?"active":""}" data-page="${item}" ${item===currentPage?'aria-current="page"':""}>${item}</button>`
+          ).join("")}
+        </div>
+        <button class="pagination-button pagination-direction" data-page="${currentPage+1}" ${currentPage===totalPages?"disabled":""} aria-label="Следваща страница">Напред →</button>`;
+    }
+
+    function emptyState(){
+      if(activeScope==="shared"){
+        return `<div class="card project-shared-empty">
+          <div class="project-shared-empty-icon">${iconSvg("handshake")}</div>
+          <div>
+            <span class="kicker">Вашият споделен опит</span>
+            <h3>Споделете проект на Вашето училище</h3>
+            <p>Когато бъдат добавени проекти на български училища и общности, те ще се появят тук с описание, снимки и ресурси.</p>
+            <a class="btn btn-primary" href="contacts.html#contact-form">Свържете се с нас</a>
+          </div>
+        </div>`;
+      }
+      return `<div class="card empty-state">Няма намерени проекти.</div>`;
+    }
+
+    function render({scrollToTop=false}={}){
+      syncScopeView();
+      const query=(search.value||"").toLowerCase().trim();
+      const filtered=sortProjectsNewest(data.projects||[])
+        .filter(item=>activeScope==="all"||projectType(item)===activeScope)
+        .filter(item=>[
+          item.title,item.subtitle,item.summary,item.country,item.period,item.year
+        ].join(" ").toLowerCase().includes(query));
+
+      const totalPages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
+      currentPage=Math.min(Math.max(1,currentPage),totalPages);
+      const startIndex=(currentPage-1)*PAGE_SIZE;
+      const pageItems=filtered.slice(startIndex,startIndex+PAGE_SIZE);
+
+      count.textContent=filtered.length
+        ? `${filtered.length} ${filtered.length===1?"проект":"проекта"} · Страница ${currentPage} от ${totalPages}`
+        : "0 проекта";
+
+      setAddress(currentPage);
+
+      grid.innerHTML=pageItems.length?pageItems.map((item,index)=>`
+        <article class="project-timeline-item ${index%2?"project-timeline-item-reverse":""}" id="project-${escapeHtml(item.slug||item.id)}">
+          <div class="project-year-column">
+            <span class="project-year">${escapeHtml(item.year||item.period||"")}</span>
+            <span class="project-timeline-dot" aria-hidden="true"></span>
+          </div>
+          <a class="project-timeline-card" href="${escapeHtml(projectUrl(item))}">
+            <div class="project-timeline-image">${projectVisual(item)}</div>
+            <div class="project-timeline-body">
+              <div class="meta">
+                <span class="tag">${escapeHtml(item.country||"Проект")}</span>
+                <span class="tag project-type-tag ${projectType(item)}">${escapeHtml(typeLabel(item))}</span>
+                <span>${escapeHtml(item.period||"")}</span>
+              </div>
+              <h2>${escapeHtml(item.title)}</h2>
+              ${item.subtitle?`<p class="project-subtitle">${escapeHtml(item.subtitle)}</p>`:""}
+              <p>${escapeHtml(item.summary||"")}</p>
+              <span class="project-open-link">Разгледай проекта <span>→</span></span>
+            </div>
+          </a>
+        </article>`).join(""):emptyState();
+
+      renderPagination(filtered.length?totalPages:0);
+
+      if(scrollToTop){
+        document.querySelector(".project-scope-tabs")?.scrollIntoView({behavior:"smooth",block:"start"});
+      }
+    }
+
+    scopeTabs.addEventListener("click",event=>{
+      const link=event.target.closest("[data-scope]");
+      if(!link) return;
+      event.preventDefault();
+      activeScope=link.dataset.scope;
+      currentPage=1;
+      search.value="";
+      render({scrollToTop:true});
+    });
+
+    search.addEventListener("input",()=>{
+      currentPage=1;
+      render();
+    });
+
+    pagination.addEventListener("click",event=>{
+      const button=event.target.closest("[data-page]");
+      if(!button||button.disabled) return;
+      currentPage=Number(button.dataset.page)||1;
+      render({scrollToTop:true});
+    });
+
+    render();
+    revealHashTarget();
+  }
+
+  if(page==="partners"){
+    const grid=document.getElementById("partnerGrid");
+    const search=document.getElementById("partnerSearch");
+    const partnerParams=new URLSearchParams(location.search);
+    const requestedCountry=partnerParams.get("country")||"";
+    if(requestedCountry) search.value=requestedCountry;
+
+    function render(){
+      const query=(search.value||"").toLowerCase().trim();
+      const items=(data.partners||[]).filter(item=>
+        [item.name,item.city,item.country,item.description].join(" ").toLowerCase().includes(query)
+      );
+
+      grid.innerHTML=items.length?items.map(item=>`
+        <article class="card school-card">
+          <div class="school-logo">${iconSvg("school")}</div>
+          <div>
+            <span class="tag">${escapeHtml(item.country)}</span>
+            <h3>${escapeHtml(item.name)}</h3>
+            <div class="meta"><span class="meta-with-icon">${iconSvg("location","meta-icon")} ${escapeHtml(item.city)}</span></div>
+            <p>${escapeHtml(item.description)}</p>
+            ${isRealLink(item.website)?`<a class="card-link" href="${escapeHtml(item.website)}" target="_blank" rel="noopener">Уебсайт / Facebook →</a>`:""}
+          </div>
+        </article>`).join(""):`<div class="card empty-state">Няма намерени партньори.</div>`;
+    }
+
+    search.addEventListener("input",render);
+    render();
+  }
+
+  if(page==="products"){
+    document.getElementById("productGrid").innerHTML=(data.products||[]).map(item=>{
+      const onSale=item.status==="sale"&&isRealLink(item.buyLink);
+      return `
+      <article class="product" id="${escapeHtml(item.id)}">
+        <div class="product-visual">${item.image
+          ?`<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}">`
+          :productCover(item)}</div>
+        <div class="product-copy">
+          <span class="product-status">${onSale?"В продажба":"Очаквайте"}</span>
+          <h2>${escapeHtml(item.title)}</h2>
+          <p>${escapeHtml(item.subtitle||"")}</p>
+          ${onSale?`<div class="product-buy">${item.price?`<strong>${escapeHtml(item.price)}</strong>`:""}<a class="btn btn-primary" href="${escapeHtml(item.buyLink)}" target="_blank" rel="noopener">Купи</a></div>`:""}
+        </div>
+      </article>`;
+    }).join("")||`<div class="card empty-state">Очаквайте скоро!</div>`;
+  }
+
+  if(page==="contacts"){
+    const settings=data.settings||{};
+    const email=document.getElementById("contactInfoEmail");
+    const phone=document.getElementById("contactInfoPhone");
+    const facebook=document.getElementById("contactInfoFacebook");
+    const instagram=document.getElementById("contactInfoInstagram");
+    if(email){email.textContent=settings.email||"";email.href=`mailto:${settings.email||""}`;}
+    const phoneRow=document.getElementById("contactPhoneRow");
+    if(phoneRow) phoneRow.hidden=!settings.phone;
+    if(phone&&settings.phone){phone.textContent=settings.phone;phone.href=phoneHref(settings.phone);}
+    [facebook,instagram].forEach((link,index)=>{
+      const url=index?settings.instagram:settings.facebook;
+      if(!link) return;
+      link.hidden=!isRealLink(url);
+      if(isRealLink(url)){link.href=url;link.target="_blank";link.rel="noopener";}
+    });
+    const socialRow=document.getElementById("contactSocialRow");
+    if(socialRow) socialRow.hidden=!isRealLink(settings.facebook)&&!isRealLink(settings.instagram);
+    const formEmail=document.getElementById("contactFormEmail");
+    if(formEmail){formEmail.textContent=settings.email;formEmail.href=`mailto:${settings.email}`;}
+    const contactStatus=document.getElementById("contactFormStatus");
+    connectEmailForm(document.getElementById("contactForm"),{
+      subject:"Ново съобщение от сайта",
+      onSent(){
+        contactStatus.textContent="Благодарим! Съобщението е изпратено.";
+        contactStatus.scrollIntoView({block:"center"});
+      }
+    });
+  }
+
+  hydrateIcons(document);
+});
+
+/* Временна рисувана корица, докато в панела се качи истинската. */
+function productCover(item){
+  const regions=item.cover==="regions";
+  const cells=[2,3,3,1,1,4,2,2,3,3,1,4,4,2,5,5,3,1,4,6,5,5,6,1,4,6,6,5];
+  return `<div class="book ${regions?"book-regions":"book-workbook"}" aria-hidden="true">
+    ${regions?`<div class="book-cells">${cells.map(value=>`<i class="c${value}"></i>`).join("")}</div>`:`<div class="book-letters"><b>А</b><b>Б</b><b>В</b></div>`}
+    <strong>${escapeHtml(item.title)}</strong>
+  </div>`;
+}

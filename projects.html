@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Реализирани образователни и културни проекти за българските общности в чужбина.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dairy.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mobile.css">
+  <title>Реализирани проекти | В помощ на българските училища в чужбина</title>
+</head>
+<body data-page="projects">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero projects-video-hero">
+      <div class="container">
+        <div class="page-hero-box projects-video-box">
+          <video class="projects-hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <source src="assets/videos/projects-background.mp4" type="video/mp4">
+          </video>
+          <span class="projects-hero-shade" aria-hidden="true"></span>
+          <div class="projects-hero-copy">
+            <span class="eyebrow">Споделен образователен опит</span>
+            <h1>Реализирани проекти</h1>
+            <p>Образователни, културни и дигитални инициативи, представени с техните материали, електронни книги, видео ресурси и резултати.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section project-scope-section">
+      <div class="container">
+        <nav class="project-scope-tabs" id="projectScopeTabs" aria-label="Категории проекти">
+          <a href="projects.html?scope=ours" data-scope="ours">Нашите проекти</a>
+          <a href="projects.html?scope=shared" data-scope="shared">Вашите проекти</a>
+          <a href="projects.html?scope=all" data-scope="all">Всички проекти</a>
+        </nav>
+
+        <div class="section-head section-head-centered project-scope-heading">
+          <div>
+            <span class="kicker" id="projectScopeKicker">Нашият опит</span>
+            <h2 id="projectScopeTitle">Нашите реализирани проекти</h2>
+            <p id="projectScopeText">Проекти, разработени и реализирани от екипа на платформата заедно с партньорски български училища и организации.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar project-filter-bar">
+          <input class="form-control search-input" id="projectSearch" placeholder="Търсене по проект, година или държава...">
+          <span class="project-count" id="projectCount"></span>
+        </div>
+
+        <div class="project-timeline" id="projectGrid"></div>
+        <nav class="pagination" id="projectPagination" aria-label="Страници с реализирани проекти"></nav>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n-content.js"></script>
+  <script src="content-pages.js"></script>
+</body>
+</html>

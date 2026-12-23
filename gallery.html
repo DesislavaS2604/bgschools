@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Снимки от образователни проекти, събития и инициативи на българските училища в чужбина.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dairy.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mobile.css">
+  <title>Галерия | В помощ на българските училища в чужбина</title>
+</head>
+<body data-page="gallery">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-box gallery-collage-hero">
+          <div class="gallery-hero-collage" aria-hidden="true">
+            <img src="assets/images/gallery/erasmus-week.jpg" alt="">
+            <img src="assets/images/gallery/cyprus-forum.jpg" alt="">
+            <img src="assets/images/gallery/ishirkov-burgos.jpg" alt="">
+            <img src="assets/images/gallery/pomagalo.jpg" alt="">
+            <img src="assets/images/gallery/st-john-rila.jpg" alt="">
+            <img src="assets/images/gallery/maestro-miroslav.jpg" alt="">
+          </div>
+          <div class="gallery-hero-copy">
+            <span class="eyebrow">Снимки и събития</span>
+            <h1>Галерия</h1>
+            <p>Моменти от образователни проекти, международни форуми, училищни инициативи и представяния.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section">
+      <div class="container">
+        <div class="gallery-grid" id="galleryGrid">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-lightbox" id="siteLightbox" hidden aria-modal="true" role="dialog" aria-label="Увеличен преглед на снимка">
+    <button class="site-lightbox-close" id="siteLightboxClose" type="button" aria-label="Затвори">×</button>
+    <button class="site-lightbox-arrow" id="siteLightboxPrev" type="button" aria-label="Предишна снимка">←</button>
+    <figure>
+      <img id="siteLightboxImage" src="" alt="">
+      <figcaption><strong id="siteLightboxCaption"></strong><span id="siteLightboxCounter"></span></figcaption>
+      <div class="site-lightbox-thumbs" id="siteLightboxThumbs"></div>
+    </figure>
+    <button class="site-lightbox-arrow" id="siteLightboxNext" type="button" aria-label="Следваща снимка">→</button>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n-content.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

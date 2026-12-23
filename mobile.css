@@ -1,0 +1,97 @@
+/* Версия 47: телефон и таблет. Зарежда се последен. */
+[hidden]{display:none!important}
+.submenu-toggle{display:none}
+.form-status:empty{display:none}
+.form-status{margin:14px 0 0;font-weight:700;color:var(--primary)}
+.form-note{margin:14px 0 0;font-size:.86rem;color:var(--muted);text-align:left!important}
+.form-note a{color:var(--primary);font-weight:700;overflow-wrap:anywhere}
+.contact-info-value{overflow-wrap:anywhere}
+.draft-bar{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;
+  padding:10px 18px;border-radius:6px;background:#211a26;color:#fff;
+  font-size:.86rem;font-weight:700;text-align:center;box-shadow:0 12px 30px rgba(11,37,69,.3);
+}
+
+/* Панел за редакция */
+.admin-login{max-width:520px;margin:0 auto}
+.admin-login .btn{width:100%;margin-top:10px}
+.admin-remember{display:flex;align-items:center;gap:10px;margin:4px 0 10px;font-weight:600}
+.admin-remember input{width:20px;height:20px}
+.admin-publish{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.admin-publish p{margin:4px 0 0}
+.admin-publish-actions{display:flex;gap:10px;flex-wrap:wrap}
+.admin-publish button:disabled,.admin-tools button:disabled{opacity:.45;cursor:default}
+.admin-tools{display:grid;gap:8px;margin-top:18px}
+.admin-tools .btn{width:100%}
+
+.menu-bars{display:grid;gap:5px;width:20px}
+.menu-bars i{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .22s ease,opacity .22s ease}
+.menu-toggle[aria-expanded="true"] .menu-bars i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] .menu-bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] .menu-bars i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+@media(max-width:1320px){
+  #site-header .menu-toggle{width:46px;height:46px;padding:0;color:#211a26}
+  html.menu-open{overflow:hidden}
+  html body #site-header .main-nav{
+    position:absolute;top:calc(100% + 8px);left:0;right:0;
+    padding:8px;border-radius:8px;border:1px solid var(--border);background:#fff;
+    box-shadow:0 24px 60px rgba(11,37,69,.24);
+    max-height:calc(100vh - var(--menu-top,130px) - 24px);
+    max-height:calc(100dvh - var(--menu-top,130px) - 24px);
+    overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;
+  }
+  /* Без мащабиране, за да не се размества отвореното меню. */
+  #site-header.is-scrolled .header-inner{transform:none}
+  #site-header .main-nav .nav-item{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    flex:none;border-bottom:1px solid var(--border);
+  }
+  #site-header .main-nav .nav-item:last-child{border-bottom:0}
+  html body #site-header .main-nav .nav-link{
+    min-height:48px;padding:10px 14px;border-radius:12px;font-size:1rem;justify-content:flex-start;
+  }
+  #site-header .main-nav .nav-link::after,
+  #site-header .main-nav .nav-link .nav-caret{display:none}
+  #site-header .submenu-toggle{
+    display:grid;place-items:center;width:48px;height:48px;padding:0;
+    border:0;border-radius:12px;background:transparent;color:#334155;cursor:pointer;
+  }
+  #site-header .submenu-toggle .nav-caret{margin:0;transform:rotate(45deg) translate(-2px,-2px)}
+  #site-header .submenu-open .submenu-toggle .nav-caret{transform:rotate(225deg) translate(-2px,-2px)}
+  #site-header .main-nav .submenu{
+    display:none;grid-column:1/-1;position:static;width:auto;min-width:0;
+    margin:0;padding:0 0 10px 14px;border:0;box-shadow:none;background:transparent;
+    opacity:1;visibility:visible;transform:none!important;
+  }
+  #site-header .main-nav .submenu-open>.submenu{display:block}
+  #site-header .main-nav .submenu::before,
+  #site-header .resource-flyout-caret{display:none!important}
+  #site-header .main-nav .submenu a{
+    display:flex!important;align-items:center;min-height:44px;padding:8px 14px;
+    border-bottom:0!important;font-size:.94rem;white-space:normal;
+  }
+  #site-header .resource-submenu-flyout{
+    position:static;margin:0 0 6px 14px;padding:0 0 0 6px;border:0;border-left:2px solid var(--border);
+    border-radius:0;box-shadow:none;background:transparent;opacity:1;visibility:visible;transform:none!important;
+  }
+  #site-header .resource-submenu-flyout a{opacity:1!important;transform:none!important}
+}
+
+@media(max-width:700px){
+  html body:not(#_) #site-header .header-inner{gap:8px;min-height:66px}
+  .header-tools{gap:6px}
+  .lang-button{gap:6px;padding:0 8px 0 7px}
+  #site-header .header-inner .brand{max-width:none;min-width:0;gap:10px}
+  #site-header .header-inner .brand-mark{flex:none}
+  #site-header .header-inner .brand-text{min-width:0}
+  #site-header .header-inner .brand-text strong{font-size:.86rem;line-height:1.25;white-space:normal}
+  #site-header .header-inner .brand-text>span{display:none!important}
+
+  /* Подравняване вляво: двустранното оставя големи дупки на тесен екран. */
+  main p,main li,main blockquote{text-align:start!important;hyphens:manual!important}
+  main .resource-coming-soon p,main .alphabet-preview-intro p{text-align:center!important}
+
+  /* iOS увеличава страницата при полета с по-малък шрифт. */
+  main input,main select,main textarea,main .form-control{font-size:16px!important}
+}

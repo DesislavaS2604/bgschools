@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Новини, инициативи и добри практики от българските училища и общности по света.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dairy.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mobile.css">
+  <title>Новини | В помощ на българските училища в чужбина</title>
+</head>
+<body data-page="news">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero news-video-hero">
+      <div class="container">
+        <div class="page-hero-box news-video-box">
+          <video class="news-hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <source src="assets/videos/news-background.mp4" type="video/mp4">
+          </video>
+          <span class="news-hero-shade" aria-hidden="true"></span>
+          <div class="news-hero-copy">
+            <span class="eyebrow">Актуално</span>
+            <h1>Новини</h1>
+            <p>Актуална информация, инициативи и важни съобщения.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="news-featured-section">
+      <div class="container">
+        <article class="news-featured" id="newsFeatured"></article>
+      </div>
+    </section>
+
+    <section class="section" id="newsRecentSection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Още актуални</span>
+            <h2>Последни новини</h2>
+            <p>След най-новата публикация представяме следващите три актуални новини.</p>
+          </div>
+          <a class="btn btn-outline" href="news.html?view=all" id="allNewsButton">Всички новини</a>
+        </div>
+        <div class="grid grid-3" id="newsRecentGrid"></div>
+      </div>
+    </section>
+
+    <section class="section hidden" id="allNewsSection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Архив</span>
+            <h2>Всички новини</h2>
+            <p>Новините са подредени от най-новата към най-старата.</p>
+          </div>
+          <a class="btn btn-outline" href="news.html">Към най-новите</a>
+        </div>
+
+        <div class="filter-bar news-filter-bar">
+          <input class="form-control search-input" id="newsSearch" placeholder="Търсене в новините...">
+          <span class="project-count" id="newsCount"></span>
+        </div>
+
+        <div class="grid grid-3" id="newsAllGrid"></div>
+        <nav class="pagination" id="newsPagination" aria-label="Страници с новини"></nav>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n-content.js"></script>
+  <script src="content-pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Мисия, цели и екип на платформата за българските училища и общности в чужбина.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dairy.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mobile.css">
+  <title>За нас | В помощ на българските училища в чужбина</title>
+</head>
+<body data-page="about">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero page-hero-centered about-hero">
+      <div class="container">
+        <div class="page-hero-box">
+          <span class="eyebrow">Кои сме ние</span>
+          <h1>За нас</h1>
+          <p>Създаваме свободно и устойчиво дигитално пространство за българските училища, учители, родители, ученици и общности зад граница.</p>
+
+          <div class="about-tabs" role="tablist" aria-label="Раздели За нас">
+            <button
+              class="about-tab active"
+              id="aboutTabGoals"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="aboutPanelGoals"
+              data-about-tab="goals">
+              <span data-icon="target"></span>
+              Цели
+            </button>
+            <button
+              class="about-tab"
+              id="aboutTabTeam"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="aboutPanelTeam"
+              data-about-tab="team">
+              <span data-icon="users"></span>
+              Екип
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-content-section">
+      <div class="container">
+        <div
+          class="about-tab-panel active"
+          id="aboutPanelGoals"
+          role="tabpanel"
+          aria-labelledby="aboutTabGoals"
+          data-about-panel="goals">
+          <div class="section-head section-head-centered">
+            <div>
+              <span class="kicker">Посока и развитие</span>
+              <h2>Нашите цели</h2>
+              <p>Основните насоки, които определят развитието на платформата и работата с българските училища в чужбина.</p>
+            </div>
+          </div>
+          <div class="grid grid-3" id="goalsGrid"></div>
+        </div>
+
+        <div
+          class="about-tab-panel"
+          id="aboutPanelTeam"
+          role="tabpanel"
+          aria-labelledby="aboutTabTeam"
+          data-about-panel="team"
+          hidden>
+          <div class="section-head section-head-centered">
+            <div>
+              <span class="kicker">Хората зад проекта</span>
+              <h2>Екип</h2>
+              <p>Изберете профил, за да отворите индивидуалната портфолио страница.</p>
+            </div>
+          </div>
+          <div class="team-grid" id="teamGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n-content.js"></script>
+  <script src="about.js"></script>
+</body>
+</html>

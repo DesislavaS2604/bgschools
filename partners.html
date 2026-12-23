@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Партньори на платформата от Кипър, Испания, Гърция и други държави.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Sofia+Sans:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-dairy.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="mobile.css">
+  <title>Партньори | В помощ на българските училища в чужбина</title>
+</head>
+<body data-page="partners">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero partners-video-hero">
+      <div class="container">
+        <div class="page-hero-box partners-video-box">
+          <video class="partners-hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/images/partners/partners-map-transparent.png">
+            <source src="assets/videos/partners-map-transparent.webm" type="video/webm">
+          </video>
+          <span class="partners-hero-shade" aria-hidden="true"></span>
+          <div class="partners-hero-copy partners-video-copy">
+            <span class="eyebrow">Сътрудничество</span>
+            <h1>Нашите партньори</h1>
+            <p>Организации, български училища и културно-образователни общности, с които реализираме съвместни инициативи в Кипър, Испания, Гърция и други държави.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section"><div class="container">
+      <div class="filter-bar"><input class="form-control search-input" id="partnerSearch" placeholder="Търсене по партньор, град или държава..."></div>
+      <div class="grid grid-2" id="partnerGrid"></div>
+    </div></section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n-content.js"></script>
+  <script src="content-pages.js"></script>
+</body>
+</html>
