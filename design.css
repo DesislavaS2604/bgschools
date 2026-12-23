@@ -443,8 +443,20 @@ html body:not(#_) .st-subscribe .btn:hover{background:var(--red)!important}
 
 @media(max-width:1000px){
   html body:not(#_) .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .st-hero-grid{grid-template-columns:minmax(0,1fr);min-height:0}
-  .st-slider{max-width:620px}
+  /* Начало на телефон и таблет: видеото е само зад текста, в рамка като на другите раздели, а новините са под него. */
+  .st-hero{display:grid;grid-template:minmax(400px,auto) auto/minmax(0,1fr);row-gap:20px;width:calc(100% - 48px);margin:28px auto 0;background:none;overflow:visible}
+  .st-hero-grid{display:contents}
+  .st-hero::before,.st-video,.st-writing,.st-copy{grid-area:1/1/2/2}
+  .st-hero::before,.st-video{border-radius:18px 18px 0 0}
+  .st-video{background:var(--ink)}
+  .st-hero::before{background:linear-gradient(rgba(33,26,38,.55),rgba(33,26,38,.68) 55%,rgba(33,26,38,.9))}
+  html body:not(#_) .st-hero::after{grid-area:1/1/2/2;align-self:end;margin-bottom:-1px;-webkit-mask-position:50% 50%;mask-position:50% 50%}
+  .st-copy{position:relative;z-index:2;align-self:center;padding:30px 18px 58px;text-align:center}
+  html body:not(#_) .st-copy h1{font-size:clamp(2.5rem,8vw,4.2rem);line-height:1;margin-bottom:14px}
+  html body:not(#_) .st-copy p{text-align:center!important;margin:0 auto 22px}
+  .st-actions{justify-content:center}
+  .st-writing{padding:24px 18px 60px}
+  .st-slider{grid-area:2/1;width:100%;max-width:620px;margin-inline:auto;border:1px solid var(--border)}
   .st-tile{min-height:330px}
   .st-index{grid-template-columns:repeat(6,minmax(0,1fr))}
   .st-index a{grid-column:span 2}
@@ -468,7 +480,12 @@ html body:not(#_) .st-subscribe .btn:hover{background:var(--red)!important}
   .product:nth-child(even) .product-visual{order:0}
   .product-visual{min-height:0;padding:36px 20px}
   .product-copy{padding:28px 20px 34px}
-  .st-hero-grid{padding-block:40px}
+  .st-hero{width:calc(100% - 32px);margin-top:16px}
+  .st-script{font-size:1.3rem;margin-bottom:10px}
+  .st-copy p{font-size:1rem}
+  html body:not(#_) .st-copy h1{font-size:2.25rem}
+  .st-actions{gap:8px;flex-wrap:nowrap}
+  html body:not(#_) .st-actions .btn{padding:10px 12px;font-size:.94rem;line-height:1.2}
   .st-tile,.st-tile:nth-child(n){grid-column:1/-1;min-height:300px}
   .st-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .st-index a:nth-child(n){grid-column:auto}

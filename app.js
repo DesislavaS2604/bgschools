@@ -1743,8 +1743,8 @@ function renderShell(){
           </a>
           <button class="menu-toggle" id="menuToggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mainNav"><span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
           <nav class="main-nav" id="mainNav" aria-label="Основна навигация">
-            ${nav.map(item=>`
-              <div class="nav-item ${(item.children.length||item.resourceGroups)?"has-submenu":""} ${activePage===item.href?"active":""}">
+            ${nav.map((item,index)=>`
+              <div style="--step:${index}" class="nav-item ${(item.children.length||item.resourceGroups)?"has-submenu":""} ${activePage===item.href?"active":""}">
                 <a class="nav-link" href="${item.href}">
                   <span>${t(item.key)}</span>
                   ${(item.children.length||item.resourceGroups)?'<span class="nav-caret" aria-hidden="true"></span>':""}
@@ -1758,6 +1758,7 @@ function renderShell(){
                         <a class="resource-audience-link simple-link" href="resources.html?audience=${encodeURIComponent(group.id)}">
                           <span>${escapeHtml(resourceAudienceLabel(group.id))}</span><span class="resource-flyout-caret" aria-hidden="true">→</span>
                         </a>
+                        <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="${escapeHtml(resourceAudienceLabel(group.id))}"><span class="nav-caret" aria-hidden="true"></span></button>
                         <div class="resource-submenu-flyout">
                           ${resourceCategories.map((category,index)=>`<a style="--flyout-index:${index}" href="resources.html?audience=teachers${category!=="Всички"?`&category=${encodeURIComponent(category)}`:""}">${escapeHtml(resourceCategoryLabel(category))}</a>`).join("")}
                         </div>
@@ -1804,19 +1805,39 @@ function renderShell(){
       mainNav.classList.toggle("open",open);
       menuToggle.setAttribute("aria-expanded",String(open));
       document.documentElement.classList.toggle("menu-open",open);
+      if(!open) mainNav.querySelectorAll(".submenu-open").forEach(group=>toggleGroup(group,false,false));
       if(open) mainNav.style.setProperty("--menu-top",`${Math.round(header.querySelector(".site-header").getBoundingClientRect().bottom)}px`);
     };
     menuToggle.addEventListener("click",()=>{ setLangList(false); setMenu(!mainNav.classList.contains("open")); });
     mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>setMenu(false)));
+    /* Мобилно меню: на всяко ниво е отворен най-много един раздел, а височината се сменя плавно. */
+    const groupSelector=".nav-item,.resource-flyout-item";
+    const toggleGroup=(group,open,animate=true)=>{
+      if(group.classList.contains("submenu-open")===open) return;
+      const panel=group.querySelector(":scope>.submenu,:scope>.resource-submenu-flyout");
+      const from=panel.offsetHeight;
+      panel.getAnimations().forEach(animation=>animation.cancel());
+      group.querySelector(":scope>.submenu-toggle").setAttribute("aria-expanded",String(open));
+      group.classList.toggle("submenu-open",open);
+      const settle=()=>{
+        group.classList.remove("submenu-closing");
+        if(!open) group.querySelectorAll(".submenu-open").forEach(inner=>toggleGroup(inner,false,false));
+      };
+      if(!animate||window.matchMedia("(prefers-reduced-motion: reduce)").matches) return settle();
+      group.classList.toggle("submenu-closing",!open);
+      const to=open?panel.offsetHeight:0;
+      panel.animate(
+        [{height:`${from===to?0:from}px`,overflow:"hidden"},{height:`${to}px`,overflow:"hidden"}],
+        {duration:300,easing:"cubic-bezier(.22,.84,.25,1)"}
+      ).onfinish=settle;
+    };
     mainNav.querySelectorAll(".submenu-toggle").forEach(button=>button.addEventListener("click",()=>{
-      const item=button.closest(".nav-item");
-      const open=!item.classList.contains("submenu-open");
-      mainNav.querySelectorAll(".nav-item.submenu-open").forEach(other=>{
-        other.classList.remove("submenu-open");
-        other.querySelector(".submenu-toggle")?.setAttribute("aria-expanded","false");
+      const group=button.closest(groupSelector);
+      const open=!group.classList.contains("submenu-open");
+      [...group.parentElement.children].forEach(other=>{
+        if(other!==group&&other.matches(".submenu-open")) toggleGroup(other,false);
       });
-      item.classList.toggle("submenu-open",open);
-      button.setAttribute("aria-expanded",String(open));
+      toggleGroup(group,open);
     }));
     document.addEventListener("keydown",event=>{
       if(event.key==="Escape"&&!langList.hidden){ setLangList(false); langButton.focus(); }
