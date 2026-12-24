@@ -28,7 +28,7 @@
 - Без тъмната горна лента: цветно глобусче с език и писъмце до разделите.
 
 ## Фон
-`assets/images/site/rila-isolines.svg` са изолинии през 100 м от релефа на Рила около Мусала. Terrain data: produced using Copernicus data and information funded by the European Union - EU-DEM layers; Terrain Tiles, Mapzen.
+`assets/images/site/relief/` съдържа изолинии от релефа на 13 български планини, по една за всяка страница (`RELIEFS` в `app.js`, `--relief` в `design.css`). Terrain data: produced using Copernicus data and information funded by the European Union - EU-DEM layers; Terrain Tiles, Mapzen.
 
 ## Последни функционалности
 

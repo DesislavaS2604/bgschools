@@ -510,9 +510,25 @@ html body:not(#_) .st-subscribe .btn:hover{background:var(--red)!important}
 }
 @media(max-width:350px){html body:not(#_) .header-inner .brand-text{display:none}}
 @media(max-width:700px){html body:not(#_) .header-inner .brand-text strong{font-size:1rem}}
-/* Фон: изолинии от релефа на Рила. Плочката се повтаря без видим шев. */
-html body:not(#_) main{background:#fff url("assets/images/site/rila-isolines.svg") 50% 0/1600px auto!important}
-@media(max-width:760px){html body:not(#_) main{background-size:1040px auto!important}}
+/* Фон: изолинии от релефа на българска планина, различна за всяка страница. Плочките се повтарят без видим шев. */
+html body:not(#_) main{background:#fff var(--relief) 50% 0/1600px auto!important}
+body{--relief:url("assets/images/site/relief/rila.svg")}
+body[data-page="news"]{--relief:url("assets/images/site/relief/vitosha.svg")}
+body[data-page="resources"]{--relief:url("assets/images/site/relief/pirin.svg")}
+body[data-page="projects"]{--relief:url("assets/images/site/relief/stara-planina.svg")}
+body[data-page="products"]{--relief:url("assets/images/site/relief/rodopi.svg")}
+body[data-page="partners"]{--relief:url("assets/images/site/relief/belasitsa.svg")}
+body[data-page="gallery"]{--relief:url("assets/images/site/relief/osogovo.svg")}
+body[data-page="parents"]{--relief:url("assets/images/site/relief/sredna-gora.svg")}
+body[data-page="about"]{--relief:url("assets/images/site/relief/slavyanka.svg")}
+body[data-page="contacts"]{--relief:url("assets/images/site/relief/strandzha.svg")}
+body[data-page="news-detail"]{--relief:url("assets/images/site/relief/plana.svg")}
+body[data-page="project-detail"]{--relief:url("assets/images/site/relief/verila.svg")}
+body[data-page="team-profile"]{--relief:url("assets/images/site/relief/sakar.svg")}
+html body:not(#_) main .section{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.relief-note{display:flex;align-items:center;gap:8px;width:min(1240px,calc(100% - 48px));margin:-16px auto 0;padding-bottom:20px;font-size:.84rem;line-height:1.35;color:#4a6a7a}
+.relief-note svg{width:24px;height:14px;flex:none}
+@media(max-width:760px){html body:not(#_) main{background-size:1040px auto!important}.relief-note{width:calc(100% - 32px)}}
 .footer-map{margin-top:6px;font-size:.86rem;opacity:.9}
 
 /* ---------- Изравняване на по-старите компоненти с новата визия ---------- */

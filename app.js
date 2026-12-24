@@ -1523,6 +1523,42 @@ function saveData(data){
   localStorage.setItem(DRAFT_KEY,JSON.stringify(data));
   window.dispatchEvent(new Event("site-data-updated"));
 }
+/* Релефът във фона: планина и най-висок връх за всяка страница. Картите са в design.css. */
+const RELIEFS={
+  "start":{bg:["Рила", "Мусала"],en:["Rila", "Musala"],es:["Rila", "Musala"],it:["Rila", "Musala"],el:["Ρίλα", "Μουσάλα"],height:2925},
+  "news":{bg:["Витоша", "Черни връх"],en:["Vitosha", "Cherni Vrah"],es:["Vitosha", "Cherni Vrah"],it:["Vitosha", "Cherni Vrah"],el:["Βίτοσα", "Τσέρνι Βραχ"],height:2290},
+  "resources":{bg:["Пирин", "Вихрен"],en:["Pirin", "Vihren"],es:["Pirin", "Vihren"],it:["Pirin", "Vihren"],el:["Πιρίν", "Βίχρεν"],height:2914},
+  "projects":{bg:["Стара планина", "Ботев"],en:["Balkan Mountains", "Botev"],es:["Montes Balcanes", "Botev"],it:["Monti Balcani", "Botev"],el:["Αίμος", "Μπότεφ"],height:2376},
+  "products":{bg:["Родопите", "Голям Перелик"],en:["Rhodope Mountains", "Golyam Perelik"],es:["Montes Ródope", "Golyam Perelik"],it:["Monti Rodopi", "Golyam Perelik"],el:["Ροδόπη", "Γκολιάμ Περελίκ"],height:2191},
+  "partners":{bg:["Беласица", "Радомир"],en:["Belasitsa", "Radomir"],es:["Belasitsa", "Radomir"],it:["Belasitsa", "Radomir"],el:["Μπέλες", "Ράντομιρ"],height:2029},
+  "gallery":{bg:["Осогово", "Руен"],en:["Osogovo", "Ruen"],es:["Osogovo", "Ruen"],it:["Osogovo", "Ruen"],el:["Όσογκοβο", "Ρούεν"],height:2251},
+  "parents":{bg:["Средна гора", "Голям Богдан"],en:["Sredna Gora", "Golyam Bogdan"],es:["Sredna Gora", "Golyam Bogdan"],it:["Sredna Gora", "Golyam Bogdan"],el:["Σρέντνα Γκορά", "Γκολιάμ Μπογκντάν"],height:1604},
+  "about":{bg:["Славянка", "Гоцев връх"],en:["Slavyanka", "Gotsev Vrah"],es:["Slavyanka", "Gotsev Vrah"],it:["Slavyanka", "Gotsev Vrah"],el:["Όρβηλος", "Γκότσεφ Βραχ"],height:2212},
+  "contacts":{bg:["Странджа", "Голямо Градище"],en:["Strandzha", "Golyamo Gradishte"],es:["Strandzha", "Golyamo Gradishte"],it:["Strandzha", "Golyamo Gradishte"],el:["Στράντζα", "Γκολιάμο Γκράντιστε"],height:710},
+  "news-detail":{bg:["Плана", "Манастирище"],en:["Plana", "Manastirishte"],es:["Plana", "Manastirishte"],it:["Plana", "Manastirishte"],el:["Πλάνα", "Μαναστίριστε"],height:1338},
+  "project-detail":{bg:["Верила", "Голям Дебелец"],en:["Verila", "Golyam Debelets"],es:["Verila", "Golyam Debelets"],it:["Verila", "Golyam Debelets"],el:["Βερίλα", "Γκολιάμ Ντεμπέλετς"],height:1415},
+  "team-profile":{bg:["Сакар", "Вишеград"],en:["Sakar", "Vishegrad"],es:["Sakar", "Vishegrad"],it:["Sakar", "Vishegrad"],el:["Σακάρ", "Βισεγκράντ"],height:856}
+};
+const RELIEF_LABEL={
+  bg:(mountain,peak,height)=>`Релеф: ${mountain}, ${/връх$/.test(peak)?"":"връх "}${peak}, ${height} м`,
+  en:(mountain,peak,height)=>`Relief: ${mountain}, ${peak}${/Vrah$/.test(peak)?"":" peak"}, ${height} m`,
+  es:(mountain,peak,height)=>`Relieve: ${mountain}, pico ${peak}, ${height} m`,
+  it:(mountain,peak,height)=>`Rilievo: ${mountain}, cima ${peak}, ${height} m`,
+  el:(mountain,peak,height)=>`Ανάγλυφο: ${mountain}, κορυφή ${peak}, ${height} μ.`
+};
+function addReliefNote(){
+  const main=document.querySelector("main");
+  const relief=RELIEFS[document.body.dataset.page];
+  if(!main||!relief) return;
+  const lang=RELIEF_LABEL[getLang()]?getLang():"bg";
+  const note=document.createElement("p");
+  note.className="relief-note";
+  note.innerHTML=`<svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M1 13 8.5 2l4.5 6.5L16 5l7 8z"/></svg><span></span>`;
+  note.lastElementChild.textContent=RELIEF_LABEL[lang](...relief[lang],relief.height);
+  /* На началната страница последната секция е цветна, затова надписът е над нея. */
+  main.insertBefore(note,main.querySelector(":scope>.st-subscribe"));
+}
+
 /* Езици: знамето се рисува върху глобусчето в менюто (поле 24×24). */
 const LANGUAGES=[
   {id:"bg",short:"БГ",name:"Български",flag:'<path fill="#fff" d="M0 0h24v8H0z"/><path fill="#00966e" d="M0 8h24v8H0z"/><path fill="#d62612" d="M0 16h24v8H0z"/>'},
@@ -1858,6 +1894,9 @@ function renderShell(){
     }
   }
 
+  /* След скриптовете на страницата: подробните страници сами изграждат съдържанието си. */
+  window.setTimeout(addReliefNote);
+
   const footer=document.getElementById("site-footer");
   if(footer){
     footer.innerHTML=`
@@ -1893,7 +1932,7 @@ function renderShell(){
           </div>
         </div>
         <div class="container footer-bottom">© ${new Date().getFullYear()} ${escapeHtml(s.siteName)}
-          <div class="footer-map"><span>Линиите във фона са релефът на Рила.</span> <span>Данни: Copernicus EU-DEM, Европейски съюз; Mapzen</span></div>
+          <div class="footer-map"><span>Линиите във фона са релефът на българските планини.</span> <span>Данни: Copernicus EU-DEM, Европейски съюз; Mapzen</span></div>
         </div>
       </footer>`;
   }
