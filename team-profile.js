@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const returnUrl="about.html#team";
 
   if(!member){
-    document.title="Профилът не е намерен";
+    setPageMeta({title:"Профилът не е намерен",missing:true});
     page.innerHTML=`<section class="section"><div class="container"><div class="card empty-state">
       <h1>Профилът не е намерен</h1>
       <p>Избраният член на екипа не съществува или е премахнат.</p>
@@ -130,7 +130,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     return;
   }
 
-  document.title=`${member.name} | Портфолио`;
+  setPageMeta({title:`${member.name} | Портфолио`,description:member.shortBio,image:member.image,param:"member",value:member.slug});
   page.innerHTML=`
     <section class="profile-hero">
       <div class="container">

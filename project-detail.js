@@ -15,7 +15,7 @@ function renderResource(resource,index){
     const videoId=String(resource.videoId||"").trim();
     const title=resource.title||"Видео представяне";
     const poster=resource.poster||"";
-    const embedUrl=resource.embedUrl||`https://www.youtube.com/embed/${encodeURIComponent(videoId)}`;
+    const embedUrl=(resource.embedUrl||`https://www.youtube.com/embed/${encodeURIComponent(videoId)}`).replace("//www.youtube.com/","//www.youtube-nocookie.com/");
     return `<section class="project-resource-panel ${index===0?"active":""}" data-resource-panel="${index}">
       <div class="project-resource-heading">
         <span class="kicker">Видео ресурс</span>
@@ -34,6 +34,7 @@ function renderResource(resource,index){
           <span class="project-video-caption">Пусни видеото</span>
         </button>
       </div>
+      <p class="embed-note">Видеото се зарежда от YouTube едва когато го пуснете. Тогава YouTube може да използва бисквитки.</p>
       <a class="btn btn-outline project-external-button" href="${escapeHtml(resource.url||"#")}" target="_blank" rel="noopener">Отвори видеото в YouTube ↗</a>
     </section>`;
   }
@@ -45,13 +46,13 @@ function renderResource(resource,index){
         <h2>${escapeHtml(resource.title||"Електронна книга")}</h2>
       </div>
       <div class="project-flipbook-frame">
-        <iframe
-          allowfullscreen
-          allow="autoplay; fullscreen; clipboard-write"
-          scrolling="no"
-          loading="lazy"
-          src="${escapeHtml(resource.url||"")}"></iframe>
+        <button class="flipbook-open" type="button" data-flipbook-src="${escapeHtml(resource.url||"")}" data-flipbook-title="${escapeHtml(resource.title||"Електронна книга")}">
+          ${iconSvg("book","flipbook-icon")}
+          <strong>${escapeHtml(resource.title||"Електронна книга")}</strong>
+          <span class="btn btn-primary">Разгледай книгата тук</span>
+        </button>
       </div>
+      <p class="embed-note">Книгата се зарежда от Heyzine едва когато я отворите. Тогава Heyzine може да използва бисквитки.</p>
       <a class="btn btn-outline project-external-button" href="${escapeHtml(resource.url||"#")}" target="_blank" rel="noopener">Отвори книгата в нов прозорец ↗</a>
     </section>`;
   }
@@ -151,6 +152,21 @@ function initVideoPosters(){
   });
 }
 
+function initFlipbooks(){
+  document.querySelectorAll(".flipbook-open").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const source=button.dataset.flipbookSrc;
+      if(!/^https:\/\//.test(source)) return;
+      button.parentElement.innerHTML=`<iframe
+        src="${escapeHtml(source)}"
+        title="${escapeHtml(button.dataset.flipbookTitle)}"
+        allow="autoplay; fullscreen; clipboard-write"
+        scrolling="no"
+        allowfullscreen></iframe>`;
+    });
+  });
+}
+
 function initResourceTabs(){
   document.querySelectorAll("[data-resource-tab]").forEach(button=>{
     button.addEventListener("click",()=>{
@@ -195,7 +211,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const returnUrl=getReturnUrl("projects.html");
 
   if(!project){
-    document.title="Проектът не е намерен";
+    setPageMeta({title:"Проектът не е намерен",missing:true});
     page.innerHTML=`<section class="section"><div class="container"><div class="card empty-state">
       <h1>Проектът не е намерен</h1>
       <p>Избраният проект не съществува или е премахнат.</p>
@@ -204,7 +220,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     return;
   }
 
-  document.title=`${project.title} | Реализирани проекти`;
+  setPageMeta({title:`${project.title} | Реализирани проекти`,description:project.summary,image:project.image,param:"project",value:project.slug});
   page.innerHTML=`
     <section class="project-detail-hero">
       <div class="container">
@@ -248,5 +264,6 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   initResourceTabs();
   initVideoPosters();
+  initFlipbooks();
   initProjectGallery();
 });

@@ -1667,6 +1667,28 @@ function currentPage(){
   const file=(location.pathname.split("/").pop() || "index.html").toLowerCase();
   return file;
 }
+/* Заглавие, описание и постоянен адрес за Google на страниците, които се сглобяват от съдържанието. */
+function setPageMeta({title,description,image,param,value,missing}){
+  const set=(selector,attribute,text)=>document.head.querySelector(selector)?.setAttribute(attribute,text);
+  document.title=title;
+  if(missing){
+    const robots=document.createElement("meta");
+    robots.name="robots"; robots.content="noindex";
+    document.head.appendChild(robots);
+    return;
+  }
+  const canonical=document.head.querySelector('link[rel="canonical"]');
+  const url=`${canonical.href.split("?")[0]}?${param}=${encodeURIComponent(value)}`;
+  canonical.href=url;
+  set('meta[property="og:url"]',"content",url);
+  set('meta[property="og:title"]',"content",title);
+  if(description){
+    const text=String(description).replace(/\s+/g," ").trim().slice(0,200);
+    set('meta[name="description"]',"content",text);
+    set('meta[property="og:description"]',"content",text);
+  }
+  if(image&&!/^data:/.test(image)) set('meta[property="og:image"]',"content",new URL(image,url).href);
+}
 function currentRelativeUrl(anchor=""){
   const file=location.pathname.split("/").pop()||"index.html";
   const cleanAnchor=String(anchor||"").replace(/^#/,"").trim();

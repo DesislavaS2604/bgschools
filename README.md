@@ -27,6 +27,12 @@
 - Текстът на началната страница се появява плавно след изписания надпис.
 - Без тъмната горна лента: цветно глобусче с език и писъмце до разделите.
 
+## Google и споделяне
+- Адресът на сайта е записан в `<head>` на всяка страница (canonical, og:url, og:image), в `sitemap.xml` и като `<base>` в `404.html`. При собствен домейн трябва да се смени навсякъде.
+- `sitemap.xml` се обновява сам при „Публикувай“ от панела.
+- Видеата и електронните книги се зареждат от YouTube и Heyzine само след натискане. Сайтът сам не слага бисквитки.
+- Шрифтовете са в `assets/fonts` (SIL Open Font License).
+
 ## Фон
 `assets/images/site/relief/` съдържа изолинии от релефа на 13 български планини, по една за всяка страница (`RELIEFS` в `app.js`, `--relief` в `design.css`). Terrain data: produced using Copernicus data and information funded by the European Union - EU-DEM layers; Terrain Tiles, Mapzen.
 

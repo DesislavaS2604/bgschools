@@ -86,6 +86,20 @@ function extractImages(data){
   };
   return {content:walk(data),files:[...files.values()]};
 }
+/* Карта на сайта за Google: основните страници и всяка новина, проект и профил. */
+function siteAddress(){
+  if(/^https?:$/.test(location.protocol)&&!["localhost","127.0.0.1"].includes(location.hostname)) return new URL(".",location.href).href;
+  const [owner,name]=session.repo.split("/");
+  return `https://${owner.toLowerCase()}.github.io/${name}/`;
+}
+function buildSitemap(data,address){
+  const item=(page,param,value)=>`${page}?${param}=${encodeURIComponent(value)}`;
+  const paths=["","news.html","resources.html","projects.html","products.html","partners.html","gallery.html","parents.html","about.html","contacts.html",
+    ...(data.news||[]).filter(news=>news.id).map(news=>item("news-detail.html","news",news.id)),
+    ...(data.projects||[]).filter(project=>project.slug).map(project=>item("project-detail.html","project",project.slug)),
+    ...(data.team||[]).filter(member=>member.slug).map(member=>item("team-profile.html","member",member.slug))];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(path=>`<url><loc>${escapeHtml(address+path)}</loc></url>`).join("\n")}\n</urlset>\n`;
+}
 async function publish(){
   const base=`/repos/${session.repo}/git`;
   const head=(await github(`${base}/ref/heads/${session.branch}`)).object.sha;
@@ -101,6 +115,7 @@ async function publish(){
     tree.push({path:file.path,mode:"100644",type:"blob",sha:blob.sha});
   }
   tree.push({path:CONTENT_FILE,mode:"100644",type:"blob",content:`${CONTENT_HEAD}${JSON.stringify(content,null,1)};\n`});
+  tree.push({path:"sitemap.xml",mode:"100644",type:"blob",content:buildSitemap(content,siteAddress())});
   const parent=await github(`${base}/commits/${head}`);
   const newTree=await github(`${base}/trees`,{method:"POST",body:{base_tree:parent.tree.sha,tree}});
   const commit=await github(`${base}/commits`,{method:"POST",body:{message:"Обновено съдържание от панела",tree:newTree.sha,parents:[head]}});

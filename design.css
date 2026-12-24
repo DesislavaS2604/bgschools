@@ -587,3 +587,10 @@ html body:not(#_) .goal-toggle-main{display:grid!important;grid-template-columns
 html body:not(#_) .goal-toggle-main .card-icon{margin:0!important}
 html body:not(#_) .project-resource-heading :is(span,h3,h2){text-align:start!important}
 html body:not(#_) .site-footer .brand-text>span{color:#cfc6cf!important}
+
+/* Външно съдържание, което се зарежда само при натискане */
+.embed-note{margin:14px 0 0;font-size:.92rem;color:var(--muted)}
+.flipbook-open{display:grid;place-content:center;justify-items:center;gap:18px;width:100%;height:100%;padding:28px;border:0;background:var(--sky);color:var(--ink);text-align:center}
+.flipbook-open strong{font-family:var(--head);font-size:1.9rem;line-height:1.1;max-width:18em}
+.flipbook-icon{width:64px;height:64px}
+.project-flipbook-frame:has(.flipbook-open){height:380px}

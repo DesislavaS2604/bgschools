@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const returnUrl=getReturnUrl("news.html");
 
   if(!news){
-    document.title="Новината не е намерена";
+    setPageMeta({title:"Новината не е намерена",missing:true});
     page.innerHTML=`<section class="section"><div class="container"><div class="card empty-state">
       <h1>Новината не е намерена</h1>
       <p>Избраната публикация не съществува или е премахната.</p>
@@ -213,7 +213,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     return;
   }
 
-  document.title=`${news.title} | Новини`;
+  setPageMeta({title:`${news.title} | Новини`,description:news.summary,image:news.image,param:"news",value:news.id});
   page.innerHTML=`
     <article>
       <header class="news-detail-hero">
