@@ -1677,10 +1677,11 @@ function setPageMeta({title,description,image,param,value,missing}){
     document.head.appendChild(robots);
     return;
   }
-  const canonical=document.head.querySelector('link[rel="canonical"]');
-  const url=`${canonical.href.split("?")[0]}?${param}=${encodeURIComponent(value)}`;
-  canonical.href=url;
-  set('meta[property="og:url"]',"content",url);
+  /* В HTML-а нарочно няма постоянен адрес: Facebook не изпълнява скриптове и би отворил страницата без избраната новина. */
+  const url=`${location.origin}${location.pathname}?${param}=${encodeURIComponent(value)}`;
+  const canonical=document.createElement("link");
+  canonical.rel="canonical"; canonical.href=url;
+  document.head.appendChild(canonical);
   set('meta[property="og:title"]',"content",title);
   if(description){
     const text=String(description).replace(/\s+/g," ").trim().slice(0,200);
