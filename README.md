@@ -27,6 +27,9 @@
 - Текстът на началната страница се появява плавно след изписания надпис.
 - Без тъмната горна лента: цветно глобусче с език и писъмце до разделите.
 
+## Фон
+`assets/images/site/rila-isolines.svg` са изолинии през 100 м от релефа на Рила около Мусала. Terrain data: produced using Copernicus data and information funded by the European Union - EU-DEM layers; Terrain Tiles, Mapzen.
+
 ## Последни функционалности
 
 - Реализираните проекти се подреждат с най-новите първи.

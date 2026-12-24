@@ -1892,7 +1892,9 @@ function renderShell(){
             </div>
           </div>
         </div>
-        <div class="container footer-bottom">© ${new Date().getFullYear()} ${escapeHtml(s.siteName)}</div>
+        <div class="container footer-bottom">© ${new Date().getFullYear()} ${escapeHtml(s.siteName)}
+          <div class="footer-map"><span>Линиите във фона са релефът на Рила.</span> <span>Данни: Copernicus EU-DEM, Европейски съюз; Mapzen</span></div>
+        </div>
       </footer>`;
   }
 

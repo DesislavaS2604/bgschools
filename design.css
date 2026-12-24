@@ -198,7 +198,7 @@ html body:not(#_) .page-hero h1{
 html body:not(#_) .page-hero p{color:inherit!important;font-size:1.2rem!important;line-height:1.5!important;margin:0!important;max-width:34em!important;text-shadow:none!important;opacity:1!important}
 
 /* Страници с видео: видеото е зад заглавието, в рамка, с цвета на раздела. */
-html body:not(#_) .page-hero:has(video){background:#fff!important;padding:28px 0 0!important}
+html body:not(#_) .page-hero:has(video){background:none!important;padding:28px 0 0!important}
 html body:not(#_) .page-hero:has(video)::after{display:none!important}
 html body:not(#_) .page-hero:has(video)>.container{width:min(1240px,calc(100% - 48px))!important;margin-inline:auto!important}
 html body:not(#_) .page-hero .page-hero-box:has(video){
@@ -510,7 +510,10 @@ html body:not(#_) .st-subscribe .btn:hover{background:var(--red)!important}
 }
 @media(max-width:350px){html body:not(#_) .header-inner .brand-text{display:none}}
 @media(max-width:700px){html body:not(#_) .header-inner .brand-text strong{font-size:1rem}}
-html body:not(#_) main{background:#fff!important}
+/* Фон: изолинии от релефа на Рила. Плочката се повтаря без видим шев. */
+html body:not(#_) main{background:#fff url("assets/images/site/rila-isolines.svg") 50% 0/1600px auto!important}
+@media(max-width:760px){html body:not(#_) main{background-size:1040px auto!important}}
+.footer-map{margin-top:6px;font-size:.86rem;opacity:.9}
 
 /* ---------- Изравняване на по-старите компоненти с новата визия ---------- */
 html body:not(#_) main :is(.card,.news-body,.team-card-body,.resource-card-body,.project-timeline-body,.profile-copy,.news-detail-copy,.school-card) :is(h2,h3){color:var(--ink)!important}
