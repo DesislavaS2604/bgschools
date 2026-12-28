@@ -97,6 +97,23 @@ function renderResourceArea(resources){
   </section>`;
 }
 
+function renderTeam(project){
+  const team=project.team||[];
+  if(!team.length) return "";
+  return `<section class="section">
+    <div class="container">
+      <h2 class="project-team-title">Екип на проекта</h2>
+      <div class="project-team">
+        ${team.map(person=>`<article>
+          <span>${escapeHtml(person.role)}</span>
+          <h3>${person.profile?`<a href="team-profile.html?member=${encodeURIComponent(person.profile)}">${escapeHtml(person.name)}</a>`:escapeHtml(person.name)}</h3>
+          <p>${escapeHtml(person.place||"")}</p>
+        </article>`).join("")}
+      </div>
+    </div>
+  </section>`;
+}
+
 function renderGallery(project){
   const images=project.gallery||[];
   if(!images.length) return "";
@@ -258,6 +275,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       </div>
     </section>
 
+    ${renderTeam(project)}
     ${renderGallery(project)}
     ${renderResourceArea(project.resources||[])}
   `;

@@ -1572,6 +1572,8 @@ function languageGlobe(id){
   return `<svg class="lang-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true">${languageInfo(id).flag}<g stroke="#211a26" stroke-opacity=".5"><ellipse cx="12" cy="12" rx="5" ry="11.5"/><path d="M12 0v24M0 12h24M2 6h20M2 18h20"/></g><circle cx="12" cy="12" r="11.3" stroke="#211a26" stroke-width="1.4"/></svg>`;
 }
 
+const BELL_SVG=`<svg class="bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a1.6 1.6 0 0 1 1.6 1.7v.6c2.9.7 4.7 3.1 4.7 6.2 0 4 1 5.5 2.2 6.7h-17c1.2-1.2 2.2-2.7 2.2-6.7 0-3.1 1.8-5.5 4.7-6.2v-.6A1.6 1.6 0 0 1 12 2Z"/><circle class="bell-clapper" cx="12" cy="19.6" r="2.2"/></svg>`;
+
 /* Шрифт за дислексия: само по избор на посетителя, запомня се в неговия браузър.
    ADYS няма гръцки букви, затова на гръцки не се предлага. */
 const DYSLEXIA_KEY="bsa_dyslexia";
@@ -1780,7 +1782,6 @@ function renderShell(){
         ["projects.html?scope=all","Всички проекти"]
       ]
     },
-    {href:"products.html",key:"products",children:[]},
     {
       href:"partners.html",key:"schools",
       children:[
@@ -1794,6 +1795,7 @@ function renderShell(){
     {href:"gallery.html",key:"gallery",children:[]},
     {href:"parents.html",key:"parents",children:[]},
     {href:"about.html",key:"about",children:[]},
+    {href:"products.html",key:"products",children:[],highlight:true},
     {href:"contacts.html",key:"contacts",children:[]}
   ];
 
@@ -1812,9 +1814,9 @@ function renderShell(){
           <button class="menu-toggle" id="menuToggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mainNav"><span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
           <nav class="main-nav" id="mainNav" aria-label="Основна навигация">
             ${nav.map((item,index)=>`
-              <div style="--step:${index}" class="nav-item ${(item.children.length||item.resourceGroups)?"has-submenu":""} ${activePage===item.href?"active":""}">
+              <div style="--step:${index}" class="nav-item ${(item.children.length||item.resourceGroups)?"has-submenu":""} ${activePage===item.href?"active":""} ${item.highlight?"nav-highlight":""}">
                 <a class="nav-link" href="${item.href}">
-                  <span>${t(item.key)}</span>
+                  <span>${t(item.key)}</span>${item.highlight?BELL_SVG:""}
                   ${(item.children.length||item.resourceGroups)?'<span class="nav-caret" aria-hidden="true"></span>':""}
                 </a>
                 ${(item.children.length||item.resourceGroups)?`<button class="submenu-toggle" type="button" aria-expanded="false" aria-label="${escapeHtml(t(item.key))}"><span class="nav-caret" aria-hidden="true"></span></button>`:""}
@@ -1945,12 +1947,12 @@ function renderShell(){
             <h3>${t("quick")}</h3>
             <div class="footer-links">
               <a href="resources.html">${t("resources")}</a>
-              <a href="products.html">${t("products")}</a>
               <a href="partners.html">${t("schools")}</a>
               <a href="gallery.html">${t("gallery")}</a>
               <a href="news.html">${t("news")}</a>
               <a href="parents.html">${t("parents")}</a>
               <a href="about.html">${t("about")}</a>
+              <a href="products.html">${t("products")}</a>
             </div>
           </div>
           <div>

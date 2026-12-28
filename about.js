@@ -22,6 +22,21 @@ function renderGoalSubgoals(goal){
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
+  /* Табелка към продуктите: заглавията и корицата идват от панела. */
+  const offer=document.getElementById("aboutOffer");
+  const products=getData().products||[];
+  if(offer&&products.length){
+    const cover=products.find(item=>item.image)?.image;
+    const onSale=products.some(item=>item.status!=="soon"&&isRealLink(item.buyLink));
+    offer.innerHTML=`${BELL_SVG}
+      ${cover?`<img src="${escapeHtml(cover)}" alt="">`:""}
+      <small>${onSale?"Поръчайте сега":"Очаквайте скоро"}</small>
+      <strong>Нашите издания</strong>
+      ${products.slice(0,2).map(item=>`<span>${escapeHtml(item.title)}</span>`).join("")}
+      <b>Виж продуктите</b>`;
+    offer.hidden=false;
+  }
+
   const data=getData();
 
   const goalsGrid=document.getElementById("goalsGrid");

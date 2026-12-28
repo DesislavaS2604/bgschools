@@ -16,7 +16,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   grid.innerHTML=events.length?events.map((item,position)=>`
     <button class="gallery-item" type="button" data-event="${position}">
       <span class="gallery-photo">
-        <img src="${escapeHtml(item.images[0])}" alt="" loading="lazy">
+        ${item.images.slice(1,3).map(source=>`<img class="gallery-under" src="${escapeHtml(source)}" alt="" loading="lazy">`).join("")}
+        <img class="gallery-top" src="${escapeHtml(item.images[0])}" alt="" loading="lazy">
         ${item.images.length>1?`<em>${item.images.length} снимки</em>`:""}
       </span>
       <strong>${escapeHtml(item.title)}</strong>
