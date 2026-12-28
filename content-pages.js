@@ -719,6 +719,12 @@ document.addEventListener("DOMContentLoaded",()=>{
     if(socialRow) socialRow.hidden=!isRealLink(settings.facebook)&&!isRealLink(settings.instagram);
     const formEmail=document.getElementById("contactFormEmail");
     if(formEmail){formEmail.textContent=settings.email;formEmail.href=`mailto:${settings.email}`;}
+    /* Бутоните за сътрудничество попълват темата и отвеждат до формата. */
+    document.querySelectorAll("#partnership [data-subject]").forEach(button=>button.addEventListener("click",()=>{
+      document.getElementById("contactSubject").value=window.siteTranslateText?.(button.dataset.subject)||button.dataset.subject;
+      document.getElementById("contact-form").scrollIntoView({behavior:"smooth",block:"center"});
+      document.getElementById("contactName").focus({preventScroll:true});
+    }));
     const contactStatus=document.getElementById("contactFormStatus");
     connectEmailForm(document.getElementById("contactForm"),{
       subject:"Ново съобщение от сайта",

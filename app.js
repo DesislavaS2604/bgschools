@@ -1572,6 +1572,15 @@ function languageGlobe(id){
   return `<svg class="lang-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true">${languageInfo(id).flag}<g stroke="#211a26" stroke-opacity=".5"><ellipse cx="12" cy="12" rx="5" ry="11.5"/><path d="M12 0v24M0 12h24M2 6h20M2 18h20"/></g><circle cx="12" cy="12" r="11.3" stroke="#211a26" stroke-width="1.4"/></svg>`;
 }
 
+/* Шрифт за дислексия: само по избор на посетителя, запомня се в неговия браузър.
+   ADYS няма гръцки букви, затова на гръцки не се предлага. */
+const DYSLEXIA_KEY="bsa_dyslexia";
+function dyslexiaFontOn(){ return localStorage.getItem(DYSLEXIA_KEY)==="1"; }
+function applyDyslexiaFont(){
+  document.documentElement.classList.toggle("dyslexia-font",dyslexiaFontOn()&&getLang()!=="el");
+}
+applyDyslexiaFont();
+
 function getLang(){ return localStorage.getItem("bsa_lang") || "bg"; }
 function t(key){ const lang=getLang(); return TRANSLATIONS[lang]?.[key] || TRANSLATIONS.bg[key] || key; }
 function escapeHtml(value=""){
@@ -1794,7 +1803,7 @@ function renderShell(){
       <div class="site-header">
         <div class="container header-inner">
           <a class="brand" href="index.html">
-            <span class="brand-mark">БГ</span>
+            <img class="brand-logo" src="assets/images/site/logo.svg" alt="BG schools" width="64" height="64">
             <span class="brand-text">
               <strong>${escapeHtml(s.siteName)}</strong>
               <span>${escapeHtml(s.siteSubtitle)}</span>
@@ -1927,7 +1936,7 @@ function renderShell(){
         <div class="container footer-grid">
           <div>
             <div class="brand footer-brand" style="margin-bottom:14px">
-              <span class="brand-mark">БГ</span>
+              <img class="brand-logo" src="assets/images/site/logo-white.svg" alt="BG schools" width="96" height="96">
               <span class="brand-text"><strong>${escapeHtml(s.siteName)}</strong><span>${escapeHtml(s.siteSubtitle)}</span></span>
             </div>
             <p>${t("footerText")}</p>
@@ -1954,10 +1963,30 @@ function renderShell(){
             </div>
           </div>
         </div>
+        ${getLang()==="el"?"":`<div class="container">
+          <div class="dys-box">
+            <span class="dys-label" id="dysLabel">Шрифт за дислексия</span>
+            <button class="dys-help" type="button" aria-label="Какво е това?" aria-describedby="dysTip">?</button>
+            <span class="dys-tip" id="dysTip" role="tooltip">Шрифтът ADYS е предназначен за хора с дислексия. Включете го, ако така четете по-лесно.</span>
+            <button class="dys-switch" type="button" role="switch" aria-checked="${dyslexiaFontOn()}" aria-labelledby="dysLabel"><i></i></button>
+          </div>
+        </div>`}
         <div class="container footer-bottom">© ${new Date().getFullYear()} ${escapeHtml(s.siteName)}
           <div class="footer-map"><span>Линиите във фона са релефът на българските планини.</span> <span>Данни: Copernicus EU-DEM, Европейски съюз; Mapzen</span></div>
+          <div class="footer-map"><span>Шрифт за дислексия:</span> <a href="https://adysfont.com/en/" target="_blank" rel="noopener">ADYS</a>, Kristina Kostova, <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND 4.0</a></div>
         </div>
       </footer>`;
+    footer.querySelector(".dys-switch")?.addEventListener("click",event=>{
+      const on=!dyslexiaFontOn();
+      if(on) localStorage.setItem(DYSLEXIA_KEY,"1");
+      else localStorage.removeItem(DYSLEXIA_KEY);
+      event.currentTarget.setAttribute("aria-checked",String(on));
+      applyDyslexiaFont();
+    });
+    const help=footer.querySelector(".dys-help");
+    help?.addEventListener("click",()=>help.classList.toggle("open"));
+    help?.addEventListener("blur",()=>help.classList.remove("open"));
+    help?.addEventListener("keydown",event=>{ if(event.key==="Escape") help.blur(); });
   }
 
   const sectionRoots={

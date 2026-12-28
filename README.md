@@ -33,6 +33,10 @@
 - Видеата и електронните книги се зареждат от YouTube и Heyzine само след натискане. Сайтът сам не слага бисквитки.
 - Шрифтовете са в `assets/fonts` (SIL Open Font License).
 
+## Лого и шрифт за дислексия
+- Логото е в `assets/images/site/logo.svg` (цветно) и `logo-white.svg` (бяло, за тъмен фон).
+- Шрифтът ADYS (Kristina Kostova, CC BY-ND 4.0) се включва от превключвателя най-долу. Лицензът не позволява файловете да се променят и иска името на автора да се вижда. Няма гръцки букви, затова на гръцки не се предлага.
+
 ## Фон
 `assets/images/site/relief/` съдържа изолинии от релефа на 13 български планини, по една за всяка страница (`RELIEFS` в `app.js`, `--relief` в `design.css`). Terrain data: produced using Copernicus data and information funded by the European Union - EU-DEM layers; Terrain Tiles, Mapzen.
 

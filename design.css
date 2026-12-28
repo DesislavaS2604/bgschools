@@ -7,6 +7,8 @@
   --border:#e2dce1; --shadow:none; --radius:8px; --radius-sm:6px; --max:1240px;
   --field:var(--red); --on-field:#fff;
   --stitch:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%209'%20shape-rendering='crispEdges'%3E%3Cpath%20d='M8%200h1v1h-1zM7%201h1v1h-1zM8%201h1v1h-1zM9%201h1v1h-1zM2%202h1v1h-1zM6%202h1v1h-1zM7%202h1v1h-1zM9%202h1v1h-1zM10%202h1v1h-1zM14%202h1v1h-1zM1%203h1v1h-1zM2%203h1v1h-1zM3%203h1v1h-1zM5%203h1v1h-1zM6%203h1v1h-1zM8%203h1v1h-1zM10%203h1v1h-1zM11%203h1v1h-1zM13%203h1v1h-1zM14%203h1v1h-1zM15%203h1v1h-1zM2%204h1v1h-1zM4%204h1v1h-1zM5%204h1v1h-1zM7%204h1v1h-1zM8%204h1v1h-1zM9%204h1v1h-1zM11%204h1v1h-1zM12%204h1v1h-1zM14%204h1v1h-1zM1%205h1v1h-1zM2%205h1v1h-1zM3%205h1v1h-1zM5%205h1v1h-1zM6%205h1v1h-1zM8%205h1v1h-1zM10%205h1v1h-1zM11%205h1v1h-1zM13%205h1v1h-1zM14%205h1v1h-1zM15%205h1v1h-1zM2%206h1v1h-1zM6%206h1v1h-1zM7%206h1v1h-1zM9%206h1v1h-1zM10%206h1v1h-1zM14%206h1v1h-1zM7%207h1v1h-1zM8%207h1v1h-1zM9%207h1v1h-1zM8%208h1v1h-1z'/%3E%3C/svg%3E");
+  --body:"Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hand:"Marck Script","Segoe Print",cursive;
   --head:"Sofia Sans Condensed","Sofia Sans","Arial Narrow",Arial,sans-serif;
 }
 body[data-page="news"]{--field:var(--sky);--on-field:var(--ink)}
@@ -19,7 +21,7 @@ body[data-page="contacts"]{--field:var(--green)}
 body[data-page="admin"]{--field:var(--ink)}
 
 html body:not(#_){
-  font-family:"Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;
+  font-family:var(--body);font-size:17px;
   color:var(--ink);background:#fff!important;
 }
 html body:not(#_)::before,html body:not(#_)::after{display:none!important}
@@ -331,8 +333,8 @@ html body:not(#_) .st-hero::after{position:relative!important;z-index:2;backgrou
 html body:not(#_) .is-writing :is(.st-copy>*,.st-slider){opacity:0;transform:translateY(32px);transition:none}
 .st-writing{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:24px;text-align:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .is-writing:not(.is-written) .st-writing{opacity:1;visibility:visible}
-.st-writing span{font:400 clamp(2.2rem,5vw,4.4rem)/1.2 "Marck Script","Segoe Print",cursive;max-width:16em}
-.st-script{display:block;font:400 1.75rem/1.2 "Marck Script","Segoe Print",cursive;color:var(--yellow);margin-bottom:14px}
+.st-writing span{font:400 clamp(2.2rem,5vw,4.4rem)/1.2 var(--hand);max-width:16em}
+.st-script{display:block;font:400 1.75rem/1.2 var(--hand);color:var(--yellow);margin-bottom:14px}
 html body:not(#_) .st-copy h1{font-size:clamp(3.1rem,6.8vw,6.1rem);line-height:.94;font-weight:800;margin:0 0 20px;text-wrap:balance}
 .st-copy p{font-size:1.25rem;line-height:1.5;max-width:32em;margin:0 0 30px}
 .st-actions{display:flex;flex-wrap:wrap;gap:12px}
@@ -391,7 +393,7 @@ html body:not(#_) .st-tile h3{font-size:clamp(2rem,3.2vw,2.9rem);line-height:1;m
 .st-index a:nth-child(5){--cover:var(--ink);--stitching:var(--yellow)}
 .st-index strong{
   display:flex;align-items:center;justify-content:center;min-height:112px;padding:8px 10px;border-radius:4px;text-align:center;color:var(--ink);
-  font:400 1.8rem/36px "Marck Script","Segoe Print",cursive;
+  font:400 1.8rem/36px var(--hand);
   background:repeating-linear-gradient(#fff 0 35px,#b9d3e2 35px 36px);
 }
 html[lang="el"] .st-index strong{font-family:var(--head);font-weight:700;font-size:1.5rem}
@@ -594,3 +596,34 @@ html body:not(#_) .site-footer .brand-text>span{color:#cfc6cf!important}
 .flipbook-open strong{font-family:var(--head);font-size:1.9rem;line-height:1.1;max-width:18em}
 .flipbook-icon{width:64px;height:64px}
 .project-flipbook-frame:has(.flipbook-open){height:380px}
+
+/* Лого */
+.brand-logo{flex:none;width:64px;height:64px;display:block}
+.footer-brand .brand-logo{width:96px;height:96px}
+@media(max-width:760px){.header-inner .brand-logo{width:52px;height:52px}}
+
+/* Шрифт за дислексия */
+html.dyslexia-font{--body:"Adys","Sofia Sans",system-ui,sans-serif;--head:"Adys","Sofia Sans Condensed",sans-serif;--hand:"Adys","Marck Script",cursive}
+@media(max-width:760px){html.dyslexia-font:not(#_) #site-header .header-inner .brand-text strong{font-size:.76rem!important;line-height:1.15!important}}
+.dys-box{position:relative;display:inline-flex;align-items:center;gap:12px;margin:8px 0 28px;padding:12px 16px;border:1px solid #5a5060;border-radius:8px;color:#fff}
+.dys-label{font-weight:600}
+.dys-help{width:28px;height:28px;padding:0;border:1px solid #cfc6cf;border-radius:50%;background:none;color:#fff;font:700 1rem/1 var(--body);cursor:help}
+.dys-tip{position:absolute;left:0;bottom:calc(100% + 10px);width:min(320px,calc(100vw - 40px));padding:12px 14px;border-radius:8px;background:#fff;color:var(--ink);font-size:.95rem;line-height:1.4;visibility:hidden;opacity:0;transition:opacity .15s}
+.dys-help:is(:hover,:focus-visible,.open)+.dys-tip{visibility:visible;opacity:1}
+.dys-switch{position:relative;width:56px;height:30px;padding:0;border:0;border-radius:15px;background:#6d6374;cursor:pointer;transition:background .2s}
+.dys-switch i{position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.dys-switch[aria-checked="true"]{background:var(--green)}
+.dys-switch[aria-checked="true"] i{transform:translateX(26px)}
+.dys-help:focus-visible,.dys-switch:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.site-footer .footer-map a{color:inherit;text-decoration:underline}
+
+/* Сътрудничество */
+.partner-head{max-width:46rem;margin-bottom:28px}
+html body:not(#_) .partner-head h2{font-size:clamp(2rem,4vw,2.9rem)!important;margin:0}
+.partner-head p{margin:10px 0 0;font-size:1.1rem}
+.partner-ways{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.partner-ways article{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:28px;background:#fff;border:1px solid var(--border);border-radius:8px}
+.partner-ways h3{margin:0;font-size:1.6rem}
+.partner-ways p{margin:0 0 8px}
+.partner-ways .btn{margin-top:auto}
+@media(max-width:860px){.partner-ways{grid-template-columns:1fr}}
