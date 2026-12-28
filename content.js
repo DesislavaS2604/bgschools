@@ -665,11 +665,11 @@ window.BSA_PUBLISHED={
   {
    "id": "product-regions",
    "title": "Новите райони на България",
-   "subtitle": "Социално-икономически структури, териториални различия и перспективи за развитие",
+   "subtitle": "Социално-икономически и пространствени различия",
    "status": "soon",
    "cover": "regions",
-   "image": "assets/uploads/my7laoe0-1.jpg",
-   "price": "",
+   "image": "assets/uploads/my7uffv3-1.jpg",
+   "price": "25 €",
    "buyLink": ""
   },
   {
@@ -842,5 +842,5 @@ window.BSA_PUBLISHED={
    "email": ""
   }
  ],
- "revision": "2026-12-28T20:45:00.000Z"
+ "revision": "2026-12-28T22:23:01.648Z"
 };
