@@ -1953,6 +1953,7 @@ function renderShell(){
               <a href="parents.html">${t("parents")}</a>
               <a href="about.html">${t("about")}</a>
               <a href="products.html">${t("products")}</a>
+              <a href="privacy.html">Политика за поверителност</a>
             </div>
           </div>
           <div>

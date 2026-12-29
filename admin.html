@@ -77,6 +77,7 @@
                 <div class="form-group"><label>Телефон</label><input class="form-control" name="phone"></div>
                 <div class="form-group"><label>Facebook адрес</label><input class="form-control" name="facebook"></div>
                 <div class="form-group"><label>Instagram адрес</label><input class="form-control" name="instagram"></div>
+                <div class="form-group"><label>Google форма за заявки (линк)</label><input class="form-control" name="orderForm" type="url" placeholder="https://forms.gle/..."></div>
               </div>
               <div class="form-group"><label>Основно заглавие</label><input class="form-control" name="heroTitle"></div>
               <div class="form-group"><label>Основен текст</label><textarea class="form-control" name="heroText"></textarea></div>
@@ -229,8 +230,10 @@
               <h2 id="productFormTitle">Добавяне на продукт</h2>
               <div class="form-group"><label>Заглавие</label><input class="form-control" name="title" required></div>
               <div class="form-group"><label>Подзаглавие</label><textarea class="form-control" name="subtitle"></textarea></div>
+              <div class="form-group"><label>Автори</label><input class="form-control" name="authors"></div>
+              <div class="form-group"><label>Описание (първият абзац се вижда веднага, останалите се отварят с „Още за книгата“)</label><textarea class="form-control" name="description" rows="10"></textarea></div>
               <div class="grid grid-2">
-                <div class="form-group"><label>Състояние</label><select class="form-control" name="status"><option value="soon">Очаквайте</option><option value="sale">В продажба</option></select></div>
+                <div class="form-group"><label>Състояние</label><select class="form-control" name="status"><option value="soon">Очаквайте</option><option value="preorder">Pre-order (с форма за заявка)</option><option value="sale">В продажба</option></select></div>
                 <div class="form-group"><label>Цена</label><input class="form-control" name="price"></div>
               </div>
               <div class="form-group"><label>Адрес за покупка</label><input class="form-control" name="buyLink" type="url" placeholder="https://..."></div>

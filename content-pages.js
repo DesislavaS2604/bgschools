@@ -683,20 +683,27 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   if(page==="products"){
     document.getElementById("productGrid").innerHTML=(data.products||[]).map(item=>{
+      if(item.offerItems) return productOffer(item,data.products);
       const onSale=item.status==="sale"&&isRealLink(item.buyLink);
+      const [lead,...more]=String(item.description||"").split(/\s*\n\s*/).filter(Boolean).map(text=>`<p>${escapeHtml(text)}</p>`);
       return `
       <article class="product" id="${escapeHtml(item.id)}">
         <div class="product-visual">${item.image
           ?`<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}">`
           :productCover(item)}</div>
         <div class="product-copy">
-          <span class="product-status">${onSale?"В продажба":"Очаквайте"}</span>
+          <span class="product-status">${onSale?"В продажба":item.status==="preorder"?"Pre-order":"Очаквайте"}</span>
           <h2>${escapeHtml(item.title)}</h2>
-          <p>${escapeHtml(item.subtitle||"")}</p>
+          <p class="product-subtitle">${escapeHtml(item.subtitle||"")}</p>
+          ${item.authors?`<p class="product-authors"><span>Автори:</span> <b>${escapeHtml(item.authors)}</b></p>`:""}
+          ${lead||""}
+          ${more.length?`<details class="product-more"><summary>Още за книгата</summary>${more.join("")}</details>`:""}
           ${onSale?`<div class="product-buy">${item.price?`<strong>${escapeHtml(item.price)}</strong>`:""}<a class="btn btn-primary" href="${escapeHtml(item.buyLink)}" target="_blank" rel="noopener">Купи</a></div>`:""}
+          ${item.status==="preorder"?`<div class="product-buy"><strong>${escapeHtml(item.price||"")}</strong>${orderButton(item.id)}</div>`:""}
         </div>
       </article>`;
     }).join("")||`<div class="card empty-state">Очаквайте скоро!</div>`;
+    setupPreorder(data.products||[]);
   }
 
   if(page==="contacts"){
@@ -739,6 +746,85 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 
 /* Временна рисувана корица, докато в панела се качи истинската. */
+const priceNumber=value=>Number(String(value||"").replace(",",".").replace(/[^\d.]/g,""))||0;
+const euro=value=>`${Number.isInteger(value)?value:value.toFixed(2).replace(".",",")} €`;
+
+/* Оферта: няколко книги заедно на обща цена. */
+function productOffer(offer,products){
+  const items=products.filter(item=>offer.offerItems.includes(item.id));
+  const full=items.reduce((sum,item)=>sum+priceNumber(item.price),0);
+  if(items.length!==offer.offerItems.length||items.some(item=>item.status!=="preorder")||offer.status!=="preorder") return "";
+  return `
+  <article class="product-offer" id="${escapeHtml(offer.id)}">
+    <div class="offer-covers">${items.map(item=>item.image?`<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}">`:productCover(item)).join('<b aria-hidden="true">+</b>')}</div>
+    <div class="offer-copy">
+      <span class="product-status">Оферта</span>
+      <h2>${escapeHtml(offer.title)}</h2>
+      <p class="product-subtitle">${escapeHtml(offer.subtitle||"")}</p>
+      <div class="product-buy"><strong>${escapeHtml(offer.price)}</strong>${full>priceNumber(offer.price)?`<span class="offer-old"><span>вместо</span> <s>${euro(full)}</s></span>`:""}${orderButton(offer.id)}</div>
+    </div>
+  </article>`;
+}
+
+/* Докато в настройките няма линк към Google форма, „Заяви“ отваря само преглед: полетата са заключени и нищо не се изпраща. */
+function orderButton(id){
+  const link=getData().settings.orderForm;
+  return isRealLink(link)
+    ?`<a class="btn btn-primary" href="${escapeHtml(link)}" target="_blank" rel="noopener">Заяви</a>`
+    :`<button class="btn btn-primary" type="button" data-order="${escapeHtml(id)}">Заяви</button>`;
+}
+
+function setupPreorder(products){
+  const books=products.filter(item=>item.status==="preorder"&&!item.offerItems);
+  if(!books.length||isRealLink(getData().settings.orderForm)) return;
+  const offers=products.filter(item=>item.status==="preorder"&&item.offerItems&&item.offerItems.every(id=>books.some(book=>book.id===id)));
+  const dialog=document.createElement("dialog");
+  dialog.className="order-dialog";
+  dialog.setAttribute("aria-labelledby","orderTitle");
+  dialog.innerHTML=`
+    <form id="orderForm" method="dialog">
+      <button class="order-close" type="submit" aria-label="Затвори">×</button>
+      <h2 id="orderTitle">Предварителна заявка</h2>
+      <p class="order-soon">Заявките още не са отворени. Очаквайте скоро!</p>
+      <fieldset class="order-books"><legend>Брой книги</legend>
+        ${books.map(book=>`<label><span>${escapeHtml(book.title)}</span><em>${escapeHtml(book.price)}</em><input class="form-control" type="number" inputmode="numeric" min="0" max="99" step="1" value="0" data-book="${escapeHtml(book.id)}"></label>`).join("")}
+        <p class="order-discount" hidden><span>Оферта за двете помагала:</span> <b></b></p>
+        <p class="order-total"><span>Общо:</span> <b></b> <small>без доставката</small></p>
+      </fieldset>
+      <fieldset class="order-person" disabled>
+        <div class="form-group"><label for="orderName">Имена</label><input class="form-control" id="orderName"></div>
+        <div class="form-group"><label for="orderAddress">Адрес за доставка</label><textarea class="form-control" id="orderAddress" rows="3" placeholder="Държава, град, пощенски код, улица и номер"></textarea></div>
+        <div class="form-group"><label for="orderPhone">Телефон с код на държавата</label><input class="form-control" id="orderPhone" type="tel"></div>
+        <button class="btn btn-primary" type="button">Изпрати заявката</button>
+      </fieldset>
+    </form>`;
+  document.body.appendChild(dialog);
+  const inputs=[...dialog.querySelectorAll("[data-book]")];
+  const count=id=>Math.max(0,Math.floor(Number(inputs.find(input=>input.dataset.book===id)?.value)||0));
+  const update=()=>{
+    const full=books.reduce((sum,book)=>sum+count(book.id)*priceNumber(book.price),0);
+    const discount=offers.reduce((sum,offer)=>{
+      const sets=Math.min(...offer.offerItems.map(count));
+      const single=offer.offerItems.reduce((total,id)=>total+priceNumber(books.find(book=>book.id===id).price),0);
+      return sum+sets*Math.max(0,single-priceNumber(offer.price));
+    },0);
+    dialog.querySelector(".order-discount").hidden=!discount;
+    dialog.querySelector(".order-discount b").textContent=`−${euro(discount)}`;
+    dialog.querySelector(".order-total b").textContent=euro(full-discount);
+  };
+  dialog.addEventListener("input",update);
+  dialog.addEventListener("click",event=>{ if(event.target===dialog) dialog.close(); });
+  document.getElementById("productGrid").addEventListener("click",event=>{
+    const id=event.target.closest("[data-order]")?.dataset.order;
+    if(!id) return;
+    const wanted=offers.find(offer=>offer.id===id)?.offerItems||[id];
+    inputs.forEach(input=>{ input.value=wanted.includes(input.dataset.book)?1:0; });
+    update();
+    dialog.showModal();
+    dialog.scrollTop=0;
+  });
+}
+
 function productCover(item){
   const regions=item.cover==="regions";
   const cells=[2,3,3,1,1,4,2,2,3,3,1,4,4,2,5,5,3,1,4,6,5,5,6,1,4,6,6,5];

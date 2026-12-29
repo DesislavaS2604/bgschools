@@ -205,7 +205,7 @@ const EDIT_CONFIGS={
     addTitle:"Добавяне на продукт",
     addButton:"Добави продукт",
     editTitle:"Редактиране на продукт",
-    fields:["title","subtitle","status","price","buyLink"],
+    fields:["title","subtitle","authors","description","status","price","buyLink"],
     defaults:{status:"soon"}
   },
   galleryEvents:{
@@ -431,6 +431,8 @@ function startAdmin(data){
       id:id||uid("product-"),
       title:f.get("title"),
       subtitle:f.get("subtitle"),
+      authors:String(f.get("authors")||"").trim(),
+      description:String(f.get("description")||"").replace(/\r\n/g,"\n").trim(),
       status:f.get("status"),
       price:f.get("price"),
       buyLink:f.get("buyLink"),
@@ -630,7 +632,7 @@ function renderAdminLists(){
     ["resourceList","resources",item=>`${item.title} · ${item.category}`],
     ["projectList","projects",item=>`${item.title} · ${item.experienceType==="shared"?"Вашият споделен опит":"Нашият опит"} · ${item.country}`],
     ["partnerList","partners",item=>`${item.name} · ${item.city}, ${item.country}`],
-    ["productList","products",item=>`${item.title} · ${item.status==="sale"?"В продажба":"Очаквайте"}`],
+    ["productList","products",item=>`${item.title} · ${item.status==="sale"?"В продажба":item.status==="preorder"?"Pre-order":"Очаквайте"}`],
     ["galleryList","galleryEvents",item=>`${item.title} · ${item.images.length} ${item.images.length===1?"снимка":"снимки"}`],
     ["parentOpinionList","parentsOpinions",item=>`${item.name} · ${item.role||"Родител"}`]
   ];
