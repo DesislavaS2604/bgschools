@@ -135,12 +135,37 @@ async function publish(){
   return true;
 }
 
+/* След „Публикувай“ GitHub обновява сайта за минута-две. Изчакваме новата версия и казваме, когато е готова;
+   заявката с cache:"reload" подменя и старото копие, което браузърът пази. */
+let waitingRevision="";
+async function waitForSite(revision){
+  waitingRevision=revision;
+  for(let attempt=0;attempt<40&&waitingRevision===revision;attempt+=1){
+    await new Promise(resolve=>setTimeout(resolve,attempt?10000:4000));
+    try{
+      const response=await fetch(CONTENT_FILE,{cache:"reload"});
+      if(response.ok&&parseContentFile(await response.text()).revision===revision){
+        if(waitingRevision!==revision) return;
+        waitingRevision="";
+        refreshPublishBar();
+        showToast("Готово! Промените вече са на сайта.");
+        return;
+      }
+    }catch(error){ /* опитваме пак */ }
+  }
+  if(waitingRevision===revision){ waitingRevision=""; refreshPublishBar(); }
+}
+
 function refreshPublishBar(){
   const draft=hasDraft()||draftOverflow;
   document.getElementById("publishTitle").textContent=draft?"Имате непубликувани промени":"Всичко е публикувано";
   document.getElementById("publishText").textContent=!session
     ?"Пробен режим: промените се виждат само на този компютър. За да ги видят всички, влезте с ключ."
     :draft?"Посетителите ще ги видят, след като натиснете „Публикувай“.":"Посетителите виждат последната версия.";
+  if(waitingRevision&&!draft){
+    document.getElementById("publishTitle").textContent="Публикувано, сайтът се обновява...";
+    document.getElementById("publishText").textContent="Отнема около минута-две. Дотогава сайтът показва старата версия.";
+  }
   if(!session&&!draft) document.getElementById("publishTitle").textContent="Няма направени промени";
   document.getElementById("publishButton").hidden=!session;
   document.getElementById("publishButton").disabled=!draft;
@@ -207,7 +232,10 @@ document.addEventListener("DOMContentLoaded",()=>{
     button.disabled=true;
     button.textContent="Публикувам...";
     try{
-      if(await publish()) showToast("Публикувано. Сайтът се обновява до няколко минути.");
+      if(await publish()){
+        showToast("Публикувано. Сайтът се обновява до минута-две.");
+        waitForSite(adminData.revision);
+      }
     }catch(error){
       showToast(error.message);
     }
