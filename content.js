@@ -3,7 +3,7 @@ window.BSA_PUBLISHED={
  "contentVersion": 32,
  "settings": {
   "siteName": "В помощ на българските училища в чужбина",
-  "siteSubtitle": "Безплатно образователно съдържание за българите в чужбина",
+  "siteSubtitle": "Достъпно образователно съдържание за българите в чужбина",
   "email": "bulgarianschoolsabroad@gmail.com",
   "phone": "",
   "facebook": "",
@@ -16,7 +16,7 @@ window.BSA_PUBLISHED={
  "announcements": [
   {
    "id": "a1",
-   "title": "Безплатно съдържание за българите в чужбина",
+   "title": "Достъпно съдържание за българите в чужбина",
    "text": "Платформа за учебни ресурси, новини, училищни инициативи и споделен опит.",
    "badge": "Основно",
    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80"
@@ -875,5 +875,5 @@ window.BSA_PUBLISHED={
    "email": ""
   }
  ],
- "revision": "2026-12-29T02:24:55.000Z"
+ "revision": "2026-12-30T07:33:42.053Z"
 };
