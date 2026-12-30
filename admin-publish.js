@@ -109,11 +109,65 @@ function buildSitemap(data,address){
     ...(data.team||[]).filter(member=>member.slug).map(member=>item("team-profile.html","member",member.slug))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(path=>`<url><loc>${escapeHtml(address+path)}</loc></url>`).join("\n")}\n</urlset>\n`;
 }
+/* Обединяване: ако сайтът е променен, докато има чернова, пазим и двете. Сравняваме черновата (mine) и сайта (live)
+   с версията, от която е започнала черновата (base). При промяна на едно и също място остава черновата. */
+function sameValue(a,b){
+  const sorted=value=>Array.isArray(value)?value.map(sorted):value&&typeof value==="object"
+    ?Object.fromEntries(Object.keys(value).sort().filter(key=>value[key]!==undefined).map(key=>[key,sorted(value[key])])):value;
+  return JSON.stringify(sorted(a))===JSON.stringify(sorted(b));
+}
+function mergeContent(base,mine,live){
+  if(sameValue(mine,live)||sameValue(live,base)) return mine;
+  if(sameValue(mine,base)) return live;
+  const isList=value=>Array.isArray(value)&&value.every(item=>item&&typeof item==="object"&&item.id);
+  if([mine,live].every(isList)){
+    const find=(list,id)=>(Array.isArray(list)?list:[]).find(item=>item.id===id);
+    const result=mine
+      .filter(item=>!(find(base,item.id)&&!find(live,item.id)&&sameValue(item,find(base,item.id))))
+      .map(item=>find(live,item.id)?mergeContent(find(base,item.id),item,find(live,item.id)):item);
+    live.forEach((item,index)=>{
+      if(find(mine,item.id)||find(base,item.id)) return;
+      const before=live.slice(0,index).reverse().find(entry=>find(result,entry.id));
+      result.splice(before?result.findIndex(entry=>entry.id===before.id)+1:0,0,item);
+    });
+    return result;
+  }
+  const isObject=value=>value&&typeof value==="object"&&!Array.isArray(value);
+  if(isObject(mine)&&isObject(live)){
+    const result={};
+    new Set([...Object.keys(mine),...Object.keys(live)]).forEach(key=>{
+      const value=mergeContent(isObject(base)?base[key]:undefined,mine[key],live[key]);
+      if(value!==undefined) result[key]=value;
+    });
+    return result;
+  }
+  return mine;
+}
+/* Намира в историята на GitHub версията, от която е започнала черновата. */
+async function findRevision(revision){
+  const commits=await github(`/repos/${session.repo}/commits?path=${CONTENT_FILE}&sha=${encodeURIComponent(session.branch)}&per_page=30`);
+  for(const commit of commits){
+    const version=await fetchPublished(commit.sha);
+    if(version?.revision===revision) return version;
+  }
+  return null;
+}
+async function mergeWithLive(draft,live){
+  if(!draft.revision||!live?.revision||draft.revision===live.revision) return null;
+  const base=await findRevision(draft.revision);
+  if(!base) return null;
+  const merged=mergeContent(normalizeData(base),normalizeData(draft),normalizeData(live));
+  merged.revision=live.revision;
+  return merged;
+}
+
 async function publish(){
   const base=`/repos/${session.repo}/git`;
   const head=(await github(`${base}/ref/heads/${session.branch}`)).object.sha;
   const live=await fetchPublished(head);
-  if((live?.revision||"")!==(adminData.revision||"")&&
+  const merged=await mergeWithLive(adminData,live);
+  if(merged) adminData=merged;
+  else if((live?.revision||"")!==(adminData.revision||"")&&
     !confirm("Някой друг е публикувал промени, след като сте започнали. Ако продължите, неговите промени ще бъдат заменени. Да продължа ли?")) return false;
 
   const {content,files}=extractImages(adminData);
@@ -189,6 +243,9 @@ document.addEventListener("DOMContentLoaded",()=>{
     try{
       session=await login(repo,token);
       const published=await fetchPublished(session.branch);
+      const draft=readStoredJson(DRAFT_KEY);
+      const merged=draft&&await mergeWithLive(draft,published).catch(()=>null);
+      if(merged) try{ saveData(merged); }catch(error){ /* остава старата чернова и се обединява при публикуване */ }
       localStorage.setItem(REPO_KEY,session.repo);
       (remember?localStorage:sessionStorage).setItem(TOKEN_KEY,token);
       status.textContent="";
