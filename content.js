@@ -160,6 +160,129 @@ window.BSA_PUBLISHED={
  ],
  "resources": [
   {
+   "id": "res-planini",
+   "title": "Работен лист: Планините на България",
+   "description": "За 5.–8. клас. Релефна карта с десет планини, диаграма на върховете, разрез на България от Дунав до Родопите, гатанки и сравнение с планина в страната, в която живеят децата. С отговори за учителя.",
+   "category": "География",
+   "type": "PDF",
+   "audiences": [
+    "teachers"
+   ],
+   "image": "assets/images/resources/planini.jpg",
+   "link": "assets/resources/Planinite_na_Balgaria.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Planinite_na_Balgaria.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-reki",
+   "title": "Работен лист: Реките на България",
+   "description": "За 4.–7. клас. Карта с десет реки, задачи за двете морета и дължините, пътуването на една капка по Искър и паспорт на реката близо до дома. С отговори за учителя.",
+   "category": "География",
+   "type": "PDF",
+   "audiences": [
+    "teachers"
+   ],
+   "image": "assets/images/resources/reki.jpg",
+   "link": "assets/resources/Rekite_na_Balgaria.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Rekite_na_Balgaria.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-igra",
+   "title": "Настолна игра: Голямото пътешествие из България",
+   "description": "За 2–4 играчи от 7 до 14 години. Игрално поле с карта и 13 спирки, 24 карти с въпроси и задачи за говорене, пионки и зарче за сглобяване. Отпечатваш, изрязваш и играеш.",
+   "category": "География",
+   "type": "PDF за печат",
+   "audiences": [
+    "teachers",
+    "young"
+   ],
+   "image": "assets/images/resources/igra.jpg",
+   "link": "assets/resources/Golyamoto_pateshestvie_nastolna_igra.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Golyamoto_pateshestvie_nastolna_igra.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-kosmos",
+   "title": "Презентация: България от космоса",
+   "description": "За 5.–8. клас. Осем места, снимани от спътник: рилските езера, Калиакра, Сребърна, София и други. Децата познават мястото, после научават повече за него. С бележки и отговори за учителя.",
+   "category": "География",
+   "type": "PPTX",
+   "audiences": [
+    "teachers"
+   ],
+   "image": "assets/images/resources/kosmos.jpg",
+   "link": "assets/resources/Balgaria_ot_kosmosa.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Balgaria_ot_kosmosa.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "res-stolici",
+   "title": "Работен лист: Столиците на България",
+   "description": "За 5.–8. клас. От Плиска до София: карта, лента на времето, градове, които говорят, и дебат защо София става столица. С отговори за учителя.",
+   "category": "История",
+   "type": "PDF",
+   "audiences": [
+    "teachers"
+   ],
+   "image": "assets/images/resources/stolici.jpg",
+   "link": "assets/resources/Stolicite_na_Balgaria.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Stolicite_na_Balgaria.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-vreme",
+   "title": "Карти: Подреди времето",
+   "description": "За 5.–12. клас. 24 карти със събития от 681 до 2026 г. и годината на гърба, три игри за целия клас или по двойки и празни карти за семейната история.",
+   "category": "История",
+   "type": "PDF за печат",
+   "audiences": [
+    "teachers"
+   ],
+   "image": "assets/images/resources/vreme.jpg",
+   "link": "assets/resources/Podredi_vremeto_karti.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Podredi_vremeto_karti.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-rod",
+   "title": "Работен лист: Един, една, едно",
+   "description": "За 2.–5. клас. Род и членуване с картинки, три кошници с думи, история за довършване и предизвикателство с пълен и кратък член. С отговори за учителя.",
+   "category": "Български език",
+   "type": "PDF",
+   "audiences": [
+    "teachers",
+    "young"
+   ],
+   "image": "assets/images/resources/rod.jpg",
+   "link": "assets/resources/Edin_edna_edno.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Edin_edna_edno.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-chetene",
+   "title": "Чета и разбирам: три истории",
+   "description": "За 1.–7. клас. „Баницата“, „Мартеницата на Лео“ и „Една дума в мъглата“: три истории с три нива, със задачи за разбиране и писане. Удобно за смесени класове. С отговори за учителя.",
+   "category": "Български език",
+   "type": "PDF",
+   "audiences": [
+    "teachers",
+    "young"
+   ],
+   "image": "assets/images/resources/chetene.jpg",
+   "link": "assets/resources/Cheta_i_razbiram.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Cheta_i_razbiram.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
    "id": "r1",
    "title": "Работен лист: България на картата на Европа",
    "description": "Подходящ за начален и прогимназиален етап. Интерактивен материал с карта, географски мисии, задачи за съседните държави и посоките, търсачка на думи, игра за изрязване и ключ с отговори за учителя.",
@@ -912,5 +1035,5 @@ window.BSA_PUBLISHED={
    "email": ""
   }
  ],
- "revision": "2026-12-30T08:25:52.000Z"
+ "revision": "2026-12-30T08:29:26.000Z"
 };

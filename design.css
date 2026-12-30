@@ -823,3 +823,13 @@ html body:not(#_) .text-row textarea,html body:not(#_) .settings-languages texta
 .image-slot-actions input{position:absolute;opacity:0;width:1px;height:1px}
 .image-slot-actions label:focus-within{outline:3px solid var(--yellow);outline-offset:2px}
 @media(max-width:640px){.text-row-tools label{grid-template-columns:1fr;gap:4px}.text-row-tools{flex-direction:column;gap:4px}}
+
+/* Преглед на ресурс: „Затвори“ не застъпва бутона за изтегляне, а на телефон стрелките са една до друга. */
+html body:not(#_) .resource-preview-header{padding-right:84px}
+@media(max-width:760px){
+  html body:not(#_) .resource-preview-header{padding-right:20px}
+  html body:not(#_) .resource-preview-header>div{padding-right:56px}
+  html body:not(#_) .resource-preview-slider:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  html body:not(#_) .resource-preview-figure{grid-column:1/-1}
+  html body:not(#_) .resource-preview-figure img{border-radius:8px;max-height:52vh}
+}

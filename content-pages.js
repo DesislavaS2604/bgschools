@@ -24,9 +24,65 @@ function compactPageNumbers(current,total){
 
 
 const RESOURCE_PREVIEWS={
+  "res-planini":{
+    mode:"document",
+    pages:5,
+    source:"assets/resources/Planinite_na_Balgaria.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Planinite_na_Balgaria.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-reki":{
+    mode:"document",
+    pages:5,
+    source:"assets/resources/Rekite_na_Balgaria.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Rekite_na_Balgaria.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-igra":{
+    mode:"document",
+    pages:5,
+    source:"assets/resources/Golyamoto_pateshestvie_nastolna_igra.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Golyamoto_pateshestvie_nastolna_igra.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-kosmos":{
+    mode:"slides",
+    slides:Array.from({length:22},(_,index)=>`assets/previews/resources/res-kosmos/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Balgaria_ot_kosmosa.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "res-stolici":{
+    mode:"document",
+    pages:5,
+    source:"assets/resources/Stolicite_na_Balgaria.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Stolicite_na_Balgaria.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-vreme":{
+    mode:"document",
+    pages:9,
+    source:"assets/resources/Podredi_vremeto_karti.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Podredi_vremeto_karti.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-rod":{
+    mode:"document",
+    pages:5,
+    source:"assets/resources/Edin_edna_edno.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Edin_edna_edno.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-chetene":{
+    mode:"document",
+    pages:7,
+    source:"assets/resources/Cheta_i_razbiram.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Cheta_i_razbiram.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
   /* r3 се отваря в igri.html */
   r1:{
     mode:"document",
+    pages:8,
     source:"assets/resources/Raboten_list_Bulgaria_na_kartata_na_Evropa.pdf#toolbar=0&navpanes=0&scrollbar=1",
     download:"assets/resources/Raboten_list_Bulgaria_na_kartata_na_Evropa.docx",
     downloadLabel:"Изтегли DOCX"
@@ -45,6 +101,7 @@ const RESOURCE_PREVIEWS={
   },
   r6:{
     mode:"document",
+    pages:21,
     source:"assets/resources/I_Learn_Bulgarian_Book_2_preview_first20.pdf#toolbar=0&navpanes=0&scrollbar=1",
     download:"https://www.amazon.com/dp/B0HNTNFVZF",
     downloadLabel:"Купи от Amazon",
@@ -351,10 +408,11 @@ document.addEventListener("DOMContentLoaded",()=>{
       },180);
     }
 
+    let previewUnit="Слайд";
     function updateSlidePreview(){
       if(!previewSlides.length) return;
       previewImage.src=previewSlides[previewIndex];
-      previewCaption.textContent=`Слайд ${previewIndex+1} от ${previewSlides.length}`;
+      previewCaption.textContent=`${previewUnit} ${previewIndex+1} от ${previewSlides.length}`;
       previewPrev.disabled=previewIndex===0;
       previewNext.disabled=previewIndex===previewSlides.length-1;
     }
@@ -381,7 +439,15 @@ document.addEventListener("DOMContentLoaded",()=>{
       frameWrap.hidden=true;
       slider.hidden=true;
       if(previewHtml) previewHtml.hidden=true;
-      if(preview.mode==="document"){
+      /* Телефоните не показват PDF в прозорец, затова там страниците са картинки. */
+      const asPages=preview.mode==="document"&&preview.pages&&!navigator.pdfViewerEnabled;
+      previewUnit=preview.mode==="document"?"Страница":"Слайд";
+      if(asPages){
+        slider.hidden=false;
+        previewSlides=Array.from({length:preview.pages},(_,index)=>`assets/previews/resources/${resourceId}/slide-${String(index+1).padStart(2,"0")}.jpg`);
+        previewIndex=0;
+        updateSlidePreview();
+      }else if(preview.mode==="document"){
         frameWrap.hidden=false;
         previewFrame.src=preview.source;
       }else if(preview.mode==="slides"){
