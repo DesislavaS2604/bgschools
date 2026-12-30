@@ -1730,7 +1730,7 @@ const RESOURCE_AUDIENCE_BY_ID={
   r1:["teachers"],
   r2:["teachers"],
   r3:["young"],
-  r4:["hidden"],
+  r4:["teachers"],
   r5:["teachers"],
   r6:["young"]
 };

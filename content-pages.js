@@ -24,6 +24,47 @@ function compactPageNumbers(current,total){
 
 
 const RESOURCE_PREVIEWS={
+  "res-kukeri":{
+    mode:"document",
+    pages:5,
+    source:"assets/resources/Kukerite_idvat.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Kukerite_idvat.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-unesco":{
+    mode:"document",
+    pages:5,
+    source:"assets/resources/Sakrovishtata_na_Balgaria_v_UNESCO.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Sakrovishtata_na_Balgaria_v_UNESCO.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-kolelo":{
+    mode:"document",
+    pages:5,
+    source:"assets/resources/Kolelo_na_praznicite.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Kolelo_na_praznicite.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "r4":{
+    mode:"document",
+    pages:5,
+    source:"assets/resources/Lyubopitno_za_24_mai.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Lyubopitno_za_24_mai.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-sledi":{
+    mode:"document",
+    pages:5,
+    source:"assets/resources/Balgarski_sledi_po_sveta.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Balgarski_sledi_po_sveta.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-viktorina":{
+    mode:"slides",
+    slides:Array.from({length:28},(_,index)=>`assets/previews/resources/res-viktorina/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Vyarno_li_e_viktorina.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
   "res-planini":{
     mode:"document",
     pages:5,

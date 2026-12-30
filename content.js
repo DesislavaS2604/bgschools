@@ -160,6 +160,98 @@ window.BSA_PUBLISHED={
  ],
  "resources": [
   {
+   "id": "res-kukeri",
+   "title": "Кукерите идват!",
+   "description": "За 2.–7. клас. Кои са кукерите и сурвакарите, какво има на маската и защо звънят чановете. С работилница за маска и отговори за учителя.",
+   "category": "Култура",
+   "type": "PDF",
+   "audiences": [
+    "teachers",
+    "young"
+   ],
+   "image": "assets/images/resources/kukeri.jpg",
+   "link": "assets/resources/Kukerite_idvat.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Kukerite_idvat.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-unesco",
+   "title": "Съкровищата на България в ЮНЕСКО",
+   "description": "За 4.–8. клас. Карта с десетте обекта на световното наследство и единайсетте живи традиции, вписани в ЮНЕСКО. Със задачи и отговори за учителя.",
+   "category": "Култура",
+   "type": "PDF",
+   "audiences": [
+    "teachers"
+   ],
+   "image": "assets/images/resources/unesco.jpg",
+   "link": "assets/resources/Sakrovishtata_na_Balgaria_v_UNESCO.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Sakrovishtata_na_Balgaria_v_UNESCO.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-kolelo",
+   "title": "Колело на българските празници",
+   "description": "За 1.–6. клас. Въртящ се календар за изрязване с 12 празника и техните обичаи, от Сурва до Бъдни вечер. С три игри, задачи и отговори за учителя.",
+   "category": "Култура",
+   "type": "PDF",
+   "audiences": [
+    "teachers",
+    "young"
+   ],
+   "image": "assets/images/resources/kolelo.jpg",
+   "link": "assets/resources/Kolelo_na_praznicite.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Kolelo_na_praznicite.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "r4",
+   "title": "Любопитно за 24 май",
+   "description": "За 3.–8. клас. Интересни факти за азбуката и празника, тайни послания на глаголица, химнът „Върви, народе възродени“ и пет идеи за класа. С отговори за учителя.",
+   "category": "Любопитно",
+   "type": "PDF",
+   "audiences": [
+    "teachers"
+   ],
+   "image": "assets/images/resources/may24.jpg",
+   "link": "assets/resources/Lyubopitno_za_24_mai.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Lyubopitno_za_24_mai.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-sledi",
+   "title": "Български следи по света",
+   "description": "За 4.–8. клас. Седем истории с карта: от компютъра на Атанасов до българската база на Антарктида и песента в космоса. С интервю за вкъщи и отговори за учителя.",
+   "category": "Любопитно",
+   "type": "PDF",
+   "audiences": [
+    "teachers"
+   ],
+   "image": "assets/images/resources/sledi.jpg",
+   "link": "assets/resources/Balgarski_sledi_po_sveta.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Balgarski_sledi_po_sveta.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-viktorina",
+   "title": "Вярно ли е? Викторина за България",
+   "description": "За 3.–8. клас. Презентация с 12 твърдения за България. Отборите гласуват с „ДА“ или „НЕ“ и проверяват отговора с бутон. С указания за учителя.",
+   "category": "Любопитно",
+   "type": "PPTX",
+   "audiences": [
+    "teachers"
+   ],
+   "image": "assets/images/resources/viktorina.jpg",
+   "link": "assets/resources/Vyarno_li_e_viktorina.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Vyarno_li_e_viktorina.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
    "id": "res-planini",
    "title": "Работен лист: Планините на България",
    "description": "За 5.–8. клас. Релефна карта с десет планини, диаграма на върховете, разрез на България от Дунав до Родопите, гатанки и сравнение с планина в страната, в която живеят децата. С отговори за учителя.",
@@ -348,14 +440,6 @@ window.BSA_PUBLISHED={
     "students",
     "teachers"
    ]
-  },
-  {
-   "id": "r4",
-   "title": "Любопитно за 24 май",
-   "description": "Интересни факти, идеи и материали за Деня на светите братя Кирил и Методий.",
-   "category": "Любопитно",
-   "type": "DOCX",
-   "link": "#"
   },
   {
    "id": "r5",
@@ -1035,5 +1119,5 @@ window.BSA_PUBLISHED={
    "email": ""
   }
  ],
- "revision": "2026-12-30T08:29:26.000Z"
+ "revision": "2026-12-30T10:46:15.000Z"
 };
