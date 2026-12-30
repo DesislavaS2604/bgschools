@@ -796,3 +796,30 @@ html body:not(#_) .legal h2{font-size:clamp(1.45rem,2.6vw,1.9rem);margin:40px 0 
 .legal dt{font-weight:700;font-size:1.12rem;margin-top:18px}
 .legal dd{margin:4px 0 0;line-height:1.6}
 .legal dd b{font-weight:600}
+
+/* Панел: текстове, снимки и допълнителни полета */
+.brand-logo{object-fit:contain}
+.admin-help{color:var(--muted);margin:0 0 18px;max-width:60em}
+#textList h3,#imageSlots h3,#settingsForm h3{margin:26px 0 12px;font-size:1.3rem}
+.text-row{padding:12px 0;border-bottom:1px solid #e4e0e6}
+.text-row.changed>textarea{border-color:var(--red)}
+html body:not(#_) .text-row textarea,html body:not(#_) .settings-languages textarea{min-height:0;resize:vertical;field-sizing:content}
+.text-row-tools{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-top:6px}
+.text-row-tools details{flex:1}
+.text-row-tools summary,.settings-languages summary{cursor:pointer;font-weight:600;padding:6px 0;width:max-content}
+.text-row-tools label{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
+.text-row-tools button{padding:6px 0;border:0;background:none;color:var(--red);font-weight:700;cursor:pointer}
+.settings-languages{margin-bottom:20px}
+.admin-choices{display:flex;flex-wrap:wrap;gap:4px 22px}
+.admin-choices .admin-checkbox{margin:4px 0}
+.image-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+.image-slot{display:grid;gap:10px;align-content:start}
+.image-slot-view{aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--surface-2)}
+.image-slot-view.dark{background:var(--ink)}
+.image-slot-view :is(img,video){width:100%;height:100%;object-fit:cover;display:block}
+.image-slot-view.logo img{object-fit:contain;padding:16px}
+.image-slot-actions{display:flex;flex-wrap:wrap;gap:8px}
+.image-slot-actions .btn{padding:9px 14px;cursor:pointer}
+.image-slot-actions input{position:absolute;opacity:0;width:1px;height:1px}
+.image-slot-actions label:focus-within{outline:3px solid var(--yellow);outline-offset:2px}
+@media(max-width:640px){.text-row-tools label{grid-template-columns:1fr;gap:4px}.text-row-tools{flex-direction:column;gap:4px}}

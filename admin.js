@@ -18,8 +18,8 @@ function saveAdmin(message="Промените са запазени като ч
   }catch(error){
     draftOverflow=true;
     showToast(session
-      ?"Снимките са твърде много за чернова. Натиснете „Публикувай“, преди да затворите страницата."
-      :"Снимките са твърде много за пробния режим. Добавете ги след вход с ключ.");
+      ?"Файловете са твърде големи за чернова. Натиснете „Публикувай“, преди да затворите страницата."
+      :"Файловете са твърде големи за пробния режим. Добавете ги след вход с ключ.");
     refreshPublishBar();
     renderAdminLists();
     return;
@@ -38,19 +38,26 @@ function fileToDataUrl(file){
   });
 }
 /* Снимките се намаляват до 1600 px, за да се отваря сайтът бързо на телефон. */
+async function drawImage(file,{max=1600,type}={}){
+  const bitmap=await createImageBitmap(file);
+  const scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.round(bitmap.width*scale);
+  canvas.height=Math.round(bitmap.height*scale);
+  const context=canvas.getContext("2d");
+  context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  if(type) return canvas.toDataURL(type);
+  // Изрязаните снимки с прозрачен фон остават прозрачни.
+  if(file.type!=="image/jpeg"){
+    const pixels=context.getImageData(0,0,canvas.width,canvas.height).data;
+    for(let index=3;index<pixels.length;index+=4) if(pixels[index]<250) return canvas.toDataURL("image/webp",.86);
+  }
+  return canvas.toDataURL("image/jpeg",.84);
+}
 async function shrinkImage(file){
   if(["image/svg+xml","image/gif"].includes(file.type)) return fileToDataUrl(file);
   try{
-    const bitmap=await createImageBitmap(file);
-    const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.round(bitmap.width*scale);
-    canvas.height=Math.round(bitmap.height*scale);
-    const context=canvas.getContext("2d");
-    context.fillStyle="#fff";
-    context.fillRect(0,0,canvas.width,canvas.height);
-    context.drawImage(bitmap,0,0,canvas.width,canvas.height);
-    return canvas.toDataURL("image/jpeg",.84);
+    return await drawImage(file);
   }catch(error){
     showToast("Тази снимка не може да се отвори. Използвайте JPG или PNG.");
     return "";
@@ -80,6 +87,7 @@ function resetEditableForm(config){
   if(!form) return;
   form.reset();
   setFormValue(form,config.idField,"");
+  fillFormExtras(Object.keys(EDIT_CONFIGS).find(key=>EDIT_CONFIGS[key]===config),null);
   const title=document.getElementById(config.titleId);
   const submit=document.getElementById(config.submitId);
   const cancel=document.getElementById(config.cancelId);
@@ -107,6 +115,7 @@ function beginEditableForm(config,item){
   form.reset();
   setFormValue(form,config.idField,item.id);
   config.fields.forEach(name=>setFormValue(form,name,item[name]));
+  fillFormExtras(Object.keys(EDIT_CONFIGS).find(key=>EDIT_CONFIGS[key]===config),item);
 
   const title=document.getElementById(config.titleId);
   const submit=document.getElementById(config.submitId);
@@ -143,7 +152,7 @@ const EDIT_CONFIGS={
     addTitle:"Добавяне на слайд",
     addButton:"Добави слайд",
     editTitle:"Редактиране на слайд",
-    fields:["title","text","badge","image"],
+    fields:["title","badge","image","link","cta"],
     defaults:{badge:"Новост"}
   },
   news:{
@@ -265,6 +274,7 @@ function startAdmin(data){
   document.getElementById("settingsForm").addEventListener("submit",e=>{
     e.preventDefault();
     const form=new FormData(e.target);
+    saveSettingsExtras(e.target);
     Object.keys(adminData.settings).forEach(key=>{
       adminData.settings[key]=form.get(key)??adminData.settings[key];
     });
@@ -280,8 +290,11 @@ function startAdmin(data){
     const item={
       id:id||uid("a"),
       title:f.get("title"),
-      text:f.get("text"),
+      text:current?.text||"",
       badge:f.get("badge")||"Новост",
+      link:f.get("link")||"",
+      cta:f.get("cta")||"",
+      visible:f.get("visible")==="on",
       image:uploaded||f.get("image")||current?.image||""
     };
     if(id){
@@ -308,6 +321,7 @@ function startAdmin(data){
     const gallery=[...new Set([...existingGallery,...galleryUrls,...uploadedGallery])];
 
     const item={
+      ...(current||{}),
       id:id||uid("n"),
       title:f.get("title"),
       summary:f.get("summary"),
@@ -316,7 +330,8 @@ function startAdmin(data){
       category:f.get("category")||"Новини",
       image:uploaded||f.get("image")||current?.image||"",
       gallery,
-      createdAt:current?.createdAt||new Date().toISOString()
+      projectSlugs:f.getAll("projectSlugs"),
+      createdAt:current?current.createdAt:new Date().toISOString()
     };
     if(id){
       const index=adminData.news.findIndex(entry=>entry.id===id);
@@ -326,21 +341,31 @@ function startAdmin(data){
     saveAdmin(id?"Новината е обновена.":"Новината е добавена.");
   });
 
-  document.getElementById("resourceForm").addEventListener("submit",e=>{
+  document.getElementById("resourceForm").addEventListener("submit",async e=>{
     e.preventDefault();
     const f=new FormData(e.target);
     const id=String(f.get("resourceId")||"");
+    const current=id?adminData.resources.find(entry=>entry.id===id):null;
+    const file=await readFile(document.getElementById("resourceFile"));
+    const downloadFile=await readFile(document.getElementById("resourceDownloadFile"));
+    const uploaded=await readImage(document.getElementById("resourceImageFile"));
+    const link=file||f.get("link")||"#";
+    const audiences=f.getAll("audiences");
+    const {secondaryLink,secondaryLabel,...kept}=current||{};
     const item={
+      ...kept,
       id:id||uid("r"),
       title:f.get("title"),
       description:f.get("description"),
       category:f.get("category"),
       type:f.get("type"),
-      link:f.get("link")||"#",
-      downloadLink:f.get("downloadLink")||"",
+      link,
+      ownFile:Boolean(current?.ownFile||(current&&link!==(current.link||"#"))),
+      audiences,
+      downloadLink:downloadFile||f.get("downloadLink")||"",
       viewLabel:f.get("viewLabel")||"",
       downloadLabel:f.get("downloadLabel")||"",
-      image:f.get("image")||""
+      image:uploaded||f.get("image")||""
     };
     if(id){
       const index=adminData.resources.findIndex(entry=>entry.id===id);
@@ -375,7 +400,7 @@ function startAdmin(data){
       year:f.get("year")||f.get("period")||"",
       period:f.get("period")||f.get("year")||"",
       order:resolvedOrder,
-      createdAt:current?.createdAt||new Date().toISOString(),
+      createdAt:current?current.createdAt:new Date().toISOString(),
       experienceType:f.get("experienceType")==="shared"?"shared":"ours",
       country:f.get("country"),
       subtitle:f.get("subtitle")||"",
@@ -383,14 +408,13 @@ function startAdmin(data){
       fullDescription:f.get("fullDescription")||f.get("summary"),
       image:uploaded||f.get("image")||current?.image||"",
       link:f.get("link")||current?.link||"#",
-      highlights:current?.highlights||[],
-      resources:(current?.resources||[]).map(resource=>{
+      ...projectExtras(f,current,uploaded||f.get("image")||current?.image||"")
+    };
+    item.resources=item.resources.map(resource=>{
         if(resource.type!=="youtube") return resource;
         const shouldFollowMainImage=!resource.poster||resource.poster===current?.image;
         return shouldFollowMainImage?{...resource,poster:uploaded||f.get("image")||current?.image||""}:resource;
-      }),
-      gallery:current?.gallery||[]
-    };
+      });
     if(id){
       const index=adminData.projects.findIndex(entry=>entry.id===id);
       if(index!==-1) adminData.projects[index]=item;
@@ -404,6 +428,7 @@ function startAdmin(data){
     const f=new FormData(e.target);
     const id=String(f.get("partnerId")||"");
     const item={
+      ...(adminData.partners.find(entry=>entry.id===id)||{}),
       id:id||uid("s"),
       name:f.get("name"),
       city:f.get("city"),
@@ -484,7 +509,7 @@ function startAdmin(data){
       role:f.get("role")||"Родител",
       location:f.get("location")||"",
       text:f.get("text"),
-      createdAt:current?.createdAt||new Date().toISOString()
+      createdAt:current?current.createdAt:new Date().toISOString()
     };
     if(!Array.isArray(adminData.parentsOpinions)) adminData.parentsOpinions=[];
     if(id){
@@ -524,6 +549,7 @@ function startAdmin(data){
     const current=id?adminData.team.find(item=>item.id===id):null;
     const uploaded=await readImage(document.getElementById("teamImageFile"));
     const member={
+      ...(current||{}),
       id:id||uid("t"),
       slug:String(f.get("slug")||"").trim()||slugify(f.get("name")),
       name:f.get("name"),
@@ -556,6 +582,14 @@ function startAdmin(data){
   document.getElementById("teamCancel")?.addEventListener("click",resetTeamForm);
 
   document.addEventListener("click",e=>{
+    const upButton=e.target.closest("[data-up]");
+    if(upButton){
+      const [collection,id]=upButton.dataset.up.split(":");
+      const items=adminData[collection], index=items.findIndex(item=>item.id===id);
+      if(index>0) items.splice(index-1,0,items.splice(index,1)[0]);
+      saveAdmin("Редът е сменен.");
+      return;
+    }
     const editButton=e.target.closest("[data-edit]");
     if(editButton){
       const collection=editButton.dataset.edit;
@@ -622,12 +656,18 @@ function startAdmin(data){
     }
   });
 
+  startSitePanels();
   renderAdminLists();
+}
+
+/* Новините и проектите се подреждат по дата и поредност, затова там няма бутон „Нагоре“. */
+function upButton(collection,id,index){
+  return index&&!["news","projects"].includes(collection)?`<button class="btn btn-outline" type="button" data-up="${collection}:${id}">Нагоре</button>`:"";
 }
 
 function renderAdminLists(){
   const configs=[
-    ["announcementList","announcements",item=>`${item.title} · ${item.badge}`],
+    ["announcementList","announcements",item=>`${item.title} · ${item.visible?"на началната страница":"скрит"}`],
     ["newsList","news",item=>`${item.title} · ${item.date}`],
     ["resourceList","resources",item=>`${item.title} · ${item.category}`],
     ["projectList","projects",item=>`${item.title} · ${item.experienceType==="shared"?"Вашият споделен опит":"Нашият опит"} · ${item.country}`],
@@ -641,7 +681,7 @@ function renderAdminLists(){
     const el=document.getElementById(elementId);
     if(!el) return;
     const items=adminData[collection]||[];
-    el.innerHTML=items.length?items.map(item=>`
+    el.innerHTML=items.length?items.map((item,index)=>`
       <div class="admin-item">
         <div>
           <h4>${escapeHtml(label(item))}</h4>
@@ -652,6 +692,7 @@ function renderAdminLists(){
           ${collection==="news"?`<a class="btn btn-outline" href="news-detail.html?news=${encodeURIComponent(item.id)}">Преглед</a>`:""}
           ${collection==="projects"&&item.slug?`<a class="btn btn-outline" href="project-detail.html?project=${encodeURIComponent(item.slug)}">Преглед</a>`:""}
           ${collection==="partners"&&item.website&&item.website!=="#"?`<a class="btn btn-outline" href="${escapeHtml(item.website)}" target="_blank" rel="noopener">Линк</a>`:""}
+          ${upButton(collection,item.id,index)}
           <button class="btn btn-edit" data-edit="${collection}" data-id="${item.id}">Редактирай</button>
           <button class="btn btn-danger" data-delete="${collection}:${item.id}">Изтрий</button>
         </div>
@@ -661,7 +702,7 @@ function renderAdminLists(){
   const goalList=document.getElementById("goalList");
   if(goalList){
     const items=adminData.aboutGoals||[];
-    goalList.innerHTML=items.length?items.map(item=>`
+    goalList.innerHTML=items.length?items.map((item,index)=>`
       <div class="admin-item">
         <div>
           <h4>${iconSvg(item.icon||"target","admin-list-icon")} ${escapeHtml(item.title)}</h4>
@@ -669,6 +710,7 @@ function renderAdminLists(){
           <p class="admin-subtle">${(item.subgoals||[]).length} подцели</p>
         </div>
         <div class="admin-actions">
+          ${upButton("aboutGoals",item.id,index)}
           <button class="btn btn-edit" data-edit-goal="${item.id}">Редактирай</button>
           <button class="btn btn-danger" data-delete="aboutGoals:${item.id}">Изтрий</button>
         </div>
@@ -678,7 +720,7 @@ function renderAdminLists(){
   const teamList=document.getElementById("teamList");
   if(teamList){
     const items=adminData.team||[];
-    teamList.innerHTML=items.length?items.map(item=>`
+    teamList.innerHTML=items.length?items.map((item,index)=>`
       <div class="admin-item">
         <div>
           <h4>${escapeHtml(item.name)}</h4>
@@ -686,6 +728,7 @@ function renderAdminLists(){
         </div>
         <div class="admin-actions">
           <a class="btn btn-outline" href="team-profile.html?member=${encodeURIComponent(item.slug)}">Портфолио</a>
+          ${upButton("team",item.id,index)}
           <button class="btn btn-edit" data-edit-team="${item.id}">Редактирай</button>
           <button class="btn btn-danger" data-delete="team:${item.id}">Изтрий</button>
         </div>

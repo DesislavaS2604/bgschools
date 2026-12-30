@@ -32,7 +32,17 @@ document.addEventListener("DOMContentLoaded",()=>{
   const latestNews=sortedNews[0]||null;
   const latestProject=sortProjectsNewest(data.projects||[])[0]||null;
 
+  /* Собствените слайдове от панела се показват първи, ако са отбелязани. */
+  const ownSlides=(data.announcements||[]).filter(item=>item.visible).map(item=>({
+    badge:item.badge,
+    title:item.title,
+    image:item.image||"assets/images/projects/pomagalo-main.jpg",
+    href:item.link||"news.html",
+    cta:item.cta||"Прочети повече"
+  }));
+
   const slides=[
+    ...ownSlides,
     {
       badge:"Най-новото от ресурси",
       title:latestResource?.title||"Нови безплатни учебни ресурси",
@@ -61,7 +71,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       badge:"Нашите събития",
       title:"Събития, инициативи и училищен живот",
       text:"Разгледайте снимки и видео от дейностите на българските училища и партньорските организации.",
-      image:"assets/images/projects/bulgarian-cypriot-diplomacy.jpg",
+      image:siteImage("slide-events","assets/images/projects/bulgarian-cypriot-diplomacy.jpg"),
       href:"gallery.html",
       cta:"Към галерията"
     }

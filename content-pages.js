@@ -258,7 +258,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         : audienceItems.filter(item=>item.category===activeCategory);
 
       grid.innerHTML=items.length?items.map(item=>{
-        const preview=RESOURCE_PREVIEWS[item.id]||null;
+        const preview=item.ownFile?null:RESOURCE_PREVIEWS[item.id]||null;
         const direct=String(item.link||"").trim();
         const link=direct&&direct!=="#"?direct:`#resource-${encodeURIComponent(item.id)}`;
         const downloadLink=String(item.downloadLink||"").trim();

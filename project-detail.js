@@ -122,8 +122,8 @@ function renderGallery(project){
       <div class="section-head section-head-centered">
         <div>
           <span class="kicker">Визуално представяне</span>
-          <h2>Галерия на помагалото</h2>
-          <p>Използвайте стрелките, за да разгледате корицата, вътрешните страници и различните визуализации.</p>
+          <h2>${project.id==="proj-pomagalo"?"Галерия на помагалото":"Снимки от проекта"}</h2>
+          ${project.id==="proj-pomagalo"?"<p>Използвайте стрелките, за да разгледате корицата, вътрешните страници и различните визуализации.</p>":""}
         </div>
       </div>
       <div class="project-gallery" data-project-gallery>

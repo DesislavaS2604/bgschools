@@ -1757,6 +1757,35 @@ function resourceMatchesAudience(item,audience){
   return audience==="teachers";
 }
 
+/* Лого, снимки и видеа, сменени от панела: content.images = {"място": "път до файла"}. */
+function siteImage(slot,original){
+  return getData().images?.[slot]||original;
+}
+function applySiteImages(){
+  const images=getData().images||{};
+  document.querySelectorAll("[data-img]").forEach(el=>{
+    const file=images[el.dataset.img];
+    if(!file) return;
+    if(el.tagName!=="VIDEO"){ el.src=file; return; }
+    if(/\.(mp4|webm)$|^data:video/i.test(file)){
+      el.removeAttribute("poster");
+      el.innerHTML="";
+      el.src=file;
+      el.load();
+      el.play?.().catch(()=>{});
+      return;
+    }
+    // Снимка вместо видео: остава като неподвижен кадър, за да се запазят цветовете на текста върху нея.
+    el.innerHTML="";
+    el.removeAttribute("src");
+    el.load();
+    el.poster=file;
+  });
+  if(images.icon) document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(link=>{
+    link.removeAttribute("sizes"); link.removeAttribute("type"); link.href=images.icon;
+  });
+}
+
 function renderShell(){
   const data=getData(), s=data.settings, page=currentPage();
   const activePage=page==="team-profile.html"?"about.html":page==="project-detail.html"?"projects.html":page==="news-detail.html"?"news.html":page;
@@ -1805,7 +1834,7 @@ function renderShell(){
       <div class="site-header">
         <div class="container header-inner">
           <a class="brand" href="index.html">
-            <img class="brand-logo" src="assets/images/site/logo.svg" alt="BG schools" width="64" height="64">
+            <img class="brand-logo" src="${escapeHtml(siteImage("logo","assets/images/site/logo.svg"))}" alt="BG schools" width="64" height="64">
             <span class="brand-text">
               <strong>${escapeHtml(s.siteName)}</strong>
               <span>${escapeHtml(s.siteSubtitle)}</span>
@@ -1938,7 +1967,7 @@ function renderShell(){
         <div class="container footer-grid">
           <div>
             <div class="brand footer-brand" style="margin-bottom:14px">
-              <img class="brand-logo" src="assets/images/site/logo-white.svg" alt="BG schools" width="96" height="96">
+              <img class="brand-logo" src="${escapeHtml(siteImage("logoWhite","assets/images/site/logo-white.svg"))}" alt="BG schools" width="96" height="96">
               <span class="brand-text"><strong>${escapeHtml(s.siteName)}</strong><span>${escapeHtml(s.siteSubtitle)}</span></span>
             </div>
             <p>${t("footerText")}</p>
@@ -2355,6 +2384,7 @@ function initPremiumReferenceMotion(){
 
 document.addEventListener("DOMContentLoaded",()=>{
   renderShell();
+  applySiteImages();
   hydrateIcons(document);
   enableSmoothPageTransitions();
   initStickyHeader();

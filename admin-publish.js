@@ -71,8 +71,17 @@ async function login(repo,token){
 /* Качените снимки стават отделни файлове, а в съдържанието остава само пътят до тях. */
 function extractImages(data){
   const files=new Map();
-  const extensions={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","image/svg+xml":"svg"};
+  const extensions={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","image/svg+xml":"svg","video/mp4":"mp4","video/webm":"webm","application/pdf":"pdf","application/zip":"zip","application/x-zip-compressed":"zip",
+    "application/msword":"doc","application/vnd.openxmlformats-officedocument.wordprocessingml.document":"docx",
+    "application/vnd.ms-powerpoint":"ppt","application/vnd.openxmlformats-officedocument.presentationml.presentation":"pptx",
+    "application/vnd.ms-excel":"xls","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":"xlsx"};
   const stamp=Date.now().toString(36);
+  // Facebook чете картинката за споделяне от постоянен адрес, затова тя заменя стария файл.
+  if(data.images?.share){
+    files.set("share",{path:"assets/images/site/share.jpg",base64:data.images.share.split(",")[1]});
+    const {share,...images}=data.images;
+    data={...data,images};
+  }
   const walk=value=>{
     if(typeof value==="string"){
       const match=value.match(/^data:([^;,]+);base64,(.+)$/s);

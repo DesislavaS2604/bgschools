@@ -48,6 +48,8 @@
         <aside class="card admin-sidebar">
           <div class="admin-menu">
             <button class="active" data-panel="panel-settings">Настройки</button>
+            <button data-panel="panel-texts">Текстове по страниците</button>
+            <button data-panel="panel-images">Лого, снимки и видео</button>
             <button data-panel="panel-slider">Слайдер</button>
             <button data-panel="panel-news">Новини</button>
             <button data-panel="panel-resources">Ресурси</button>
@@ -79,24 +81,52 @@
                 <div class="form-group"><label>Instagram адрес</label><input class="form-control" name="instagram"></div>
                 <div class="form-group"><label>Google форма за заявки (линк)</label><input class="form-control" name="orderForm" type="url" placeholder="https://forms.gle/..."></div>
               </div>
+              <div class="form-group"><label>Текст, който се изписва в началото</label><input class="form-control" name="heroScript"></div>
               <div class="form-group"><label>Основно заглавие</label><input class="form-control" name="heroTitle"></div>
               <div class="form-group"><label>Основен текст</label><textarea class="form-control" name="heroText"></textarea></div>
               <div class="form-group"><label>Текст на бутона</label><input class="form-control" name="heroButton"></div>
+              <h3>Същите текстове на другите езици</h3>
+              <div id="settingsLanguages" class="settings-languages"></div>
               <button class="btn btn-primary" type="submit">Запази настройките</button>
             </form>
+          </section>
+
+          <section class="admin-panel" id="panel-texts">
+            <div class="card">
+              <h2>Текстове по страниците</h2>
+              <p class="admin-help">Менюта, заглавия, бутони и описания. Променете надписа и щракнете извън полето: записва се сам като чернова. Един надпис се сменя навсякъде, където се среща.</p>
+              <div class="grid grid-2">
+                <div class="form-group"><label for="textPage">Страница</label><select class="form-control" id="textPage"></select></div>
+                <div class="form-group"><label for="textSearch">Търсене във всички страници</label><input class="form-control" id="textSearch" type="search" placeholder="Напишете част от надписа"></div>
+              </div>
+              <div id="textList"></div>
+            </div>
+          </section>
+
+          <section class="admin-panel" id="panel-images">
+            <div class="card">
+              <h2>Лого, снимки и видео</h2>
+              <p class="admin-help">Видеата трябва да са MP4 или WebM до 20 MB. Вместо видео може да сложите и снимка. Снимките в новини, проекти, продукти и галерия се сменят в техните раздели.</p>
+              <div id="imageSlots"></div>
+            </div>
           </section>
 
           <section class="admin-panel" id="panel-slider">
             <form class="card form-card" id="announcementForm">
               <input type="hidden" name="announcementId">
               <h2 id="announcementFormTitle">Добавяне на слайд</h2>
+              <p class="admin-help">Вашите слайдове излизат първи. След тях сайтът сам показва последния ресурс, новина и проект.</p>
               <div class="form-group"><label>Заглавие</label><input class="form-control" name="title" required></div>
-              <div class="form-group"><label>Кратък текст</label><textarea class="form-control" name="text" required></textarea></div>
               <div class="grid grid-2">
                 <div class="form-group"><label>Етикет</label><input class="form-control" name="badge" value="Новост"></div>
                 <div class="form-group"><label>Адрес или път до изображение</label><input class="form-control" name="image" placeholder="https://... или assets/images/..."></div>
               </div>
               <div class="form-group"><label>или качете изображение</label><input class="form-control" id="announcementImageFile" type="file" accept="image/*"></div>
+              <div class="grid grid-2">
+                <div class="form-group"><label>Къде води слайдът</label><input class="form-control" name="link" placeholder="products.html или https://..."></div>
+                <div class="form-group"><label>Текст на връзката</label><input class="form-control" name="cta" placeholder="Прочети повече"></div>
+              </div>
+              <label class="admin-checkbox"><input type="checkbox" name="visible" checked><span>Показвай на началната страница</span></label>
               <div class="admin-form-actions">
                 <button class="btn btn-primary" id="announcementSubmit" type="submit">Добави слайд</button>
                 <button class="btn btn-outline hidden" id="announcementCancel" type="button">Отказ</button>
@@ -130,6 +160,7 @@
                 <label>или качете няколко снимки за галерията</label>
                 <input class="form-control" id="newsGalleryFiles" type="file" accept="image/*" multiple>
               </div>
+              <div class="form-group"><label>Свързани проекти</label><div class="admin-choices" id="newsProjects"></div></div>
               <label class="admin-checkbox">
                 <input type="checkbox" name="keepExistingGallery" checked>
                 <span>Запази вече добавените снимки при редактиране</span>
@@ -153,12 +184,20 @@
                 <div class="form-group"><label>Формат</label><input class="form-control" name="type" placeholder="PDF, DOCX, PPTX..."></div>
               </div>
               <div class="form-group"><label>Връзка за преглед</label><input class="form-control" name="link" placeholder="PDF или https://..."></div>
+              <div class="form-group"><label>или качете файл за преглед (до 20 MB)</label><input class="form-control" id="resourceFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,image/*,video/mp4"></div>
               <div class="form-group"><label>Връзка за изтегляне</label><input class="form-control" name="downloadLink" placeholder="DOCX, PPTX или друг файл"></div>
+              <div class="form-group"><label>или качете файл за изтегляне (до 20 MB)</label><input class="form-control" id="resourceDownloadFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,image/*,video/mp4"></div>
               <div class="grid grid-2">
                 <div class="form-group"><label>Текст на основния бутон</label><input class="form-control" name="viewLabel" placeholder="Преглед или Изтегли PPTX"></div>
                 <div class="form-group"><label>Текст на втория бутон</label><input class="form-control" name="downloadLabel" placeholder="Изтегли DOCX"></div>
               </div>
               <div class="form-group"><label>Снимка / тъмбнейл</label><input class="form-control" name="image" placeholder="assets/images/... или https://..."></div>
+              <div class="form-group"><label>или качете снимка</label><input class="form-control" id="resourceImageFile" type="file" accept="image/*"></div>
+              <div class="form-group"><label>За кого е (ако не изберете нищо, ресурсът няма да се показва)</label><div class="admin-choices">
+                <label class="admin-checkbox"><input type="checkbox" name="audiences" value="teachers"><span>За учители</span></label>
+                <label class="admin-checkbox"><input type="checkbox" name="audiences" value="students"><span>За ученици</span></label>
+                <label class="admin-checkbox"><input type="checkbox" name="audiences" value="young"><span>За най-малките</span></label>
+              </div></div>
               <div class="admin-form-actions">
                 <button class="btn btn-primary" id="resourceSubmit" type="submit">Добави ресурс</button>
                 <button class="btn btn-outline hidden" id="resourceCancel" type="button">Отказ</button>
@@ -195,6 +234,11 @@
               <div class="form-group"><label>Подробно представяне</label><textarea class="form-control" name="fullDescription"></textarea></div>
               <div class="form-group"><label>Адрес или път до изображение</label><input class="form-control" name="image" placeholder="https://... или assets/images/..."></div>
               <div class="form-group"><label>или качете изображение</label><input class="form-control" id="projectImageFile" type="file" accept="image/*"></div>
+              <div class="form-group"><label>Основни резултати – по един на нов ред</label><textarea class="form-control" name="highlights" rows="4"></textarea></div>
+              <div class="form-group"><label>Видеа, електронни книги и връзки – по една на ред: заглавие | адрес</label><textarea class="form-control" name="projectLinks" rows="4" placeholder="Видео представяне | https://www.youtube.com/watch?v=..."></textarea></div>
+              <div class="form-group"><label>Екип – по един човек на ред: роля | име | училище или организация</label><textarea class="form-control" name="projectTeam" rows="4"></textarea></div>
+              <div class="form-group"><label for="projectPhotoFiles">Галерия на проекта (може няколко снимки наведнъж)</label><input class="form-control" id="projectPhotoFiles" type="file" accept="image/*" multiple></div>
+              <div class="admin-photos" id="projectPhotos"></div>
               <div class="form-group"><label>Връзка към проекта – при обикновен външен проект</label><input class="form-control" name="link" placeholder="https://..."></div>
               <div class="admin-form-actions">
                 <button class="btn btn-primary" id="projectSubmit" type="submit">Добави проект</button>
@@ -401,7 +445,9 @@
   <script src="app.js"></script>
   <script src="i18n-content.js"></script>
 
+  <script src="admin-texts.js"></script>
   <script src="admin-publish.js"></script>
   <script src="admin.js"></script>
+  <script src="admin-site.js"></script>
 </body>
 </html>
