@@ -920,7 +920,7 @@ const DEFAULT_DATA = {
 const TRANSLATIONS = {
   bg: {
     home:"Начало", news:"Новини", resources:"Ресурси", projects:"Реализирани проекти", schools:"Партньори", gallery:"Галерия", parents:"За родители",
-    about:"За нас", contacts:"Контакти", admin:"Редакция", free:"Безплатно съдържание",freeSchools:"Безплатно съдържание за българските училища зад граница",
+    about:"За нас", contacts:"Контакти", admin:"Редакция", free:"Безплатно съдържание",freeSchools:"Достъпно учебно съдържание за българските училища зад граница",
     readMore:"Прочети повече", explore:"Разгледай", latest:"Последни новини", allNews:"Всички новини",
     quick:"Бърз достъп", quickText:"Основни секции на платформата", materials:"Учебни материали",
     materialsText:"Свободни ресурси за работа в клас и у дома.", directory:"Нашите партньори",
@@ -932,7 +932,7 @@ const TRANSLATIONS = {
   },
   es: {
     home:"Inicio", news:"Noticias", resources:"Recursos", projects:"Proyectos realizados", schools:"Socios", gallery:"Galería", parents:"Para padres",
-    about:"Sobre nosotros", contacts:"Contacto", admin:"Edición", free:"Contenido gratuito",freeSchools:"Contenido gratuito para las escuelas búlgaras en el extranjero",
+    about:"Sobre nosotros", contacts:"Contacto", admin:"Edición", free:"Contenido gratuito",freeSchools:"Contenido educativo accesible para las escuelas búlgaras en el extranjero",
     readMore:"Leer más", explore:"Explorar", latest:"Últimas noticias", allNews:"Todas las noticias",
     quick:"Acceso rápido", quickText:"Secciones principales de la plataforma", materials:"Materiales educativos",
     materialsText:"Recursos gratuitos para el aula y el hogar.", directory:"Nuestros socios",
@@ -944,7 +944,7 @@ const TRANSLATIONS = {
   },
   it: {
     home:"Home", news:"Notizie", resources:"Risorse", projects:"Progetti realizzati", schools:"Partner", gallery:"Galleria", parents:"Per i genitori",
-    about:"Chi siamo", contacts:"Contatti", admin:"Modifica", free:"Contenuti gratuiti",freeSchools:"Contenuti gratuiti per le scuole bulgare all’estero",
+    about:"Chi siamo", contacts:"Contatti", admin:"Modifica", free:"Contenuti gratuiti",freeSchools:"Contenuti didattici accessibili per le scuole bulgare all’estero",
     readMore:"Leggi di più", explore:"Esplora", latest:"Ultime notizie", allNews:"Tutte le notizie",
     quick:"Accesso rapido", quickText:"Sezioni principali della piattaforma", materials:"Materiali didattici",
     materialsText:"Risorse gratuite per la scuola e la casa.", directory:"I nostri partner",
@@ -956,7 +956,7 @@ const TRANSLATIONS = {
   },
   el: {
     home:"Αρχική", news:"Νέα", resources:"Πόροι", projects:"Υλοποιημένα έργα", schools:"Συνεργάτες", gallery:"Συλλογή", parents:"Για γονείς",
-    about:"Για εμάς", contacts:"Επικοινωνία", admin:"Επεξεργασία", free:"Δωρεάν περιεχόμενο",freeSchools:"Δωρεάν περιεχόμενο για τα βουλγαρικά σχολεία στο εξωτερικό",
+    about:"Για εμάς", contacts:"Επικοινωνία", admin:"Επεξεργασία", free:"Δωρεάν περιεχόμενο",freeSchools:"Προσβάσιμο εκπαιδευτικό περιεχόμενο για τα βουλγαρικά σχολεία στο εξωτερικό",
     readMore:"Διαβάστε περισσότερα", explore:"Εξερεύνηση", latest:"Τελευταία νέα", allNews:"Όλα τα νέα",
     quick:"Γρήγορη πρόσβαση", quickText:"Κύριες ενότητες της πλατφόρμας", materials:"Εκπαιδευτικό υλικό",
     materialsText:"Δωρεάν πόροι για το σχολείο και το σπίτι.", directory:"Οι συνεργάτες μας",

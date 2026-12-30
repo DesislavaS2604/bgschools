@@ -154,7 +154,7 @@ Object.entries({
     "Биография": "Biography",
     "В помощ на българските училища в чужбина": "Supporting Bulgarian Schools Abroad",
     "Образование, култура и общност без граници.": "Education, culture and community without borders.",
-    "Безплатно съдържание за българските училища зад граница": "Free content for Bulgarian schools abroad",
+    "Достъпно учебно съдържание за българските училища зад граница": "Accessible learning content for Bulgarian schools abroad",
     "Публикации, събития, конкурси и добри практики от българските училища и общности по света.": "Publications, events, competitions and good practices from Bulgarian schools and communities around the world."
   },
   "es": {
@@ -168,7 +168,7 @@ Object.entries({
     "Биография": "Biografía",
     "В помощ на българските училища в чужбина": "En apoyo de las escuelas búlgaras en el extranjero",
     "Образование, култура и общност без граници.": "Educación, cultura y comunidad sin fronteras.",
-    "Безплатно съдържание за българските училища зад граница": "Contenido gratuito para las escuelas búlgaras en el extranjero",
+    "Достъпно учебно съдържание за българските училища зад граница": "Contenido educativo accesible para las escuelas búlgaras en el extranjero",
     "Публикации, събития, конкурси и добри практики от българските училища и общности по света.": "Publicaciones, eventos, concursos y buenas prácticas de las escuelas y comunidades búlgaras de todo el mundo."
   },
   "it": {
@@ -182,7 +182,7 @@ Object.entries({
     "Биография": "Biografia",
     "В помощ на българските училища в чужбина": "A sostegno delle scuole bulgare all’estero",
     "Образование, култура и общност без граници.": "Istruzione, cultura e comunità senza confini.",
-    "Безплатно съдържание за българските училища зад граница": "Contenuti gratuiti per le scuole bulgare all’estero",
+    "Достъпно учебно съдържание за българските училища зад граница": "Contenuti didattici accessibili per le scuole bulgare all’estero",
     "Публикации, събития, конкурси и добри практики от българските училища и общности по света.": "Pubblicazioni, eventi, concorsi e buone pratiche delle scuole e comunità bulgare nel mondo."
   },
   "el": {
@@ -196,7 +196,7 @@ Object.entries({
     "Биография": "Βιογραφικό",
     "В помощ на българските училища в чужбина": "Στήριξη των βουλγαρικών σχολείων στο εξωτερικό",
     "Образование, култура и общност без граници.": "Εκπαίδευση, πολιτισμός και κοινότητα χωρίς σύνορα.",
-    "Безплатно съдържание за българските училища зад граница": "Δωρεάν περιεχόμενο για τα βουλγαρικά σχολεία στο εξωτερικό",
+    "Достъпно учебно съдържание за българските училища зад граница": "Προσβάσιμο εκπαιδευτικό περιεχόμενο για τα βουλγαρικά σχολεία στο εξωτερικό",
     "Публикации, събития, конкурси и добри практики от българските училища и общности по света.": "Δημοσιεύσεις, εκδηλώσεις, διαγωνισμοί και καλές πρακτικές από βουλγαρικά σχολεία και κοινότητες σε όλο τον κόσμο."
   }
 }).forEach(([lang,map])=>Object.assign(SITE_STATIC_TRANSLATIONS[lang],map));
