@@ -24,11 +24,7 @@ function compactPageNumbers(current,total){
 
 
 const RESOURCE_PREVIEWS={
-  r3:{
-    mode:"alphabet",
-    download:"",
-    downloadLabel:""
-  },
+  /* r3 се отваря в igri.html */
   r1:{
     mode:"document",
     source:"assets/resources/Raboten_list_Bulgaria_na_kartata_na_Evropa.pdf#toolbar=0&navpanes=0&scrollbar=1",
@@ -247,7 +243,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
     function render(){
       syncSubjectPanel();
-      if(activeAudience==="students"){
+      if(activeAudience==="students"&&!(data.resources||[]).some(item=>resourceMatchesAudience(item,"students"))){
         grid.innerHTML=`<div class="resource-coming-soon card"><span class="resource-coming-icon">${iconSvg("lightbulb")}</span><h3>Очаквайте скоро!</h3><p>Подготвяме специални материали за самостоятелна работа и упражнения за ученици.</p></div>`;
         hydrateIcons(document);
         return;

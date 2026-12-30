@@ -184,10 +184,47 @@ window.BSA_PUBLISHED={
   {
    "id": "r3",
    "title": "Урок: Българската азбука",
-   "description": "Кратък интерактивен урок за деца, изучаващи български като наследствен език.",
+   "description": "Всички букви с дума и картинка. Кратък интерактивен урок за деца, изучаващи български като наследствен език.",
    "category": "Български език",
    "type": "Урок",
-   "link": "#"
+   "link": "igri.html#azbuka",
+   "viewLabel": "Отвори",
+   "image": "assets/images/resources/igri-azbuka.jpg",
+   "audiences": [
+    "young",
+    "students",
+    "teachers"
+   ]
+  },
+  {
+   "id": "igra-besenica",
+   "title": "Игра: Бесеница",
+   "description": "Познай думата буква по буква. 105 думи с подсказки в седем теми, а може и да измислиш дума за приятел.",
+   "category": "Български език",
+   "type": "Игра",
+   "image": "assets/images/resources/igri-besenica.jpg",
+   "link": "igri.html#besenica",
+   "viewLabel": "Играй",
+   "audiences": [
+    "young",
+    "students",
+    "teachers"
+   ]
+  },
+  {
+   "id": "igra-dumi",
+   "title": "Игра: Думи от букви",
+   "description": "Свържи буквите в кръга и попълни полето с думи. 30 нива, от лесни към трудни.",
+   "category": "Български език",
+   "type": "Игра",
+   "image": "assets/images/resources/igri-dumi.jpg",
+   "link": "igri.html#dumi",
+   "viewLabel": "Играй",
+   "audiences": [
+    "young",
+    "students",
+    "teachers"
+   ]
   },
   {
    "id": "r4",
@@ -875,5 +912,5 @@ window.BSA_PUBLISHED={
    "email": ""
   }
  ],
- "revision": "2026-12-30T07:33:42.053Z"
+ "revision": "2026-12-30T08:25:52.000Z"
 };

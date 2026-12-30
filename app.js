@@ -1788,7 +1788,7 @@ function applySiteImages(){
 
 function renderShell(){
   const data=getData(), s=data.settings, page=currentPage();
-  const activePage=page==="team-profile.html"?"about.html":page==="project-detail.html"?"projects.html":page==="news-detail.html"?"news.html":page;
+  const activePage=page==="team-profile.html"?"about.html":page==="project-detail.html"?"projects.html":page==="news-detail.html"?"news.html":page==="igri.html"?"resources.html":page;
 
   const resourceCategories=RESOURCE_SUBJECTS;
   const nav=[
