@@ -1834,7 +1834,7 @@ function renderShell(){
       <div class="site-header">
         <div class="container header-inner">
           <a class="brand" href="index.html">
-            <img class="brand-logo" src="${escapeHtml(siteImage("logo","assets/images/site/logo.svg"))}" alt="BG schools" width="64" height="64">
+            <img class="brand-logo" src="${escapeHtml(siteImage("logo","assets/images/site/logo.svg"))}" alt="BG schools abroad" width="64" height="64">
             <span class="brand-text">
               <strong>${escapeHtml(s.siteName)}</strong>
               <span>${escapeHtml(s.siteSubtitle)}</span>
@@ -1967,7 +1967,7 @@ function renderShell(){
         <div class="container footer-grid">
           <div>
             <div class="brand footer-brand" style="margin-bottom:14px">
-              <img class="brand-logo" src="${escapeHtml(siteImage("logoWhite","assets/images/site/logo-white.svg"))}" alt="BG schools" width="96" height="96">
+              <img class="brand-logo" src="${escapeHtml(siteImage("logoWhite","assets/images/site/logo-white.svg"))}" alt="BG schools abroad" width="96" height="96">
               <span class="brand-text"><strong>${escapeHtml(s.siteName)}</strong><span>${escapeHtml(s.siteSubtitle)}</span></span>
             </div>
             <p>${t("footerText")}</p>
@@ -2003,7 +2003,7 @@ function renderShell(){
             <button class="dys-switch" type="button" role="switch" aria-checked="${dyslexiaFontOn()}" aria-labelledby="dysLabel"><i></i></button>
           </div>
         </div>`}
-        <div class="container footer-bottom">© ${new Date().getFullYear()} ${escapeHtml(s.siteName)}
+        <div class="container footer-bottom"><span>© bgschoolsabroad.com</span> · <span>${escapeHtml(s.siteName)}</span>
           <div class="footer-map"><span>Линиите във фона са релефът на българските планини.</span> <span>Данни: Copernicus EU-DEM, Европейски съюз; Mapzen</span></div>
           <div class="footer-map"><span>Шрифт за дислексия:</span> <a href="https://adysfont.com/en/" target="_blank" rel="noopener">ADYS</a>, Kristina Kostova, <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND 4.0</a></div>
         </div>
