@@ -562,12 +562,12 @@ window.BSA_PUBLISHED={
     {
      "type": "flipbook",
      "title": "Електронна книга – българска версия",
-     "url": "https://heyzine.com/flip-book/a0959b6564.html"
+     "url": "https://heyzine.com/flip-book/d359c16b97.html"
     },
     {
      "type": "flipbook",
      "title": "Електронна книга – гръцка версия",
-     "url": "https://heyzine.com/flip-book/d359c16b97.html"
+     "url": "https://heyzine.com/flip-book/a0959b6564.html"
     }
    ]
   },
@@ -593,12 +593,12 @@ window.BSA_PUBLISHED={
     {
      "type": "flipbook",
      "title": "Електронна книга – българска версия",
-     "url": "https://heyzine.com/flip-book/9961a23562.html"
+     "url": "https://heyzine.com/flip-book/c81c844641.html"
     },
     {
      "type": "flipbook",
      "title": "Електронна книга – гръцка версия",
-     "url": "https://heyzine.com/flip-book/c81c844641.html"
+     "url": "https://heyzine.com/flip-book/9961a23562.html"
     }
    ]
   },
@@ -1119,5 +1119,5 @@ window.BSA_PUBLISHED={
    "email": ""
   }
  ],
- "revision": "2026-12-30T10:46:15.000Z"
+ "revision": "2026-12-31T11:14:19.000Z"
 };
