@@ -1540,23 +1540,57 @@ const RELIEFS={
   "team-profile":{bg:["Сакар", "Вишеград"],en:["Sakar", "Vishegrad"],es:["Sakar", "Vishegrad"],it:["Sakar", "Vishegrad"],el:["Σακάρ", "Βισεγκράντ"],height:856}
 };
 const RELIEF_LABEL={
-  bg:(mountain,peak,height)=>`Релеф: ${mountain}, ${/връх$/.test(peak)?"":"връх "}${peak}, ${height} м`,
-  en:(mountain,peak,height)=>`Relief: ${mountain}, ${peak}${/Vrah$/.test(peak)?"":" peak"}, ${height} m`,
-  es:(mountain,peak,height)=>`Relieve: ${mountain}, pico ${peak}, ${height} m`,
-  it:(mountain,peak,height)=>`Rilievo: ${mountain}, cima ${peak}, ${height} m`,
-  el:(mountain,peak,height)=>`Ανάγλυφο: ${mountain}, κορυφή ${peak}, ${height} μ.`
+  bg:{kicker:"Релефът във фона",peak:name=>/връх$/.test(name)?name:`връх ${name}`,unit:"м"},
+  en:{kicker:"The relief behind this page",peak:name=>/Vrah$/.test(name)?name:`${name} Peak`,unit:"m"},
+  es:{kicker:"El relieve del fondo",peak:name=>`pico ${name}`,unit:"m"},
+  it:{kicker:"Il rilievo sullo sfondo",peak:name=>`cima ${name}`,unit:"m"},
+  el:{kicker:"Το ανάγλυφο στο φόντο",peak:name=>`κορυφή ${name}`,unit:"μ."}
 };
+/* Табелка с върха: планината се изрисува, височината се изкачва от 0, а точката на върха пулсира.
+   При изключени анимации всичко стои готово и неподвижно. */
 function addReliefNote(){
   const main=document.querySelector("main");
   const relief=RELIEFS[document.body.dataset.page];
   if(!main||!relief) return;
   const lang=RELIEF_LABEL[getLang()]?getLang():"bg";
-  const note=document.createElement("p");
+  const label=RELIEF_LABEL[lang];
+  const [mountain,peak]=relief[lang];
+  const note=document.createElement("div");
   note.className="relief-note";
-  note.innerHTML=`<svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M1 13 8.5 2l4.5 6.5L16 5l7 8z"/></svg><span></span>`;
-  note.lastElementChild.textContent=RELIEF_LABEL[lang](...relief[lang],relief.height);
+  note.innerHTML=`<p class="relief-sign">
+      <svg viewBox="0 0 120 72" fill="none" aria-hidden="true">
+        <path class="relief-fill" d="M4 66 30 34l10 9 22-31 16 23 9-8 29 39z"/>
+        <path class="relief-snow" d="m62 12 9.5 13.6-5.5-1.6-4 5-4.5-4.6-5.2 1.4z"/>
+        <path class="relief-line" pathLength="1" d="M4 66 30 34l10 9 22-31 16 23 9-8 29 39"/>
+        <circle class="relief-ping" cx="62" cy="12" r="5"/><circle class="relief-ping late" cx="62" cy="12" r="5"/>
+        <circle class="relief-dot" cx="62" cy="12" r="4.5"/>
+      </svg>
+      <span class="relief-text"><span class="relief-kicker"></span> <strong></strong> <span class="relief-place"><span></span> <b><i></i> <span></span></b></span></span>
+    </p>`;
+  const set=(selector,text)=>{ note.querySelector(selector).textContent=text; };
+  const height=note.querySelector(".relief-place i");
+  set(".relief-kicker",label.kicker);
+  set("strong",label.peak(peak));
+  set(".relief-place>span",mountain);
+  set(".relief-place b span",label.unit);
+  height.textContent=relief.height;
   /* На началната страница последната секция е цветна, затова надписът е над нея. */
   main.insertBefore(note,main.querySelector(":scope>.st-subscribe"));
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  note.classList.add("is-waiting");
+  const observer=new IntersectionObserver(entries=>{
+    if(!entries.some(entry=>entry.isIntersecting)) return;
+    observer.disconnect();
+    note.classList.replace("is-waiting","is-climbing");
+    const start=performance.now();
+    const step=now=>{
+      const part=Math.min(1,(now-start)/1600);
+      height.textContent=Math.round(relief.height*(1-(1-part)**3));
+      if(part<1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  },{threshold:.4});
+  observer.observe(note);
 }
 
 /* Езици: знамето се рисува върху глобусчето в менюто (поле 24×24). */
