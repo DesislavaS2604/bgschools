@@ -734,6 +734,37 @@ window.BSA_PUBLISHED={
    ]
   },
   {
+   "id": "igra-znamena",
+   "title": "Игра: Оцвети знамето",
+   "description": "Избери боя и оцвети знамената на 30 държави. После научи и столицата. Има лесно и трудно ниво.",
+   "category": "География",
+   "type": "Игра",
+   "image": "assets/images/resources/igri-znamena.jpg",
+   "link": "igri.html#znamena",
+   "viewLabel": "Играй",
+   "audiences": [
+    "young",
+    "students",
+    "teachers",
+    "games"
+   ]
+  },
+  {
+   "id": "igra-pateshestvie",
+   "title": "Игра: Пътешествие из България",
+   "description": "Отговори на 5, 10 или 15 въпроса за България. Всеки верен отговор води до нова спирка, а по-редките носят повече звезди.",
+   "category": "География",
+   "type": "Игра",
+   "image": "assets/images/resources/igri-pateshestvie.jpg",
+   "link": "igri.html#pateshestvie",
+   "viewLabel": "Играй",
+   "audiences": [
+    "students",
+    "teachers",
+    "games"
+   ]
+  },
+  {
    "id": "r5",
    "title": "Интерактивен урок: Български възрожденци",
    "description": "Редактируема презентация по история с хронологична линия, личности, мисии, игри и задачи за работа в клас.",
@@ -1411,5 +1442,5 @@ window.BSA_PUBLISHED={
    "email": ""
   }
  ],
- "revision": "2027-01-02T15:46:22.000Z"
+ "revision": "2027-01-02T16:04:41.000Z"
 };

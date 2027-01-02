@@ -260,3 +260,66 @@ html body:not(#_) .ig-ask{margin:0;font-size:clamp(1.5rem,3.4vw,2.1rem);line-hei
   .ig-map text{font-size:52px}
   .ig-pips i{width:12px;height:12px}
 }
+
+/* Оцвети знамето */
+html body:not(#_) .ig-ask small{font-size:.65em;font-weight:600;color:var(--muted)}
+.ig-paint{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}
+.ig-canvas{padding:20px;border-radius:8px;background:var(--sky)}
+.ig-flag{display:block;width:min(100%,calc(56vh*4/3));height:auto;margin:0 auto;border:3px solid var(--ink);background:#fff;touch-action:manipulation}
+.ig-flag[viewBox^="80"]{width:min(100%,56vh)}
+.ig-paint,.ig-trip{scroll-margin-top:160px}
+.ig-flag [data-part]{cursor:pointer}
+.ig-flag [data-part]:focus{outline:none}
+.ig-flag [data-part]:focus-visible{stroke:var(--ink);stroke-width:8;stroke-dasharray:18 10}
+.ig-cans{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.ig-cans button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:8px 2px;border:3px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font:700 1rem/1.1 var(--head);cursor:pointer}
+.ig-cans svg{width:56px;height:auto}
+.ig-cans button:hover{background:var(--surface-2)}
+.ig-cans button[aria-pressed="true"]{border-color:var(--ink);background:var(--yellow)}
+.ig-btn:disabled{opacity:.45;cursor:default}
+html body:not(#_) main .ig-fact{margin:0 0 14px;font-size:1.15rem}
+.ig-side .ig-say{margin-bottom:14px}
+.ig-gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px}
+.ig-gallery figure{margin:0;text-align:center;font:700 1.1rem/1.2 var(--head)}
+.ig-gallery .ig-flag,.ig-gallery .ig-flag[viewBox^="80"]{width:100%;height:auto;aspect-ratio:4/3;border-width:2px;margin-bottom:6px;background:transparent}
+
+/* Пътешествие из България */
+.ig-trip{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.ig-route .plan{fill:none;stroke:#85798a;stroke-width:5;stroke-dasharray:4 14;stroke-linecap:round}
+.ig-route .done{fill:none;stroke:var(--red);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.ig-route .stop{fill:#fff;stroke:#85798a;stroke-width:5}
+.ig-route .stop.been{fill:var(--green);stroke:#fff}
+.ig-route .stop.next{fill:var(--yellow);stroke:var(--ink)}
+.ig-route .bus{transition:transform .9s ease-in-out}
+html body:not(#_) main .ig-stopname{margin:0 0 6px;font-size:1.1rem}
+.ig-answers{display:grid;gap:10px;margin:16px 0}
+.ig-answers button{min-height:54px;padding:10px 16px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font-size:1.15rem;font-weight:700;line-height:1.2;text-align:left;cursor:pointer}
+.ig-answers button:hover:not([aria-disabled="true"]){background:var(--ink);color:#fff}
+.ig-answers button.good{background:var(--green);border-color:var(--green);color:#fff}
+.ig-answers button.bad{background:var(--surface-2);text-decoration:line-through}
+.ig-trip .ig-end{margin-top:14px}
+@media (prefers-reduced-motion:reduce){.ig-route .bus{transition:none}}
+@media (max-width:860px){
+  .ig-paint,.ig-trip{grid-template-columns:minmax(0,1fr);gap:14px}
+  .ig-canvas{padding:12px}
+  .ig-flag{width:min(100%,calc(30vh*4/3))}
+  .ig-flag[viewBox^="80"]{width:30vh}
+  .ig-cans{gap:2px;margin-bottom:10px}
+  .ig-cans svg{width:44px}
+  .ig-cans button{font-size:.88rem}
+  .ig-gallery{grid-template-columns:repeat(3,1fr)}
+  .ig-route{max-height:27vh}
+  .ig-trip{scroll-margin-top:84px}
+  .ig-answers{gap:8px;margin:12px 0}
+  .ig-answers button{min-height:48px;padding:8px 14px;font-size:1.05rem}
+}
+.ig-type{display:flex;gap:10px;margin:16px 0 10px}
+.ig-type input{flex:1;min-width:0;min-height:52px;padding:8px 14px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font:600 1.2rem var(--body)}
+html body:not(#_) main .ig-hint{margin:6px 0 14px;color:var(--muted)}
+.ig-more{display:flex;gap:10px}
+.ig-stars{display:inline-flex;gap:2px;vertical-align:-3px}
+.ig-stars svg{width:22px;height:22px;fill:#fff;stroke:#85798a;stroke-width:1.5}
+.ig-stars svg.on{fill:var(--yellow);stroke:var(--ink)}
+.ig-log{list-style:none;margin:16px 0 0;padding:0}
+.ig-log li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.ig-log span:first-child{grid-column:1/-1;color:var(--muted)}
