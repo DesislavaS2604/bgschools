@@ -58,18 +58,25 @@
           const first=partOf(size,parts(),i)===i;
           return `<path data-part="${part}" d="${p[1]}" ${p[2]?`transform="${p[2]}"`:""} fill="url(#ig-e${groups().indexOf(part)%3})" ${first?`tabindex="0" role="button"`:""}/>`;
         },`role="group" aria-label="${s("zFlag")}"`)}</div>
-        <div class="ig-side"><div class="ig-cans" role="group" aria-label="${s("zPaints")}" ${BG}>${shuffled([...right,...other]).map(c=>`<button type="button" data-paint="${c}" aria-pressed="false">${can(PAINT[c][1])}<span>${PAINT[c][0]}</span></button>`).join("")}</div>
+        <div class="ig-side"><div class="ig-cans" role="group" aria-label="${s("zPaints")}" ${BG}>${shuffled([...right,...other]).map(c=>`<button type="button" data-paint="${c}" aria-pressed="false">${can(PAINT[c][1])}<span>${PAINT[c][0].replace("светлосиньо","светло&shy;синьо")}</span></button>`).join("")}</div>
         <p class="ig-say" data-say>${s("zHow")}</p><div data-next><button type="button" class="ig-btn" data-check disabled>${s("zCheck")}</button></div></div></div>`;
       names_(); if(results.length) $("[data-paint]",game).focus({preventScroll:true});
     }
     function names_(){ groups().forEach((g,i)=>$(`[data-part="${g}"][role]`,game).setAttribute("aria-label",`${s("zPart")} ${i+1}: ${painted[g]?PAINT[painted[g]][0]:s("zEmpty")}`)); }
+    /* Съседни части с еднакъв цвят получават пунктир, за да личи къде да се докосне. */
+    function seams(){
+      groups().forEach(g=>{
+        const same=groups().some(x=>x!==g&&painted[x]&&painted[x]===painted[g]&&(size==="hard"||Math.abs(x-g)===1));
+        game.querySelectorAll(`[data-part="${g}"]`).forEach(p=>p.classList.toggle("seam",same));
+      });
+    }
     function line(text,kind){ const p=$("[data-say]",game); p.className=`ig-say ${kind||""}`; p.textContent=text; say(text); }
     function paint(part){
       if(locked) return;
       if(!brush){ line(s("zHow"),"bad"); return; }
       painted[part]=brush;
       game.querySelectorAll(`[data-part="${part}"]`).forEach(p=>p.setAttribute("fill",PAINT[brush][1]));
-      names_(); $("[data-check]",game).disabled=groups().some(g=>!painted[g]);
+      seams(); names_(); $("[data-check]",game).disabled=groups().some(g=>!painted[g]);
     }
     function check(){
       if(locked) return;
@@ -200,7 +207,7 @@
     }
     function finish(){
       const card=$("[data-card]",game), pass=at>=Math.ceil(count*.8);
-      card.innerHTML=`<div class="ig-result ig-end ${pass?"won":""}"><p><strong>${s(at===+count?"pDone":"pShort")}</strong> ${s("pStops")} ${at}/${count}. ${s("pStars")} ${stars}/${count*3}.${pass?"":` ${s("pTry")}`}</p><button type="button" class="ig-btn">${s("zAgain")}</button></div>
+      card.innerHTML=`<div class="ig-result ig-end ${pass?"won":""}"><p><strong>${s(at===+count?"pDone":"pShort")}</strong> ${s("pStops")} ${at}/${count}. ${s("pStars")} ${stars}/${list.reduce((sum,q)=>sum+Math.max(...q.answers.map(a=>a.stars)),0)}.${pass?"":` ${s("pTry")}`}</p><button type="button" class="ig-btn">${s("zAgain")}</button></div>
         <ul class="ig-log" ${BG}>${log.map(x=>`<li><span>${x.ask}</span><b>${x.name||"–"}</b>${starRow(x.stars)}</li>`).join("")}</ul>`;
       const b=$("button",card); b.addEventListener("click",deal); b.focus({preventScroll:true}); say($(".ig-end p",card).textContent);
       if(pass) passedRound("pateshestvie",count);

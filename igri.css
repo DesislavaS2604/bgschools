@@ -269,6 +269,7 @@ html body:not(#_) .ig-ask small{font-size:.65em;font-weight:600;color:var(--mute
 .ig-flag[viewBox^="80"]{width:min(100%,56vh)}
 .ig-paint,.ig-trip{scroll-margin-top:160px}
 .ig-flag [data-part]{cursor:pointer}
+.ig-flag [data-part].seam{stroke:#85798a;stroke-width:4;stroke-dasharray:10 8}
 .ig-flag [data-part]:focus{outline:none}
 .ig-flag [data-part]:focus-visible{stroke:var(--ink);stroke-width:8;stroke-dasharray:18 10}
 .ig-cans{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
@@ -307,6 +308,7 @@ html body:not(#_) main .ig-stopname{margin:0 0 6px;font-size:1.1rem}
   .ig-cans{gap:2px;margin-bottom:10px}
   .ig-cans svg{width:44px}
   .ig-cans button{font-size:.88rem}
+  .ig-cans span{max-width:100%;hyphens:manual}
   .ig-gallery{grid-template-columns:repeat(3,1fr)}
   .ig-route{max-height:27vh}
   .ig-trip{scroll-margin-top:84px}
