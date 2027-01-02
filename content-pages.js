@@ -24,6 +24,97 @@ function compactPageNumbers(current,total){
 
 
 const RESOURCE_PREVIEWS={
+  "res-balgarche":{
+    mode:"document",
+    pages:4,
+    source:"assets/resources/Az_sam_balgarche.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Az_sam_balgarche.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-petar":{
+    mode:"document",
+    pages:4,
+    source:"assets/resources/Hitar_Petar_teatar.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Hitar_Petar_teatar.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-bashtina":{
+    mode:"document",
+    pages:4,
+    source:"assets/resources/Da_se_zavarnesh.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Da_se_zavarnesh.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-vremena":{
+    mode:"document",
+    pages:4,
+    source:"assets/resources/Vchera_dnes_utre.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Vchera_dnes_utre.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-razgovor":{
+    mode:"document",
+    pages:5,
+    source:"assets/resources/Da_pogovorim_karti.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Da_pogovorim_karti.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-levski":{
+    mode:"document",
+    pages:4,
+    source:"assets/resources/Po_stapkite_na_Levski.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Po_stapkite_na_Levski.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-traki":{
+    mode:"document",
+    pages:4,
+    source:"assets/resources/Trakite.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Trakite.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-gradove":{
+    mode:"document",
+    pages:4,
+    source:"assets/resources/Gradovete_na_Balgaria.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Gradovete_na_Balgaria.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-zhivotni":{
+    mode:"document",
+    pages:4,
+    source:"assets/resources/Divata_Balgaria.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Divata_Balgaria.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-shevici":{
+    mode:"document",
+    pages:4,
+    source:"assets/resources/Taynite_na_shevicata.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Taynite_na_shevicata.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-horo":{
+    mode:"document",
+    pages:4,
+    source:"assets/resources/Ritamat_na_horoto.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Ritamat_na_horoto.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-gatanki":{
+    mode:"document",
+    pages:4,
+    source:"assets/resources/Gatanki_i_skoropogovorki.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Gatanki_i_skoropogovorki.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
+  "res-bingo":{
+    mode:"document",
+    pages:9,
+    source:"assets/resources/Balgarsko_bingo.pdf#toolbar=0&navpanes=0&scrollbar=1",
+    download:"assets/resources/Balgarsko_bingo.pdf",
+    downloadLabel:"Изтегли PDF"
+  },
   "res-kukeri":{
     mode:"document",
     pages:5,

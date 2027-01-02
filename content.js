@@ -160,6 +160,214 @@ window.BSA_PUBLISHED={
  ],
  "resources": [
   {
+   "id": "res-balgarche",
+   "title": "Аз съм българче",
+   "description": "За 1.–4. клас. Стихотворението на Иван Вазов с обяснени думи, рими и лист „Моето стихотворение“, в който всяко дете разказва за себе си. С отговори за учителя.",
+   "category": "Литература",
+   "type": "PDF",
+   "audiences": [
+    "teachers",
+    "young"
+   ],
+   "image": "assets/images/resources/balgarche.jpg",
+   "link": "assets/resources/Az_sam_balgarche.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Az_sam_balgarche.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-petar",
+   "title": "Хитър Петър и торбата с лъжите",
+   "description": "За 3.–6. клас. Народна приказка като малък театър в три сцени, с роли за целия клас, задачи и указания за представление.",
+   "category": "Литература",
+   "type": "PDF",
+   "audiences": [
+    "teachers"
+   ],
+   "image": "assets/images/resources/petar.jpg",
+   "link": "assets/resources/Hitar_Petar_teatar.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Hitar_Petar_teatar.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-bashtina",
+   "title": "Да се завърнеш в бащината къща",
+   "description": "За 8.–12. клас. Стихотворението на Димчо Дебелянов с речник, анализ и творческо писане за дома и паметта. С насоки за учителя.",
+   "category": "Литература",
+   "type": "PDF",
+   "audiences": [
+    "teachers"
+   ],
+   "image": "assets/images/resources/bashtina.jpg",
+   "link": "assets/resources/Da_se_zavarnesh.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Da_se_zavarnesh.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-vremena",
+   "title": "Вчера, днес, утре: глаголът във времето",
+   "description": "За 3.–6. клас. Минало, сегашно и бъдеще време с история, интервю и робот, който бърка. С отговори за учителя.",
+   "category": "Български език",
+   "type": "PDF",
+   "audiences": [
+    "teachers"
+   ],
+   "image": "assets/images/resources/vremena.jpg",
+   "link": "assets/resources/Vchera_dnes_utre.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Vchera_dnes_utre.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-razgovor",
+   "title": "Да поговорим! 36 карти за разговор",
+   "description": "За 1.–12. клас. Карти за изрязване с три нива на трудност, четири игри с тях и полезни изрази за табло. Удобно за смесени групи.",
+   "category": "Български език",
+   "type": "PDF за печат",
+   "audiences": [
+    "teachers",
+    "games"
+   ],
+   "image": "assets/images/resources/razgovor.jpg",
+   "link": "assets/resources/Da_pogovorim_karti.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Da_pogovorim_karti.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-levski",
+   "title": "По стъпките на Левски",
+   "description": "За 5.–8. клас. Карта с шест места от живота на Апостола, хронология и тайна поща с шифър. Подходящо за 19 февруари. С отговори за учителя.",
+   "category": "История",
+   "type": "PDF",
+   "audiences": [
+    "teachers",
+    "students"
+   ],
+   "image": "assets/images/resources/levski.jpg",
+   "link": "assets/resources/Po_stapkite_na_Levski.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Po_stapkite_na_Levski.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-traki",
+   "title": "Траките: конници, злато и тайни",
+   "description": "За 4.–7. клас. Карта на пет тракийски находки, текстове, имена от древността и ритон за украсяване. С отговори за учителя.",
+   "category": "История",
+   "type": "PDF",
+   "audiences": [
+    "teachers",
+    "students"
+   ],
+   "image": "assets/images/resources/traki.jpg",
+   "link": "assets/resources/Trakite.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Trakite.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-gradove",
+   "title": "Градовете на България",
+   "description": "За 3.–6. клас. Гатанки за десет града с карта, измерване на разстояния и пощенска картичка. С отговори за учителя.",
+   "category": "География",
+   "type": "PDF",
+   "audiences": [
+    "teachers",
+    "students"
+   ],
+   "image": "assets/images/resources/gradove.jpg",
+   "link": "assets/resources/Gradovete_na_Balgaria.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Gradovete_na_Balgaria.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-zhivotni",
+   "title": "Дивата България: животни и паркове",
+   "description": "За 3.–7. клас. Карта на парковете, гатанки за осем животни, диаграма и правила в природата. С отговори за учителя.",
+   "category": "География",
+   "type": "PDF",
+   "audiences": [
+    "teachers",
+    "students"
+   ],
+   "image": "assets/images/resources/zhivotni.jpg",
+   "link": "assets/resources/Divata_Balgaria.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Divata_Balgaria.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-shevici",
+   "title": "Тайните на шевицата",
+   "description": "За 1.–6. клас. Елбетица, дърво на живота и ромб: какво разказват, как се довършват в огледало и как да измислиш своя шевица.",
+   "category": "Култура",
+   "type": "PDF",
+   "audiences": [
+    "teachers",
+    "young",
+    "students"
+   ],
+   "image": "assets/images/resources/shevici.jpg",
+   "link": "assets/resources/Taynite_na_shevicata.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Taynite_na_shevicata.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-horo",
+   "title": "Ритъмът на хорото",
+   "description": "За 3.–8. клас. Пет хора, показани с къси и дълги стъпки, ритмични загадки и шестте стъпки на правото хоро. С отговори за учителя.",
+   "category": "Култура",
+   "type": "PDF",
+   "audiences": [
+    "teachers",
+    "students"
+   ],
+   "image": "assets/images/resources/horo.jpg",
+   "link": "assets/resources/Ritamat_na_horoto.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Ritamat_na_horoto.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-gatanki",
+   "title": "Гатанки, скоропоговорки и пословици",
+   "description": "За 1.–6. клас. Дванайсет гатанки с картинки, шест скоропоговорки за рекорди и пословици за сглобяване. С отговори за учителя.",
+   "category": "Любопитно",
+   "type": "PDF",
+   "audiences": [
+    "teachers",
+    "young",
+    "students"
+   ],
+   "image": "assets/images/resources/gatanki.jpg",
+   "link": "assets/resources/Gatanki_i_skoropogovorki.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Gatanki_i_skoropogovorki.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
+   "id": "res-bingo",
+   "title": "Българско бинго",
+   "description": "За 5–12 години. Игра за печат с 24 български думи, 12 различни фиша и карти с гатанки за водещия.",
+   "category": "Любопитно",
+   "type": "PDF за печат",
+   "audiences": [
+    "teachers",
+    "young",
+    "games"
+   ],
+   "image": "assets/images/resources/bingo.jpg",
+   "link": "assets/resources/Balgarsko_bingo.pdf",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Balgarsko_bingo.pdf",
+   "downloadLabel": "Изтегли PDF"
+  },
+  {
    "id": "res-kukeri",
    "title": "Кукерите идват!",
    "description": "За 2.–7. клас. Кои са кукерите и сурвакарите, какво има на маската и защо звънят чановете. С работилница за маска и отговори за учителя.",
@@ -1125,5 +1333,5 @@ window.BSA_PUBLISHED={
    "email": ""
   }
  ],
- "revision": "2027-01-02T15:34:40.000Z"
+ "revision": "2027-01-02T15:45:08.000Z"
 };
