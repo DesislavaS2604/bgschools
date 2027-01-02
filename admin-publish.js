@@ -103,7 +103,7 @@ function siteAddress(){
 }
 function buildSitemap(data,address){
   const item=(page,param,value)=>`${page}?${param}=${encodeURIComponent(value)}`;
-  const paths=["","news.html","resources.html","igri.html","projects.html","products.html","partners.html","gallery.html","parents.html","about.html","contacts.html","privacy.html",
+  const paths=["","news.html","resources.html","igri.html","nagradi.html","projects.html","products.html","partners.html","gallery.html","parents.html","about.html","contacts.html","privacy.html",
     ...(data.news||[]).filter(news=>news.id).map(news=>item("news-detail.html","news",news.id)),
     ...(data.projects||[]).filter(project=>project.slug).map(project=>item("project-detail.html","project",project.slug)),
     ...(data.team||[]).filter(member=>member.slug).map(member=>item("team-profile.html","member",member.slug))];

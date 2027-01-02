@@ -656,6 +656,84 @@ window.BSA_PUBLISHED={
    ]
   },
   {
+   "id": "igra-dvoiki",
+   "title": "Игра: Намери двойките",
+   "description": "Обърни картите и открий картинката и нейната дума. Има и вариант с голяма и малка буква.",
+   "category": "Български език",
+   "type": "Игра",
+   "image": "assets/images/resources/igri-dvoiki.jpg",
+   "link": "igri.html#dvoiki",
+   "viewLabel": "Играй",
+   "audiences": [
+    "young",
+    "students",
+    "teachers",
+    "games"
+   ]
+  },
+  {
+   "id": "igra-tarsene",
+   "title": "Игра: Търси думата",
+   "description": "Открий скритите думи сред буквите. Пет теми и две трудности, всеки път с ново поле.",
+   "category": "Български език",
+   "type": "Игра",
+   "image": "assets/images/resources/igri-tarsene.jpg",
+   "link": "igri.html#tarsene",
+   "viewLabel": "Играй",
+   "audiences": [
+    "young",
+    "students",
+    "teachers",
+    "games"
+   ]
+  },
+  {
+   "id": "igra-rod",
+   "title": "Игра: Един, една, едно",
+   "description": "Избери вярната дума пред картинката и упражни рода на съществителните. По 10 въпроса в игра.",
+   "category": "Български език",
+   "type": "Игра",
+   "image": "assets/images/resources/igri-rod.jpg",
+   "link": "igri.html#rod",
+   "viewLabel": "Играй",
+   "audiences": [
+    "young",
+    "students",
+    "teachers",
+    "games"
+   ]
+  },
+  {
+   "id": "igra-karta",
+   "title": "Игра: Карта на България",
+   "description": "Намери на картата 16 града, областите и 10 реки. По 10 въпроса в игра.",
+   "category": "География",
+   "type": "Игра",
+   "image": "assets/images/resources/igri-karta.jpg",
+   "link": "igri.html#karta",
+   "viewLabel": "Играй",
+   "audiences": [
+    "students",
+    "teachers",
+    "games"
+   ]
+  },
+  {
+   "id": "igra-vreme",
+   "title": "Игра: Подреди времето",
+   "description": "Кое е станало най-рано? Подреди събития от българската история от 681 до 2026 година.",
+   "category": "История",
+   "type": "Игра",
+   "image": "assets/images/resources/igri-vreme.jpg",
+   "link": "igri.html#vreme",
+   "viewLabel": "Играй",
+   "audiences": [
+    "students",
+    "teachers",
+    "games"
+   ]
+  },
+  {
    "id": "r5",
    "title": "Интерактивен урок: Български възрожденци",
    "description": "Редактируема презентация по история с хронологична линия, личности, мисии, игри и задачи за работа в клас.",
@@ -1333,5 +1411,5 @@ window.BSA_PUBLISHED={
    "email": ""
   }
  ],
- "revision": "2027-01-02T15:45:08.000Z"
+ "revision": "2027-01-02T15:46:22.000Z"
 };

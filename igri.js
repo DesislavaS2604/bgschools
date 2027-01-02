@@ -1,37 +1,38 @@
-/* Игри с букви: азбука с картинки, бесеница и думи от букви.
-   Думите, подсказките и нивата са в igri-dumi.js. */
+/* Игри: изборът на игра, азбука с картинки, бесеница и думи от букви. Другите игри са в igri-2.js.
+   Думите, подсказките и нивата са в igri-dumi.js.
+   Премината игра се съобщава със събитието bsa:igra на document, detail = {igra, id}. */
 (function(){
   "use strict";
   const UI={
-    bg:{title:"Игри с букви",tabAbc:"Азбука",tabHang:"Бесеница",tabWords:"Думи от букви",
+    bg:{title:"Игри",allGames:"Всички игри",abcSeen:"Разгледани букви",dAzbuka:"Буква, дума и картинка",dBesenica:"Познай думата буква по буква",dDumi:"Свържи буквите в думи",tabAbc:"Азбука",tabHang:"Бесеница",tabWords:"Думи от букви",
       abcLead:"Докосни буква и виж дума с нея.",listen:"Чуй думата",prevL:"Предишна буква",nextL:"Следваща буква",softNote:"С „ь“ не започва нито една дума.",
       theme:"Тема",all:"Всички",animals:"Животни",food:"Храна",bulgaria:"България",feasts:"Празници",school:"Училище",nature:"Природа",history:"История",own:"Моя дума",
       clue:"Подсказка",left:"Оставащи грешки",won:"Позна думата!",lost:"Този път не позна. Думата е:",next:"Нова дума",known:"Познати думи",reveal:"Покажи буква",
       ownTitle:"Измисли дума за приятел",ownText:"Напиши я, без другият да гледа, и му дай да познава.",ownLabel:"Тайна дума",show:"Покажи",hide:"Скрий",start:"Започни",ownErr:"Напиши от 2 до 20 български букви.",ownClue:"Думата я измисли твой приятел.",another:"Друга тайна дума",
       level:"Ниво",of:"от",howto:"Свържи буквите с пръст или ги докосвай една по една.",check:"Провери",clear:"Изчисти",shuffle:"Разбъркай",hint:"Помощ",bonus:"Допълнителни думи",
       found:"Браво!",already:"Тази дума вече е намерена.",isBonus:"Допълнителна дума:",wrong:"Няма такава дума тук. Опитай пак.",done:"Всички думи са намерени!",nextLevel:"Следващо ниво",finish:"Премина всички нива!",levels:"Всички нива",back:"Към играта",board:"Думи за намиране",letters:"Букви",letter:"Буква",keyboard:"Клавиатура",word:"Дума",empty:"празно"},
-    en:{title:"Letter games",tabAbc:"Alphabet",tabHang:"Hangman",tabWords:"Word builder",
+    en:{title:"Games",allGames:"All games",abcSeen:"Letters seen",dAzbuka:"A letter, a word and a picture",dBesenica:"Guess the word letter by letter",dDumi:"Link the letters into words",tabAbc:"Alphabet",tabHang:"Hangman",tabWords:"Word builder",
       abcLead:"Tap a letter to see a word with it.",listen:"Hear the word",prevL:"Previous letter",nextL:"Next letter",softNote:"No word starts with “ь”.",
       theme:"Topic",all:"All",animals:"Animals",food:"Food",bulgaria:"Bulgaria",feasts:"Holidays",school:"School",nature:"Nature",history:"History",own:"My word",
       clue:"Clue",left:"Mistakes left",won:"You guessed it!",lost:"Not this time. The word is:",next:"New word",known:"Words guessed",reveal:"Show a letter",
       ownTitle:"Pick a word for a friend",ownText:"Type it while they look away, then let them guess.",ownLabel:"Secret word",show:"Show",hide:"Hide",start:"Start",ownErr:"Type 2 to 20 Bulgarian letters.",ownClue:"A friend chose this word.",another:"Another secret word",
       level:"Level",of:"of",howto:"Swipe across the letters or tap them one by one.",check:"Check",clear:"Clear",shuffle:"Shuffle",hint:"Help",bonus:"Extra words",
       found:"Well done!",already:"You already found this word.",isBonus:"Extra word:",wrong:"That word isn’t here. Try again.",done:"You found all the words!",nextLevel:"Next level",finish:"You finished every level!",levels:"All levels",back:"Back to the game",board:"Words to find",letters:"Letters",letter:"Letter",keyboard:"Keyboard",word:"Word",empty:"empty"},
-    es:{title:"Juegos de letras",tabAbc:"Alfabeto",tabHang:"Ahorcado",tabWords:"Forma palabras",
+    es:{title:"Juegos",allGames:"Todos los juegos",abcSeen:"Letras vistas",dAzbuka:"Una letra, una palabra y un dibujo",dBesenica:"Adivina la palabra letra a letra",dDumi:"Une las letras y forma palabras",tabAbc:"Alfabeto",tabHang:"Ahorcado",tabWords:"Forma palabras",
       abcLead:"Toca una letra y mira una palabra que la lleva.",listen:"Escuchar la palabra",prevL:"Letra anterior",nextL:"Letra siguiente",softNote:"Ninguna palabra empieza por «ь».",
       theme:"Tema",all:"Todos",animals:"Animales",food:"Comida",bulgaria:"Bulgaria",feasts:"Fiestas",school:"Escuela",nature:"Naturaleza",history:"Historia",own:"Mi palabra",
       clue:"Pista",left:"Errores que quedan",won:"¡Has acertado!",lost:"Esta vez no. La palabra es:",next:"Otra palabra",known:"Palabras acertadas",reveal:"Mostrar una letra",
       ownTitle:"Piensa una palabra para un amigo",ownText:"Escríbela sin que la vea y deja que la adivine.",ownLabel:"Palabra secreta",show:"Mostrar",hide:"Ocultar",start:"Empezar",ownErr:"Escribe entre 2 y 20 letras búlgaras.",ownClue:"Esta palabra la eligió un amigo.",another:"Otra palabra secreta",
       level:"Nivel",of:"de",howto:"Une las letras con el dedo o tócalas una a una.",check:"Comprobar",clear:"Borrar",shuffle:"Mezclar",hint:"Ayuda",bonus:"Palabras extra",
       found:"¡Muy bien!",already:"Ya has encontrado esta palabra.",isBonus:"Palabra extra:",wrong:"Esa palabra no está aquí. Prueba otra vez.",done:"¡Has encontrado todas las palabras!",nextLevel:"Siguiente nivel",finish:"¡Has superado todos los niveles!",levels:"Todos los niveles",back:"Volver al juego",board:"Palabras por encontrar",letters:"Letras",letter:"Letra",keyboard:"Teclado",word:"Palabra",empty:"vacío"},
-    it:{title:"Giochi con le lettere",tabAbc:"Alfabeto",tabHang:"L’impiccato",tabWords:"Forma le parole",
+    it:{title:"Giochi",allGames:"Tutti i giochi",abcSeen:"Lettere viste",dAzbuka:"Una lettera, una parola e un’immagine",dBesenica:"Indovina la parola lettera per lettera",dDumi:"Unisci le lettere e forma parole",tabAbc:"Alfabeto",tabHang:"L’impiccato",tabWords:"Forma le parole",
       abcLead:"Tocca una lettera e guarda una parola che la contiene.",listen:"Ascolta la parola",prevL:"Lettera precedente",nextL:"Lettera successiva",softNote:"Nessuna parola inizia con «ь».",
       theme:"Tema",all:"Tutti",animals:"Animali",food:"Cibo",bulgaria:"Bulgaria",feasts:"Feste",school:"Scuola",nature:"Natura",history:"Storia",own:"La mia parola",
       clue:"Indizio",left:"Errori rimasti",won:"Hai indovinato!",lost:"Questa volta no. La parola è:",next:"Nuova parola",known:"Parole indovinate",reveal:"Mostra una lettera",
       ownTitle:"Pensa una parola per un amico",ownText:"Scrivila senza farla vedere e lascialo indovinare.",ownLabel:"Parola segreta",show:"Mostra",hide:"Nascondi",start:"Inizia",ownErr:"Scrivi da 2 a 20 lettere bulgare.",ownClue:"Questa parola l’ha scelta un amico.",another:"Un’altra parola segreta",
       level:"Livello",of:"di",howto:"Unisci le lettere con il dito o toccale una alla volta.",check:"Controlla",clear:"Cancella",shuffle:"Mescola",hint:"Aiuto",bonus:"Parole extra",
       found:"Bravo!",already:"Hai già trovato questa parola.",isBonus:"Parola extra:",wrong:"Questa parola qui non c’è. Riprova.",done:"Hai trovato tutte le parole!",nextLevel:"Livello successivo",finish:"Hai superato tutti i livelli!",levels:"Tutti i livelli",back:"Torna al gioco",board:"Parole da trovare",letters:"Lettere",letter:"Lettera",keyboard:"Tastiera",word:"Parola",empty:"vuoto"},
-    el:{title:"Παιχνίδια με γράμματα",tabAbc:"Αλφάβητο",tabHang:"Κρεμάλα",tabWords:"Φτιάξε λέξεις",
+    el:{title:"Παιχνίδια",allGames:"Όλα τα παιχνίδια",abcSeen:"Γράμματα που είδες",dAzbuka:"Ένα γράμμα, μια λέξη και μια εικόνα",dBesenica:"Βρες τη λέξη γράμμα γράμμα",dDumi:"Ένωσε τα γράμματα σε λέξεις",tabAbc:"Αλφάβητο",tabHang:"Κρεμάλα",tabWords:"Φτιάξε λέξεις",
       abcLead:"Πάτησε ένα γράμμα και δες μια λέξη που το έχει.",listen:"Άκου τη λέξη",prevL:"Προηγούμενο γράμμα",nextL:"Επόμενο γράμμα",softNote:"Καμία λέξη δεν αρχίζει με «ь».",
       theme:"Θέμα",all:"Όλα",animals:"Ζώα",food:"Φαγητό",bulgaria:"Βουλγαρία",feasts:"Γιορτές",school:"Σχολείο",nature:"Φύση",history:"Ιστορία",own:"Η λέξη μου",
       clue:"Στοιχείο",left:"Λάθη που απομένουν",won:"Τη βρήκες!",lost:"Όχι αυτή τη φορά. Η λέξη είναι:",next:"Νέα λέξη",known:"Λέξεις που βρήκες",reveal:"Δείξε ένα γράμμα",
@@ -54,44 +55,63 @@
   const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(e){} };
   const shuffled=list=>{ const a=[...list]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 
-  /* ---------- Раздели ---------- */
-  const TABS=["azbuka","besenica","dumi"];
+  /* ---------- Премината игра ---------- */
+  function passed(igra,id){ document.dispatchEvent(new CustomEvent("bsa:igra",{detail:{igra,id:String(id)}})); }
+  /* При игрите със случайни рундове се броят до 5 успешни рунда от вид. */
+  function passedRound(igra,kind){
+    const key=`${igra}-${kind}`;
+    saved.rounds=saved.rounds&&typeof saved.rounds==="object"?saved.rounds:{};
+    saved.rounds[key]=(saved.rounds[key]||0)+1; save();
+    if(saved.rounds[key]<=5) passed(igra,`${kind}-${saved.rounds[key]}`);
+  }
+
+  /* ---------- Избор на игра ---------- */
+  const GAMES=[
+    {id:"azbuka",title:"tabAbc",text:"dAzbuka"},
+    {id:"besenica",title:"tabHang",text:"dBesenica"},
+    {id:"dumi",title:"tabWords",text:"dDumi",open:()=>placeWheel()}
+  ];
+  const siteName=document.title.split(" | ").slice(1).join(" | ");
   let tab="";
   function openTab(name,focus){
-    tab=TABS.includes(name)?name:"azbuka";
-    TABS.forEach(id=>{
-      const button=$(`#tab-${id}`), on=id===tab;
-      button.setAttribute("aria-selected",String(on));
-      button.tabIndex=on?0:-1;
-      $(`#${id}-panel`).hidden=!on;
-      if(on&&focus) button.focus();
-    });
-    if(tab==="dumi") placeWheel();
+    const game=GAMES.find(item=>item.id===name);
+    tab=game?game.id:"";
+    GAMES.forEach(item=>{ $(`#${item.id}-panel`).hidden=item!==game; });
+    $("#igPicker").hidden=!!game;
+    $("#igAll").hidden=!game;
+    $("#igTitle").textContent=s(game?game.title:"title");
+    document.title=`${s(game?game.title:"title")} | ${siteName}`;
+    if(game?.start){ game.start(); game.start=null; }
+    game?.open?.();
+    if(focus){ $("#igTitle").tabIndex=-1; $("#igTitle").focus({preventScroll:true}); scrollTo(0,0); }
   }
-  $("#igTabs").addEventListener("click",event=>{
-    const button=event.target.closest("[data-tab]");
-    if(!button) return;
-    history.replaceState(null,"",`#${button.dataset.tab}`);
-    openTab(button.dataset.tab);
-  });
-  $("#igTabs").addEventListener("keydown",event=>{
-    const step=event.key==="ArrowRight"?1:event.key==="ArrowLeft"?-1:0;
-    if(!step) return;
-    event.preventDefault();
-    const next=TABS[(TABS.indexOf(tab)+step+TABS.length)%TABS.length];
-    history.replaceState(null,"",`#${next}`);
-    openTab(next,true);
-  });
-  window.addEventListener("hashchange",()=>{ const id=location.hash.slice(1); if(TABS.includes(id)) openTab(id); });
-  document.querySelectorAll("[data-ig]").forEach(el=>{ el.textContent=s(el.dataset.ig); });
+  function start(){
+    $("#igAll").textContent=s("allGames");
+    $("#igPicker").innerHTML=GAMES.map(game=>`<a href="#${game.id}"><img src="assets/images/resources/igri-${game.id}.jpg" alt="" width="1400" height="788" loading="lazy"><strong>${s(game.title)}</strong><span>${s(game.text)}</span></a>`).join("");
+    openTab(location.hash.slice(1));
+  }
+  history.scrollRestoration="manual";
+  window.addEventListener("hashchange",()=>openTab(location.hash.slice(1),true));
+  /* Преди общия код на сайта за връзки с #, който превърта към място в страницата. */
+  document.addEventListener("click",event=>{
+    const link=event.target.closest("#igPicker a,#igAll");
+    if(!link||event.ctrlKey||event.metaKey||event.shiftKey) return;
+    event.preventDefault(); event.stopPropagation();
+    const id=link.getAttribute("href").slice(1);
+    history.pushState(null,"",id?`#${id}`:location.pathname);
+    openTab(id,true);
+  },true);
+  window.IGRI_API={UI,GAMES,$,BG,s,language,say,saved,save,shuffled,passedRound,current:()=>tab};
+  document.addEventListener("DOMContentLoaded",start);
 
   /* ---------- Азбука ---------- */
   let abcIndex=0, voice=null;
+  saved.abc=Array.isArray(saved.abc)?saved.abc:[];
   $("#azbuka-panel").innerHTML=`
     <div class="ig-abc">
       <div class="ig-card" id="abcCard"></div>
       <div>
-        <p class="ig-lead">${s("abcLead")}</p>
+        <p class="ig-lead">${s("abcLead")} <span class="ig-seen">${s("abcSeen")}: <b id="abcSeen"></b></span></p>
         <div class="ig-abc-grid" ${BG}>${LETTERS.map((l,i)=>`<button type="button" data-letter="${i}">${l}</button>`).join("")}</div>
       </div>
     </div>`;
@@ -109,7 +129,12 @@
         <button type="button" class="ig-round" data-step="1" aria-label="${s("nextL")}">→</button>
       </div>`;
     document.querySelectorAll(".ig-abc-grid button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===abcIndex)));
-    if(announce) say(`${letter}: ${word}`);
+    if(announce){
+      say(`${letter}: ${word}`);
+      if(!saved.abc.includes(letter)){ saved.abc.push(letter); save(); if(saved.abc.length===ABC.length) passed("azbuka","vsichki"); }
+    }
+    $("#abcSeen").textContent=`${saved.abc.length}/${ABC.length}`;
+    document.querySelectorAll(".ig-abc-grid button").forEach((b,i)=>b.classList.toggle("seen",saved.abc.includes(LETTERS[i])));
   }
   $("#azbuka-panel").addEventListener("click",event=>{
     const letter=event.target.closest("[data-letter]"), step=event.target.closest("[data-step]");
@@ -242,6 +267,7 @@
     drawHang();
     if(hang.over){
       say(hang.over==="won"?`${s("won")} ${hang.word}`:`${s("lost")} ${hang.word}`);
+      if(hang.over==="won"&&hang.theme!=="own") passed("besenica",hang.text.toLowerCase());
       $("#hangNext").focus({preventScroll:true});
       $("#hangResult").scrollIntoView({block:"nearest"});
     }else say(`${letter}. ${$("#hangSlots").getAttribute("aria-label")}. ${s("left")}: ${MAX-hang.wrong}`);
@@ -363,6 +389,7 @@
     if(!saved.done.includes(levelIndex)){ saved.done.push(levelIndex); save(); }
     say(s("done"));
     $("#wNext").focus({preventScroll:true});
+    passed("dumi",levelIndex+1);
   }
   /* Дума, чиито букви вече са отворени от другите думи или с помощ, се брои за намерена. */
   function closeFilled(){
@@ -479,5 +506,4 @@
     }
   });
 
-  openTab(location.hash.slice(1));
 })();

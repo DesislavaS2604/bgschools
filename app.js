@@ -1824,7 +1824,7 @@ function applySiteImages(){
 
 function renderShell(){
   const data=getData(), s=data.settings, page=currentPage();
-  const activePage=page==="team-profile.html"?"about.html":page==="project-detail.html"?"projects.html":page==="news-detail.html"?"news.html":page==="igri.html"?"resources.html":page;
+  const activePage=page==="team-profile.html"?"about.html":page==="project-detail.html"?"projects.html":page==="news-detail.html"?"news.html":(page==="igri.html"||page==="nagradi.html")?"resources.html":page;
 
   const resourceCategories=RESOURCE_SUBJECTS;
   const nav=[
@@ -2012,6 +2012,7 @@ function renderShell(){
             <h3>${t("quick")}</h3>
             <div class="footer-links">
               <a href="resources.html">${t("resources")}</a>
+              <a href="nagradi.html">Моите стикери</a>
               <a href="partners.html">${t("schools")}</a>
               <a href="gallery.html">${t("gallery")}</a>
               <a href="news.html">${t("news")}</a>

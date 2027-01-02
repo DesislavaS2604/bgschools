@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Игри с български букви за деца: азбука с картинки, бесеница и думи от букви.">
+  <meta name="description" content="Образователни игри за деца: българска азбука, думи, карта на България и история.">
   <meta name="theme-color" content="#c4142f">
   <link rel="icon" href="assets/images/site/icon-48.png?v=2" sizes="48x48" type="image/png">
   <link rel="icon" href="assets/images/site/icon-512.png?v=2" sizes="512x512" type="image/png">
@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="bg_BG">
   <meta property="og:site_name" content="В помощ на българските училища в чужбина">
-  <meta property="og:title" content="Игри с букви | В помощ на българските училища в чужбина">
-  <meta property="og:description" content="Игри с български букви за деца: азбука с картинки, бесеница и думи от букви.">
+  <meta property="og:title" content="Игри | В помощ на българските училища в чужбина">
+  <meta property="og:description" content="Образователни игри за деца: българска азбука, думи, карта на България и история.">
   <meta property="og:url" content="https://desislavas2604.github.io/bgschools/igri.html">
   <meta property="og:image" content="https://desislavas2604.github.io/bgschools/assets/images/site/share.jpg?v=2">
   <meta property="og:image:width" content="1200">
@@ -24,34 +24,37 @@
   <link rel="stylesheet" href="theme-dairy.css?v=6a002caa">
   <link rel="stylesheet" href="design.css?v=42b77357">
   <link rel="stylesheet" href="mobile.css?v=529adf17">
-  <link rel="stylesheet" href="igri.css?v=b2aa8bbc">
+  <link rel="stylesheet" href="igri.css?v=3e4b5b43">
 
-  <title>Игри с букви | В помощ на българските училища в чужбина</title>
+  <title>Игри | В помощ на българските училища в чужбина</title>
+  <link rel="stylesheet" href="nagradi.css?v=ae29cb33">
 </head>
 <body data-page="igri">
   <div id="site-header"></div>
   <main class="ig">
     <div class="container">
-      <div class="ig-top">
-        <h1 data-ig="title">Игри с букви</h1>
-        <div class="ig-tabs" role="tablist" id="igTabs">
-          <button type="button" role="tab" id="tab-azbuka" aria-controls="azbuka-panel" data-tab="azbuka" data-ig="tabAbc">Азбука</button>
-          <button type="button" role="tab" id="tab-besenica" aria-controls="besenica-panel" data-tab="besenica" data-ig="tabHang">Бесеница</button>
-          <button type="button" role="tab" id="tab-dumi" aria-controls="dumi-panel" data-tab="dumi" data-ig="tabWords">Думи от букви</button>
-        </div>
-      </div>
-      <section id="azbuka-panel" role="tabpanel" aria-labelledby="tab-azbuka" hidden></section>
-      <section id="besenica-panel" role="tabpanel" aria-labelledby="tab-besenica" hidden></section>
-      <section id="dumi-panel" role="tabpanel" aria-labelledby="tab-dumi" hidden></section>
+      <div class="ig-top"><h1 id="igTitle">Игри</h1><a class="ig-btn ig-btn-light" id="igAll" href="#" hidden>Всички игри</a></div>
+      <div class="ig-picker" id="igPicker"></div>
+      <section id="azbuka-panel" aria-labelledby="igTitle" hidden></section>
+      <section id="besenica-panel" aria-labelledby="igTitle" hidden></section>
+      <section id="dumi-panel" aria-labelledby="igTitle" hidden></section>
+      <section id="dvoiki-panel" aria-labelledby="igTitle" hidden></section>
+      <section id="tarsene-panel" aria-labelledby="igTitle" hidden></section>
+      <section id="rod-panel" aria-labelledby="igTitle" hidden></section>
+      <section id="karta-panel" aria-labelledby="igTitle" hidden></section>
+      <section id="vreme-panel" aria-labelledby="igTitle" hidden></section>
       <p class="ig-live" id="igLive" aria-live="polite"></p>
       <noscript><p>За игрите е нужен JavaScript.</p></noscript>
     </div>
   </main>
   <div id="site-footer"></div>
   <script src="content.js"></script>
-  <script src="app.js?v=ea8c6f22"></script>
-  <script src="i18n-content.js?v=3d6baa0d"></script>
+  <script src="app.js?v=ed3b8cd0"></script>
+  <script src="i18n-content.js?v=182d62e4"></script>
   <script src="igri-dumi.js?v=09f7e918"></script>
-  <script src="igri.js?v=d6fdfd30"></script>
+  <script src="igri.js?v=d4a830f4"></script>
+  <script src="igri-karta.js?v=475136f4"></script>
+  <script src="igri-2.js?v=4d700e32"></script>
+  <script src="nagradi.js?v=88214680"></script>
 </body>
 </html>

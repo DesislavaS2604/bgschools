@@ -1,12 +1,8 @@
-/* Игри с букви. Зарежда се след design.css и ползва неговите цветове и шрифтове. */
+/* Игри. Зарежда се след design.css и ползва неговите цветове и шрифтове. */
 .ig{padding:26px 0 64px}
 .ig [hidden]{display:none!important}
 .ig-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 32px;margin-bottom:24px;border-bottom:3px solid var(--green)}
 html body:not(#_) .ig-top h1{margin:0 0 12px;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1;color:var(--ink)}
-.ig-tabs{display:flex;gap:4px}
-.ig-tabs button{min-height:50px;padding:8px 20px;border:0;border-radius:8px 8px 0 0;background:none;color:var(--ink);font-size:1.08rem;font-weight:700;cursor:pointer}
-.ig-tabs button:hover{background:var(--surface-2)}
-.ig-tabs button[aria-selected="true"]{background:var(--green);color:#fff}
 .ig-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ig-btn{min-height:48px;padding:10px 20px;border:2px solid var(--red);border-radius:6px;background:var(--red);color:#fff;font-weight:700;font-size:1.02rem;cursor:pointer}
 .ig-btn:hover{background:var(--red-dark);border-color:var(--red-dark)}
@@ -113,8 +109,6 @@ html .ig-wheel.many button{width:20%;height:20%;font-size:1.8rem}
 @media(max-width:860px){
   .ig{padding:16px 0 44px}
   .ig-top{margin-bottom:16px}
-  .ig-tabs{width:100%}
-  .ig-tabs button{flex:1 1 auto;padding:6px 8px;font-size:1rem;min-height:48px}
   .ig-abc,.ig-hang,.ig-words{grid-template-columns:minmax(0,1fr);gap:18px}
   .ig-card{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 14px;padding:14px 18px}
   .ig-card-letters{font-size:3.6rem}
@@ -143,3 +137,126 @@ html .ig-wheel.many button{width:20%;height:20%;font-size:1.8rem}
   .ig-wheel{width:min(74vw,280px);margin-bottom:14px}
 }
 body[data-page="igri"] .back-to-top{display:none!important}
+
+/* Избор на игра */
+.ig-top .ig-btn{margin-bottom:12px;text-decoration:none}
+#igTitle:focus{outline:none}
+.ig-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
+.ig-picker a{display:block;color:var(--ink);text-decoration:none}
+.ig-picker img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:12px}
+.ig-picker strong{display:block;font-family:var(--head);font-size:1.5rem;font-weight:800;line-height:1.15}
+.ig-picker span{display:block;margin-top:4px;line-height:1.35}
+.ig-picker a:hover strong{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.ig-seen{margin-left:.6em;color:var(--muted);white-space:nowrap}
+.ig-abc-grid button.seen:not([aria-pressed="true"]){border-color:var(--green)}
+
+/* Общо за новите игри */
+.ig-options{display:flex;flex-wrap:wrap;gap:0 28px}
+.ig-status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-bottom:16px;font-size:1.1rem}
+html body:not(#_) main .ig-status p{margin:0}
+.ig-pips{display:flex;gap:6px}
+.ig-pips i{width:16px;height:16px;border:2px solid var(--ink);border-radius:50%}
+.ig-pips i.good{background:var(--green);border-color:var(--green)}
+.ig-pips i.bad{background:var(--yellow)}
+.ig-end{max-width:640px}
+.ig-end.ig-result p{font-size:1.5rem}
+html body:not(#_) main .ig-say{margin:0;min-height:1.5em;font-size:1.2rem;font-weight:700}
+.ig-say.good{color:var(--green)}
+.ig-say.bad{color:var(--red)}
+
+/* Намери двойките */
+.ig-memory{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px;max-width:780px;margin:0 auto}
+.ig-memory button{aspect-ratio:3/2;min-width:0;padding:4px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:700;font-size:1.5rem;line-height:1.1;cursor:pointer;container-type:inline-size}
+.ig-memory button:hover{background:var(--red-dark)}
+.ig-memory button.open{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
+.ig-memory button.match{background:var(--yellow);box-shadow:none;color:var(--ink)}
+.ig-memory .pic{font-size:40cqw;line-height:1}
+.ig-memory .word{font-size:min(1.7rem,18cqw)}
+.ig-memory .letter{font-family:var(--head);font-weight:800;font-size:40cqw;line-height:1}
+.ig-memory .back{font-family:var(--head);font-weight:800;font-size:34cqw;color:#f0a3ae}
+
+/* Търси думата */
+.ig-search{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:36px;align-items:start}
+.ig-letters{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;padding:10px;border-radius:8px;background:var(--sky);touch-action:none;user-select:none;-webkit-user-select:none}
+.ig-letters button{aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:5px;background:#fff;color:var(--ink);font-family:var(--head);font-weight:800;font-size:clamp(1.15rem,3.2vw,1.8rem);line-height:1;cursor:pointer;touch-action:none}
+.ig-letters button.found{background:var(--green);color:#fff}
+.ig-letters button.pick{background:var(--red);color:#fff}
+.ig-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 20px;margin:0 0 20px;padding:0;list-style:none;font-size:1.35rem;font-weight:700}
+.ig-list li.found{color:var(--green);text-decoration:line-through;text-decoration-thickness:3px}
+
+/* Един, една, едно */
+.ig-gender{display:grid;justify-items:center;gap:20px;max-width:720px;margin:0 auto;padding:28px 20px;border-radius:8px;background:var(--yellow);text-align:center}
+.ig-gender .pic{font-size:7rem;line-height:1.15}
+.ig-gender .phrase{font-size:2.3rem;font-weight:700;line-height:1.2}
+.ig-gender .phrase b{display:inline-block;min-width:3em;border-bottom:4px solid var(--ink)}
+.ig-gender .phrase b.good{color:var(--green);border-color:var(--green)}
+.ig-gender .phrase b.bad{color:var(--red-dark);border-color:var(--red-dark)}
+.ig-three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:520px}
+.ig-three button{min-height:64px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font-size:1.5rem;font-weight:700;cursor:pointer}
+.ig-three button:hover:not([aria-disabled="true"]){background:var(--ink);color:#fff}
+.ig-three button.good{background:var(--green);border-color:var(--green);color:#fff}
+.ig-three button.bad{background:var(--surface-2);text-decoration:line-through}
+
+/* Карта */
+.ig-mapbox{padding:12px;border-radius:8px;background:var(--sky)}
+.ig-map{display:block;width:100%;height:auto;max-height:58vh;margin:0 auto;touch-action:manipulation}
+.ig-map .land{fill:#fff;stroke:#a99fac;stroke-width:1.5;stroke-linejoin:round}
+.ig-map .hit{cursor:pointer}
+.ig-map .hit:focus{outline:none}
+.ig-map .hit:focus-visible .mark{stroke:var(--ink);stroke-width:6}
+.ig-map .oblast .mark{fill:#fff;stroke:#85798a;stroke-width:2;stroke-linejoin:round}
+.ig-map .oblast:hover .mark{fill:#ffe9ae}
+.ig-map .grad .mark{fill:var(--red);stroke:#fff;stroke-width:4}
+.ig-map .grad .zone{fill:transparent}
+.ig-map .grad:hover .mark{fill:var(--ink)}
+.ig-map .reka .mark{fill:none;stroke:#2277aa;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.ig-map .reka .zone{fill:none;stroke:transparent;stroke-width:34;pointer-events:stroke}
+.ig-map .reka:hover .mark{stroke:var(--ink)}
+.ig-map .oblast.good .mark{fill:var(--green)}
+.ig-map .oblast.bad .mark{fill:var(--yellow)}
+.ig-map .grad.good .mark{fill:var(--green);r:19px}
+.ig-map .grad.bad .mark{fill:var(--yellow);stroke:var(--ink)}
+.ig-map .reka.good .mark{stroke:var(--green);stroke-width:12}
+.ig-map .reka.bad .mark{stroke:#e0a300;stroke-width:12}
+.ig-map text{font-family:var(--head);font-weight:800;font-size:38px;text-anchor:middle;fill:var(--ink);stroke:#fff;stroke-width:9;paint-order:stroke;pointer-events:none}
+html body:not(#_) .ig-ask{margin:0;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.15}
+.ig-mapfoot{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;margin-top:12px}
+
+/* Подреди времето */
+.ig-time{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.ig-events{display:grid;gap:10px}
+.ig-events button{min-height:60px;padding:12px 16px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font-size:1.12rem;font-weight:700;line-height:1.3;text-align:start;cursor:pointer}
+.ig-events button:hover{background:var(--surface-2)}
+.ig-events button.bad{border-color:var(--red);color:var(--red)}
+.ig-line{display:grid;gap:10px;margin:0;padding:18px;border-radius:8px;background:var(--green);color:#fff;list-style:none}
+.ig-line li{display:grid;grid-template-columns:4.2rem 1fr;gap:14px;align-items:center;min-height:56px;line-height:1.3}
+.ig-line b{font-family:var(--head);font-size:1.9rem;font-weight:800;line-height:1;color:var(--yellow)}
+.ig-line li.empty{border-bottom:2px dashed #6fae98}
+@media(prefers-reduced-motion:no-preference){
+  .ig-events button.bad{animation:ig-shake .3s}
+}
+@media(max-width:1000px){.ig-picker{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .ig-picker{gap:20px 14px}
+  .ig-picker strong{font-size:1.2rem}
+  .ig-picker span{font-size:.95rem}
+  .ig-top{align-items:center;flex-wrap:nowrap;gap:12px}
+  html body:not(#_) .ig-top h1{font-size:1.55rem;margin:0 0 10px}
+  .ig-top .ig-btn{flex:none;min-height:44px;padding:6px 14px;margin-bottom:10px;font-size:.95rem}
+  .ig-seen{display:block;margin:0}
+  .ig-search,.ig-time{grid-template-columns:minmax(0,1fr);gap:16px}
+  .ig-options{display:block}
+  .ig-options .ig-chips{margin-bottom:10px}
+  .ig-memory{gap:8px}
+  .ig-memory button{aspect-ratio:1}
+  .ig-letters{padding:6px;gap:2px}
+  .ig-list{font-size:1.1rem;gap:6px 14px;margin-bottom:12px}
+  .ig-gender{padding:18px 14px;gap:14px}
+  .ig-gender .pic{font-size:5rem}
+  .ig-gender .phrase{font-size:1.8rem}
+  .ig-three{gap:8px}
+  .ig-three button{min-height:56px;font-size:1.25rem}
+  .ig-mapbox{margin:0 -12px;padding:6px;border-radius:0}
+  .ig-map text{font-size:52px}
+  .ig-pips i{width:12px;height:12px}
+}

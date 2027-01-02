@@ -1,0 +1,69 @@
+/* Нива и стикери награди. Зарежда се след design.css и ползва неговите цветове и шрифтове. */
+.ng [hidden]{display:none!important}
+.ng-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border:2px solid var(--red);border-radius:6px;background:var(--red);color:#fff;font-weight:700;font-size:1rem;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
+.ng-btn:hover{background:var(--red-dark);border-color:var(--red-dark);color:#fff}
+.ng-light{background:#fff;border-color:var(--ink);color:var(--ink)}
+.ng-light:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.ng-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ng-bar{display:block;height:12px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink);overflow:hidden}
+.ng-bar i{display:block;height:100%;background:var(--red)}
+.ng-empty{display:grid;place-items:center;aspect-ratio:1;border:4px dashed #a79fac;border-radius:50%;background:#fff;color:var(--muted);font-family:var(--head);font-weight:800}
+
+/* Лента */
+.ng-strip{display:flex;align-items:center;gap:18px;margin:0 0 26px;padding:12px 20px 12px 14px;border-radius:8px;background:var(--yellow);color:var(--ink);text-decoration:none}
+.ng-strip:hover .ng-strip-more{text-decoration:underline;text-underline-offset:4px}
+.ng-mini{flex:none;width:72px;height:72px;font-size:1.8rem}
+.ng-strip-text{display:grid;gap:4px;flex:1;min-width:0;max-width:520px;line-height:1.3}
+.ng-strip-text b{font-family:var(--head);font-weight:800;font-size:1.35rem}
+.ng-strip-more{margin-left:auto;font-weight:700;white-space:nowrap}
+
+/* Страница */
+.ng{padding:26px 0 64px}
+html body:not(#_) .ng h1{margin:0 0 8px;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1;color:var(--ink)}
+html body:not(#_) .ng .ng-lead{margin:0 0 24px;font-size:1.15rem}
+.ng-now{display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:center;padding:28px;border-radius:8px;background:var(--yellow)}
+.ng-big{width:100%;height:auto;font-size:6rem}
+img.ng-big{display:block}
+html body:not(#_) .ng-now h2{margin:0 0 4px;font-size:2.2rem;line-height:1.1;color:var(--ink)}
+html body:not(#_) .ng .ng-next{margin:0 0 12px;font-size:1.15rem}
+.ng-now .ng-bar{height:18px;border-radius:9px;max-width:560px}
+.ng-now dl{display:flex;flex-wrap:wrap;gap:6px 32px;margin:16px 0 18px}
+.ng-now dl div{display:flex;align-items:baseline;gap:8px}
+.ng-now dd{margin:0;font-family:var(--head);font-weight:800;font-size:1.5rem}
+.ng-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:36px 24px;margin:40px 0 0;padding:0;list-style:none}
+html body:not(#_) main .ng-grid li{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0;text-align:center!important}
+.ng-grid img{display:block;width:100%;max-width:220px;height:auto}
+.ng-grid .ng-empty{width:100%;max-width:220px;font-size:4rem}
+html body:not(#_) .ng-grid h3{margin:0;font-size:1.3rem;line-height:1.2;color:var(--ink)}
+.ng-grid h3 small{display:block;font-family:var(--body);font-size:1rem;font-weight:400;color:var(--muted)}
+html body:not(#_) .ng-grid .is-locked h3{color:var(--muted)}
+.ng-grid .ng-actions{justify-content:center;margin-top:auto}
+.ng-grid .ng-btn{padding:8px 14px}
+.ng-foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--border)}
+html body:not(#_) .ng .ng-foot p{margin:0 0 10px}
+.ng-link{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font-size:1rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* Ново ниво */
+.ng-live{position:fixed;top:var(--ng-top,90px);right:20px;z-index:900;width:min(430px,calc(100vw - 24px))}
+.ng-toast{position:relative;display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;padding:16px 48px 16px 16px;border:3px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);animation:ng-in .35s ease-out}
+.ng-toast img{display:block;width:100%;height:auto;animation:ng-pop .6s .15s cubic-bezier(.3,1.5,.5,1) backwards}
+.ng-toast strong{font-family:var(--head);font-weight:800;font-size:1.5rem;line-height:1.15}
+.ng-toast p{margin:2px 0 10px;line-height:1.3}
+.ng-toast .ng-btn{min-height:44px;padding:6px 12px}
+.ng-close{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:1.7rem;line-height:1;cursor:pointer}
+@keyframes ng-in{from{opacity:0;transform:translateY(-16px)}}
+@keyframes ng-pop{from{transform:scale(.3) rotate(-25deg)}}
+
+@media (max-width:1000px){.ng-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){
+  .ng-strip{flex-wrap:wrap;gap:10px 14px;padding:12px}
+  .ng-strip-text{flex-basis:0}
+  .ng-mini{width:60px;height:60px}
+  .ng-strip-more{flex-basis:100%;margin:0}
+  .ng-now{grid-template-columns:1fr;gap:16px;padding:20px}
+  .ng-big{width:170px;margin:0 auto}
+  .ng-grid{grid-template-columns:1fr 1fr;gap:28px 14px}
+  .ng-live{right:12px}
+  .ng-toast{grid-template-columns:88px 1fr;gap:12px;padding:12px 40px 12px 12px}
+}
+@media (prefers-reduced-motion:reduce){.ng-toast,.ng-toast img{animation:none}}
