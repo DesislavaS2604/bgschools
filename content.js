@@ -160,6 +160,384 @@ window.BSA_PUBLISHED={
  ],
  "resources": [
   {
+   "id": "uch-edno",
+   "title": "Един, една, едно",
+   "description": "За 1.–4. клас. Кога казваме „един“, „една“ и „едно“? Картинки, въпроси и малък лов на думи в стаята.",
+   "category": "Български език",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "1-4"
+   ],
+   "image": "assets/images/resources/uch-edno.jpg",
+   "link": "assets/resources/Uchenici_Edin_edna_edno.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Edin_edna_edno.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-balgarche",
+   "title": "Аз съм българче",
+   "description": "За 1.–4. клас. Стихотворението на Иван Вазов с обяснени думи, въпроси и движения.",
+   "category": "Литература",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "1-4"
+   ],
+   "image": "assets/images/resources/uch-balgarche.jpg",
+   "link": "assets/resources/Uchenici_Az_sam_balgarche.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Az_sam_balgarche.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-praznici",
+   "title": "Български празници",
+   "description": "За 1.–4. клас. Една година с обичаи от Сурва до Бъдни вечер и игра „Познай без думи“.",
+   "category": "Култура",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "1-4"
+   ],
+   "image": "assets/images/resources/uch-praznici.jpg",
+   "link": "assets/resources/Uchenici_Balgarski_praznici.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Balgarski_praznici.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-shevica",
+   "title": "Тайните на шевицата",
+   "description": "За 1.–4. клас. Какво разказват знаците, как работи огледалото и как да нарисуваш своя шевица.",
+   "category": "Култура",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "1-4"
+   ],
+   "image": "assets/images/resources/uch-shevica.jpg",
+   "link": "assets/resources/Uchenici_Taynite_na_shevicata.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Taynite_na_shevicata.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-gatanki",
+   "title": "Гатанки и мъдри думи",
+   "description": "За 1.–4. клас. Гатанки, скоропоговорки и пословици, които се познават и казват на глас.",
+   "category": "Любопитно",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "1-4"
+   ],
+   "image": "assets/images/resources/uch-gatanki.jpg",
+   "link": "assets/resources/Uchenici_Gatanki.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Gatanki.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-banica",
+   "title": "Баницата: чета и разбирам",
+   "description": "За 1.–4. клас. Кратка история за Мая, баба и кучето Шаро, с въпроси след нея.",
+   "category": "Български език",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "1-4"
+   ],
+   "image": "assets/images/resources/uch-banica.jpg",
+   "link": "assets/resources/Uchenici_Banicata.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Banicata.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-petar",
+   "title": "Хитър Петър и торбата с лъжите",
+   "description": "За 1.–4. клас. Народната приказка в картини, с въпроси и малък театър накрая.",
+   "category": "Литература",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "1-4"
+   ],
+   "image": "assets/images/resources/uch-petar.jpg",
+   "link": "assets/resources/Uchenici_Hitar_Petar.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Hitar_Petar.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-planini",
+   "title": "Планините на България: презентация",
+   "description": "За 5.–7. клас. Релефна карта, трите най-високи върха и въпроси с избираем отговор.",
+   "category": "География",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "5-7"
+   ],
+   "image": "assets/images/resources/uch-planini.jpg",
+   "link": "assets/resources/Uchenici_Planinite.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Planinite.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-reki",
+   "title": "Реките на България: презентация",
+   "description": "За 5.–7. клас. Карта на големите реки, пътят на Искър и задачи с километри.",
+   "category": "География",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "5-7"
+   ],
+   "image": "assets/images/resources/uch-reki.jpg",
+   "link": "assets/resources/Uchenici_Rekite.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Rekite.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-gradove",
+   "title": "Градовете на България: презентация",
+   "description": "За 5.–7. клас. Осем града на картата, гатанки и реклама за любим град.",
+   "category": "География",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "5-7"
+   ],
+   "image": "assets/images/resources/uch-gradove.jpg",
+   "link": "assets/resources/Uchenici_Gradovete.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Gradovete.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-zhivotni",
+   "title": "Дивата България: презентация",
+   "description": "За 5.–7. клас. Мечки, орли и делфини, картата на парковете и как се пази природата.",
+   "category": "География",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "5-7"
+   ],
+   "image": "assets/images/resources/uch-zhivotni.jpg",
+   "link": "assets/resources/Uchenici_Divata_Balgaria.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Divata_Balgaria.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-traki",
+   "title": "Траките: презентация",
+   "description": "За 5.–7. клас. Племена, съкровища и митове, с карта на находките и задача „Моят ритон“.",
+   "category": "История",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "5-7"
+   ],
+   "image": "assets/images/resources/uch-traki.jpg",
+   "link": "assets/resources/Uchenici_Trakite.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Trakite.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-kukeri",
+   "title": "Кукерите идват!",
+   "description": "За 5.–7. клас. Маските, звънците и героите в кукерската група, и къде по света има роднини на кукерите.",
+   "category": "Култура",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "5-7"
+   ],
+   "image": "assets/images/resources/uch-kukeri.jpg",
+   "link": "assets/resources/Uchenici_Kukerite.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Kukerite.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-horo",
+   "title": "Ритъмът на хорото: презентация",
+   "description": "За 5.–7. клас. Къси и дълги стъпки, ритми за пляскане и шестте стъпки на правото хоро.",
+   "category": "Култура",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "5-7"
+   ],
+   "image": "assets/images/resources/uch-horo.jpg",
+   "link": "assets/resources/Uchenici_Ritamat_na_horoto.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Ritamat_na_horoto.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-vremena",
+   "title": "Вчера, днес, утре: презентация",
+   "description": "За 5.–7. клас. Минало, сегашно и бъдеще време с въпроси и игра „Три истини“.",
+   "category": "Български език",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "5-7"
+   ],
+   "image": "assets/images/resources/uch-vremena.jpg",
+   "link": "assets/resources/Uchenici_Vchera_dnes_utre.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Vchera_dnes_utre.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-unesco",
+   "title": "Съкровищата на България в ЮНЕСКО: презентация",
+   "description": "За 5.–7. клас. Десетте места на картата, живите традиции и предложение за ново съкровище.",
+   "category": "Култура",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "5-7"
+   ],
+   "image": "assets/images/resources/uch-unesco.jpg",
+   "link": "assets/resources/Uchenici_UNESCO.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_UNESCO.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-bashtina",
+   "title": "Да се завърнеш в бащината къща: презентация",
+   "description": "За 8.–10. клас. Стихотворението на Димчо Дебелянов, непознатите думи, въпроси към текста и собствено писане.",
+   "category": "Литература",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "8-10"
+   ],
+   "image": "assets/images/resources/uch-bashtina.jpg",
+   "link": "assets/resources/Uchenici_Bashtinata_kashta.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Bashtinata_kashta.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-levski",
+   "title": "По стъпките на Левски: презентация",
+   "description": "За 8.–10. клас. Идеята за вътрешна организация, картата на живота му, неизяснените въпроси и дебат.",
+   "category": "История",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "8-10"
+   ],
+   "image": "assets/images/resources/uch-levski.jpg",
+   "link": "assets/resources/Uchenici_Levski.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Levski.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-stolici",
+   "title": "Столиците на България: презентация",
+   "description": "За 8.–10. клас. От Плиска до София: карта, години и гласуване в Учредителното събрание.",
+   "category": "История",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "8-10"
+   ],
+   "image": "assets/images/resources/uch-stolici.jpg",
+   "link": "assets/resources/Uchenici_Stolicite.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Stolicite.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-sledi",
+   "title": "Български следи по света: презентация",
+   "description": "За 8.–10. клас. Компютърът на Атанасов, киселото мляко, Антарктика и космосът на една карта.",
+   "category": "Любопитно",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "8-10"
+   ],
+   "image": "assets/images/resources/uch-sledi.jpg",
+   "link": "assets/resources/Uchenici_Balgarski_sledi.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_Balgarski_sledi.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
+   "id": "uch-mai24",
+   "title": "24 май: буквите, които променят света",
+   "description": "За 8.–10. клас. Глаголица и кирилица, как се ражда празникът и какво казва химнът.",
+   "category": "Любопитно",
+   "type": "PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "8-10"
+   ],
+   "image": "assets/images/resources/uch-mai24.jpg",
+   "link": "assets/resources/Uchenici_24_mai.pptx",
+   "viewLabel": "Преглед",
+   "downloadLink": "assets/resources/Uchenici_24_mai.pptx",
+   "downloadLabel": "Изтегли PPTX"
+  },
+  {
    "id": "res-balgarche",
    "title": "Аз съм българче",
    "description": "За 1.–4. клас. Стихотворението на Иван Вазов с обяснени думи, рими и лист „Моето стихотворение“, в който всяко дете разказва за себе си. С отговори за учителя.",
@@ -1419,5 +1797,5 @@ window.BSA_PUBLISHED={
    "email": ""
   }
  ],
- "revision": "2027-01-02T16:46:01.000Z"
+ "revision": "2027-01-02T16:58:20.000Z"
 };

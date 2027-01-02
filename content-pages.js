@@ -24,6 +24,132 @@ function compactPageNumbers(current,total){
 
 
 const RESOURCE_PREVIEWS={
+  "uch-edno":{
+    mode:"slides",
+    slides:Array.from({length:16},(_,index)=>`assets/previews/resources/uch-edno/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Edin_edna_edno.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-balgarche":{
+    mode:"slides",
+    slides:Array.from({length:14},(_,index)=>`assets/previews/resources/uch-balgarche/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Az_sam_balgarche.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-praznici":{
+    mode:"slides",
+    slides:Array.from({length:15},(_,index)=>`assets/previews/resources/uch-praznici/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Balgarski_praznici.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-shevica":{
+    mode:"slides",
+    slides:Array.from({length:13},(_,index)=>`assets/previews/resources/uch-shevica/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Taynite_na_shevicata.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-gatanki":{
+    mode:"slides",
+    slides:Array.from({length:15},(_,index)=>`assets/previews/resources/uch-gatanki/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Gatanki.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-banica":{
+    mode:"slides",
+    slides:Array.from({length:15},(_,index)=>`assets/previews/resources/uch-banica/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Banicata.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-petar":{
+    mode:"slides",
+    slides:Array.from({length:13},(_,index)=>`assets/previews/resources/uch-petar/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Hitar_Petar.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-planini":{
+    mode:"slides",
+    slides:Array.from({length:16},(_,index)=>`assets/previews/resources/uch-planini/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Planinite.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-reki":{
+    mode:"slides",
+    slides:Array.from({length:16},(_,index)=>`assets/previews/resources/uch-reki/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Rekite.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-gradove":{
+    mode:"slides",
+    slides:Array.from({length:15},(_,index)=>`assets/previews/resources/uch-gradove/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Gradovete.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-zhivotni":{
+    mode:"slides",
+    slides:Array.from({length:14},(_,index)=>`assets/previews/resources/uch-zhivotni/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Divata_Balgaria.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-traki":{
+    mode:"slides",
+    slides:Array.from({length:15},(_,index)=>`assets/previews/resources/uch-traki/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Trakite.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-kukeri":{
+    mode:"slides",
+    slides:Array.from({length:13},(_,index)=>`assets/previews/resources/uch-kukeri/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Kukerite.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-horo":{
+    mode:"slides",
+    slides:Array.from({length:13},(_,index)=>`assets/previews/resources/uch-horo/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Ritamat_na_horoto.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-vremena":{
+    mode:"slides",
+    slides:Array.from({length:16},(_,index)=>`assets/previews/resources/uch-vremena/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Vchera_dnes_utre.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-unesco":{
+    mode:"slides",
+    slides:Array.from({length:15},(_,index)=>`assets/previews/resources/uch-unesco/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_UNESCO.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-bashtina":{
+    mode:"slides",
+    slides:Array.from({length:15},(_,index)=>`assets/previews/resources/uch-bashtina/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Bashtinata_kashta.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-levski":{
+    mode:"slides",
+    slides:Array.from({length:14},(_,index)=>`assets/previews/resources/uch-levski/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Levski.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-stolici":{
+    mode:"slides",
+    slides:Array.from({length:13},(_,index)=>`assets/previews/resources/uch-stolici/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Stolicite.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-sledi":{
+    mode:"slides",
+    slides:Array.from({length:14},(_,index)=>`assets/previews/resources/uch-sledi/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_Balgarski_sledi.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
+  "uch-mai24":{
+    mode:"slides",
+    slides:Array.from({length:15},(_,index)=>`assets/previews/resources/uch-mai24/slide-${String(index+1).padStart(2,"0")}.jpg`),
+    download:"assets/resources/Uchenici_24_mai.pptx",
+    downloadLabel:"Изтегли PPTX"
+  },
   "res-balgarche":{
     mode:"document",
     pages:4,
