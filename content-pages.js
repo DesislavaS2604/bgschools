@@ -311,7 +311,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       audienceTabs.innerHTML=RESOURCE_AUDIENCES.map(item=>`
         <button class="resource-audience-tab ${item.id===activeAudience?"active":""}" type="button" data-audience="${escapeHtml(item.id)}">
           <span class="resource-audience-icon">${iconSvg(item.icon)}</span>
-          <span><strong>${escapeHtml(resourceAudienceLabel(item.id))}</strong><small>${item.id==="teachers"?"Методически и готови материали":item.id==="students"?"Самостоятелна работа и упражнения":"Игрово и визуално учене"}</small></span>
+          <span><strong>${escapeHtml(resourceAudienceLabel(item.id))}</strong><small>${item.id==="teachers"?"Методически и готови материали":item.id==="students"?"Самостоятелна работа и упражнения":item.id==="games"?"Играй онлайн или отпечатай":"Игрово и визуално учене"}</small></span>
         </button>`).join("");
     }
 
@@ -328,7 +328,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       `).join(""):"";
       if(subjectLabel) subjectLabel.textContent=showSubjects
         ? `${resourceAudienceLabel(activeAudience)} · ${resourceCategoryLabel(activeCategory)}`
-        : `${resourceAudienceLabel(activeAudience)} · Всички материали`;
+        : `${resourceAudienceLabel(activeAudience)} · ${activeAudience==="games"?"Всички игри":"Всички материали"}`;
     }
 
     function updateUrl(){
@@ -347,6 +347,8 @@ document.addEventListener("DOMContentLoaded",()=>{
         return;
       }
       const audienceItems=(data.resources||[]).filter(item=>resourceMatchesAudience(item,activeAudience));
+      /* В „Игри“ първо са игрите, които се играят направо в браузъра. */
+      if(activeAudience==="games") audienceItems.sort((a,b)=>/\.html/.test(b.link||"")-/\.html/.test(a.link||""));
       const items=activeCategory==="Всички"
         ? audienceItems
         : audienceItems.filter(item=>item.category===activeCategory);

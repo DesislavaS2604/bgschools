@@ -1624,6 +1624,7 @@ function escapeHtml(value=""){
 }
 
 const UI_ICONS={
+  gamepad:'<path d="M7 7h10a5 5 0 0 1 4.9 6l-.7 3.3a2.6 2.6 0 0 1-4.6 1L15 15.5H9l-1.6 1.8a2.6 2.6 0 0 1-4.600-1L2.1 13A5 5 0 0 1 7 7z"/><path d="M8 9.5v3M6.5 11h3M15.5 10v.01M17.5 12v.01"/>',
   book:`<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/>`,
   check:`<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16.5 8.5"/>`,
   handshake:`<path d="m8 11 2.2-2.2a2 2 0 0 1 2.8 0l3.7 3.7a2 2 0 0 1 0 2.8l-2.1 2.1a2 2 0 0 1-2.8 0L8 13.6"/><path d="m3 9 4-4 3 3-4 4z"/><path d="m21 9-4-4-3 3 4 4z"/><path d="m8.5 15.5 1 1"/><path d="m11 17.5 1 1"/>`,
@@ -1758,7 +1759,8 @@ const RESOURCE_SUBJECTS=["Всички","Български език","Лите�
 const RESOURCE_AUDIENCES=[
   {id:"teachers",icon:"book",bg:"За учители",en:"For Teachers",es:"Para docentes",it:"Per insegnanti",el:"Για εκπαιδευτικούς"},
   {id:"students",icon:"users",bg:"За ученици",en:"For Students",es:"Para estudiantes",it:"Per studenti",el:"Για μαθητές"},
-  {id:"young",icon:"lightbulb",bg:"За най-малките",en:"For Young Learners",es:"Para los más pequeños",it:"Per i più piccoli",el:"Για τους μικρότερους"}
+  {id:"young",icon:"lightbulb",bg:"За най-малките",en:"For Young Learners",es:"Para los más pequeños",it:"Per i più piccoli",el:"Για τους μικρότερους"},
+  {id:"games",icon:"gamepad",bg:"Игри",en:"Games",es:"Juegos",it:"Giochi",el:"Παιχνίδια"}
 ];
 const RESOURCE_AUDIENCE_BY_ID={
   r1:["teachers"],

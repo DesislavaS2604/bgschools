@@ -243,7 +243,8 @@ window.BSA_PUBLISHED={
    "category": "Любопитно",
    "type": "PPTX",
    "audiences": [
-    "teachers"
+    "teachers",
+    "games"
    ],
    "image": "assets/images/resources/viktorina.jpg",
    "link": "assets/resources/Vyarno_li_e_viktorina.pptx",
@@ -289,7 +290,8 @@ window.BSA_PUBLISHED={
    "type": "PDF за печат",
    "audiences": [
     "teachers",
-    "young"
+    "young",
+    "games"
    ],
    "image": "assets/images/resources/igra.jpg",
    "link": "assets/resources/Golyamoto_pateshestvie_nastolna_igra.pdf",
@@ -334,7 +336,8 @@ window.BSA_PUBLISHED={
    "category": "История",
    "type": "PDF за печат",
    "audiences": [
-    "teachers"
+    "teachers",
+    "games"
    ],
    "image": "assets/images/resources/vreme.jpg",
    "link": "assets/resources/Podredi_vremeto_karti.pdf",
@@ -408,7 +411,8 @@ window.BSA_PUBLISHED={
    "audiences": [
     "young",
     "students",
-    "teachers"
+    "teachers",
+    "games"
    ]
   },
   {
@@ -423,7 +427,8 @@ window.BSA_PUBLISHED={
    "audiences": [
     "young",
     "students",
-    "teachers"
+    "teachers",
+    "games"
    ]
   },
   {
@@ -438,7 +443,8 @@ window.BSA_PUBLISHED={
    "audiences": [
     "young",
     "students",
-    "teachers"
+    "teachers",
+    "games"
    ]
   },
   {
@@ -1119,5 +1125,5 @@ window.BSA_PUBLISHED={
    "email": ""
   }
  ],
- "revision": "2026-12-31T11:14:19.000Z"
+ "revision": "2027-01-02T15:34:40.000Z"
 };

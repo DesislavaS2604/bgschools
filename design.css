@@ -859,3 +859,7 @@ html body:not(#_) .resource-preview-header{padding-right:84px}
   html body:not(#_) .resource-preview-figure{grid-column:1/-1}
   html body:not(#_) .resource-preview-figure img{border-radius:8px;max-height:52vh}
 }
+
+/* Четвърти раздел в ресурсите: „Игри“ */
+@media(min-width:761px){html body:not(#_) .resource-audience-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){html body:not(#_) .resource-audience-tabs{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1240px}}
