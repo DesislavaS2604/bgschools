@@ -1762,12 +1762,22 @@ const RESOURCE_AUDIENCES=[
   {id:"young",icon:"lightbulb",bg:"За най-малките",en:"For Young Learners",es:"Para los más pequeños",it:"Per i più piccoli",el:"Για τους μικρότερους"},
   {id:"games",icon:"gamepad",bg:"Игри",en:"Games",es:"Juegos",it:"Giochi",el:"Παιχνίδια"}
 ];
+/* Класовете в „За ученици“. Записват се в полето grades на ресурса. */
+const RESOURCE_GRADES=[
+  {id:"1-4",bg:"1.–4. клас",en:"Grades 1–4",es:"Cursos 1–4",it:"Classi 1–4",el:"Τάξεις 1–4"},
+  {id:"5-7",bg:"5.–7. клас",en:"Grades 5–7",es:"Cursos 5–7",it:"Classi 5–7",el:"Τάξεις 5–7"},
+  {id:"8-10",bg:"8.–10. клас",en:"Grades 8–10",es:"Cursos 8–10",it:"Classi 8–10",el:"Τάξεις 8–10"}
+];
+function resourceGradeLabel(id,lang=getLang()){
+  const item=RESOURCE_GRADES.find(x=>x.id===id);
+  return item?.[lang]||item?.bg||id;
+}
 const RESOURCE_AUDIENCE_BY_ID={
   r1:["teachers"],
-  r2:["teachers"],
+  r2:["students"],
   r3:["young"],
   r4:["teachers"],
-  r5:["teachers"],
+  r5:["students"],
   r6:["young"]
 };
 function resourceAudienceLabel(id,lang=getLang()){
@@ -1888,14 +1898,14 @@ function renderShell(){
                 ${item.resourceGroups?`
                   <div class="submenu resource-audience-menu simplified-resource-menu">
                     <a class="resource-menu-all" href="resources.html">${escapeHtml(resourceCategoryLabel("Всички"))} ${escapeHtml(t("resources").toLowerCase())}</a>
-                    ${item.resourceGroups.map(group=>group.id==="teachers"?`
+                    ${item.resourceGroups.map(group=>group.id==="teachers"||group.id==="students"?`
                       <div class="resource-flyout-item teacher-resource-flyout">
                         <a class="resource-audience-link simple-link" href="resources.html?audience=${encodeURIComponent(group.id)}">
                           <span>${escapeHtml(resourceAudienceLabel(group.id))}</span><span class="resource-flyout-caret" aria-hidden="true">→</span>
                         </a>
                         <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="${escapeHtml(resourceAudienceLabel(group.id))}"><span class="nav-caret" aria-hidden="true"></span></button>
                         <div class="resource-submenu-flyout">
-                          ${resourceCategories.map((category,index)=>`<a style="--flyout-index:${index}" href="resources.html?audience=teachers${category!=="Всички"?`&category=${encodeURIComponent(category)}`:""}">${escapeHtml(resourceCategoryLabel(category))}</a>`).join("")}
+                          ${group.id==="students"?RESOURCE_GRADES.map((grade,index)=>`<a style="--flyout-index:${index}" href="resources.html?audience=students&grade=${grade.id}">${escapeHtml(resourceGradeLabel(grade.id))}</a>`).join(""):resourceCategories.map((category,index)=>`<a style="--flyout-index:${index}" href="resources.html?audience=teachers${category!=="Всички"?`&category=${encodeURIComponent(category)}`:""}">${escapeHtml(resourceCategoryLabel(category))}</a>`).join("")}
                         </div>
                       </div>`:`
                       <a class="resource-audience-link simple-link no-flyout" href="resources.html?audience=${encodeURIComponent(group.id)}">

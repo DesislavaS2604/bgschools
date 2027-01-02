@@ -264,6 +264,7 @@ function fillFormExtras(collection,item){
   if(collection==="resources"){
     const chosen=item?(item.audiences||RESOURCE_AUDIENCE_BY_ID[item.id]||["teachers"]):["teachers"];
     document.querySelectorAll('#resourceForm [name="audiences"]').forEach(box=>{ box.checked=chosen.includes(box.value); });
+    document.querySelectorAll('#resourceForm [name="grades"]').forEach(box=>{ box.checked=(item?.grades||[]).includes(box.value); });
     setFormValue(document.getElementById("resourceForm"),"downloadLink",item?.secondaryLink||item?.downloadLink||"");
     setFormValue(document.getElementById("resourceForm"),"downloadLabel",item?.secondaryLabel||item?.downloadLabel||"");
   }

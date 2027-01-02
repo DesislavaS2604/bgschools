@@ -227,7 +227,6 @@ window.BSA_PUBLISHED={
    "category": "Български език",
    "type": "PDF за печат",
    "audiences": [
-    "teachers",
     "games"
    ],
    "image": "assets/images/resources/razgovor.jpg",
@@ -243,8 +242,7 @@ window.BSA_PUBLISHED={
    "category": "История",
    "type": "PDF",
    "audiences": [
-    "teachers",
-    "students"
+    "teachers"
    ],
    "image": "assets/images/resources/levski.jpg",
    "link": "assets/resources/Po_stapkite_na_Levski.pdf",
@@ -259,8 +257,7 @@ window.BSA_PUBLISHED={
    "category": "История",
    "type": "PDF",
    "audiences": [
-    "teachers",
-    "students"
+    "teachers"
    ],
    "image": "assets/images/resources/traki.jpg",
    "link": "assets/resources/Trakite.pdf",
@@ -275,8 +272,7 @@ window.BSA_PUBLISHED={
    "category": "География",
    "type": "PDF",
    "audiences": [
-    "teachers",
-    "students"
+    "teachers"
    ],
    "image": "assets/images/resources/gradove.jpg",
    "link": "assets/resources/Gradovete_na_Balgaria.pdf",
@@ -291,8 +287,7 @@ window.BSA_PUBLISHED={
    "category": "География",
    "type": "PDF",
    "audiences": [
-    "teachers",
-    "students"
+    "teachers"
    ],
    "image": "assets/images/resources/zhivotni.jpg",
    "link": "assets/resources/Divata_Balgaria.pdf",
@@ -308,8 +303,7 @@ window.BSA_PUBLISHED={
    "type": "PDF",
    "audiences": [
     "teachers",
-    "young",
-    "students"
+    "young"
    ],
    "image": "assets/images/resources/shevici.jpg",
    "link": "assets/resources/Taynite_na_shevicata.pdf",
@@ -324,8 +318,7 @@ window.BSA_PUBLISHED={
    "category": "Култура",
    "type": "PDF",
    "audiences": [
-    "teachers",
-    "students"
+    "teachers"
    ],
    "image": "assets/images/resources/horo.jpg",
    "link": "assets/resources/Ritamat_na_horoto.pdf",
@@ -341,8 +334,7 @@ window.BSA_PUBLISHED={
    "type": "PDF",
    "audiences": [
     "teachers",
-    "young",
-    "students"
+    "young"
    ],
    "image": "assets/images/resources/gatanki.jpg",
    "link": "assets/resources/Gatanki_i_skoropogovorki.pdf",
@@ -357,8 +349,6 @@ window.BSA_PUBLISHED={
    "category": "Любопитно",
    "type": "PDF за печат",
    "audiences": [
-    "teachers",
-    "young",
     "games"
    ],
    "image": "assets/images/resources/bingo.jpg",
@@ -451,7 +441,6 @@ window.BSA_PUBLISHED={
    "category": "Любопитно",
    "type": "PPTX",
    "audiences": [
-    "teachers",
     "games"
    ],
    "image": "assets/images/resources/viktorina.jpg",
@@ -497,8 +486,6 @@ window.BSA_PUBLISHED={
    "category": "География",
    "type": "PDF за печат",
    "audiences": [
-    "teachers",
-    "young",
     "games"
    ],
    "image": "assets/images/resources/igra.jpg",
@@ -514,13 +501,17 @@ window.BSA_PUBLISHED={
    "category": "География",
    "type": "PPTX",
    "audiences": [
-    "teachers"
+    "students"
    ],
    "image": "assets/images/resources/kosmos.jpg",
    "link": "assets/resources/Balgaria_ot_kosmosa.pptx",
    "viewLabel": "Преглед",
    "downloadLink": "assets/resources/Balgaria_ot_kosmosa.pptx",
-   "downloadLabel": "Изтегли PPTX"
+   "downloadLabel": "Изтегли PPTX",
+   "grades": [
+    "5-7",
+    "8-10"
+   ]
   },
   {
    "id": "res-stolici",
@@ -544,7 +535,6 @@ window.BSA_PUBLISHED={
    "category": "История",
    "type": "PDF за печат",
    "audiences": [
-    "teachers",
     "games"
    ],
    "image": "assets/images/resources/vreme.jpg",
@@ -605,7 +595,14 @@ window.BSA_PUBLISHED={
    "link": "assets/resources/Balgarski_tradicii_i_praznici_interaktivna_prezentacia.pptx",
    "viewLabel": "Преглед",
    "downloadLink": "assets/resources/Balgarski_tradicii_i_praznici_interaktivna_prezentacia.pptx",
-   "downloadLabel": "Изтегли PPTX"
+   "downloadLabel": "Изтегли PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "1-4",
+    "5-7"
+   ]
   },
   {
    "id": "r3",
@@ -617,9 +614,6 @@ window.BSA_PUBLISHED={
    "viewLabel": "Отвори",
    "image": "assets/images/resources/igri-azbuka.jpg",
    "audiences": [
-    "young",
-    "students",
-    "teachers",
     "games"
    ]
   },
@@ -633,9 +627,6 @@ window.BSA_PUBLISHED={
    "link": "igri.html#besenica",
    "viewLabel": "Играй",
    "audiences": [
-    "young",
-    "students",
-    "teachers",
     "games"
    ]
   },
@@ -649,9 +640,6 @@ window.BSA_PUBLISHED={
    "link": "igri.html#dumi",
    "viewLabel": "Играй",
    "audiences": [
-    "young",
-    "students",
-    "teachers",
     "games"
    ]
   },
@@ -665,9 +653,6 @@ window.BSA_PUBLISHED={
    "link": "igri.html#dvoiki",
    "viewLabel": "Играй",
    "audiences": [
-    "young",
-    "students",
-    "teachers",
     "games"
    ]
   },
@@ -681,9 +666,6 @@ window.BSA_PUBLISHED={
    "link": "igri.html#tarsene",
    "viewLabel": "Играй",
    "audiences": [
-    "young",
-    "students",
-    "teachers",
     "games"
    ]
   },
@@ -697,9 +679,6 @@ window.BSA_PUBLISHED={
    "link": "igri.html#rod",
    "viewLabel": "Играй",
    "audiences": [
-    "young",
-    "students",
-    "teachers",
     "games"
    ]
   },
@@ -713,8 +692,6 @@ window.BSA_PUBLISHED={
    "link": "igri.html#karta",
    "viewLabel": "Играй",
    "audiences": [
-    "students",
-    "teachers",
     "games"
    ]
   },
@@ -728,8 +705,6 @@ window.BSA_PUBLISHED={
    "link": "igri.html#vreme",
    "viewLabel": "Играй",
    "audiences": [
-    "students",
-    "teachers",
     "games"
    ]
   },
@@ -743,9 +718,6 @@ window.BSA_PUBLISHED={
    "link": "igri.html#znamena",
    "viewLabel": "Играй",
    "audiences": [
-    "young",
-    "students",
-    "teachers",
     "games"
    ]
   },
@@ -759,8 +731,6 @@ window.BSA_PUBLISHED={
    "link": "igri.html#pateshestvie",
    "viewLabel": "Играй",
    "audiences": [
-    "students",
-    "teachers",
     "games"
    ]
   },
@@ -774,7 +744,14 @@ window.BSA_PUBLISHED={
    "link": "assets/resources/Interaktiven_urok_Balgarski_vazrozhdentsi.pptx",
    "viewLabel": "Преглед",
    "downloadLink": "assets/resources/Interaktiven_urok_Balgarski_vazrozhdentsi.pptx",
-   "downloadLabel": "Изтегли PPTX"
+   "downloadLabel": "Изтегли PPTX",
+   "audiences": [
+    "students"
+   ],
+   "grades": [
+    "5-7",
+    "8-10"
+   ]
   },
   {
    "id": "r6",
@@ -1442,5 +1419,5 @@ window.BSA_PUBLISHED={
    "email": ""
   }
  ],
- "revision": "2027-01-02T16:04:41.000Z"
+ "revision": "2027-01-02T16:46:01.000Z"
 };

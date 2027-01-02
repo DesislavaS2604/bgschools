@@ -362,6 +362,7 @@ function startAdmin(data){
       link,
       ownFile:Boolean(current?.ownFile||(current&&link!==(current.link||"#"))),
       audiences,
+      grades:f.getAll("grades"),
       downloadLink:downloadFile||f.get("downloadLink")||"",
       viewLabel:f.get("viewLabel")||"",
       downloadLabel:f.get("downloadLabel")||"",

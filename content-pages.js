@@ -390,6 +390,8 @@ document.addEventListener("DOMContentLoaded",()=>{
     const requestedAudience=resourceParams.get("audience")||"teachers";
     let activeCategory=requestedCategory==="Събития"?"Любопитно":requestedCategory;
     let activeAudience=RESOURCE_AUDIENCES.some(item=>item.id===requestedAudience)?requestedAudience:"teachers";
+    const requestedGrade=resourceParams.get("grade");
+    let activeGrade=RESOURCE_GRADES.some(item=>item.id===requestedGrade)?requestedGrade:"";
     const preferredCategories=[...RESOURCE_SUBJECTS];
     const extraCategories=[...new Set((data.resources||[])
       .map(item=>item.category)
@@ -402,18 +404,25 @@ document.addEventListener("DOMContentLoaded",()=>{
       audienceTabs.innerHTML=RESOURCE_AUDIENCES.map(item=>`
         <button class="resource-audience-tab ${item.id===activeAudience?"active":""}" type="button" data-audience="${escapeHtml(item.id)}">
           <span class="resource-audience-icon">${iconSvg(item.icon)}</span>
-          <span><strong>${escapeHtml(resourceAudienceLabel(item.id))}</strong><small>${item.id==="teachers"?"Методически и готови материали":item.id==="students"?"Самостоятелна работа и упражнения":item.id==="games"?"Играй онлайн или отпечатай":"Игрово и визуално учене"}</small></span>
+          <span><strong>${escapeHtml(resourceAudienceLabel(item.id))}</strong><small>${item.id==="teachers"?"Методически и готови материали":item.id==="students"?"Презентации по класове":item.id==="games"?"Играй онлайн или отпечатай":"Игрово и визуално учене"}</small></span>
         </button>`).join("");
     }
 
     function syncSubjectPanel(){
-      const showSubjects=activeAudience==="teachers";
-      if(subjectPanel) subjectPanel.hidden=!showSubjects;
-      if(!showSubjects) activeCategory="Всички";
+      if(subjectPanel) subjectPanel.hidden=activeAudience!=="teachers"&&activeAudience!=="students";
+      if(activeAudience!=="teachers") activeCategory="Всички";
+      if(activeAudience!=="students") activeGrade="";
     }
 
     function renderCategories(){
       const showSubjects=activeAudience==="teachers";
+      if(activeAudience==="students"){
+        bar.innerHTML=["",...RESOURCE_GRADES.map(item=>item.id)].map(grade=>`
+        <button class="filter-btn ${grade===activeGrade?"active":""}" aria-pressed="${grade===activeGrade}" data-grade="${grade}">${escapeHtml(grade?resourceGradeLabel(grade):resourceCategoryLabel("Всички"))}</button>
+      `).join("");
+        if(subjectLabel) subjectLabel.textContent=`${resourceAudienceLabel("students")} · ${activeGrade?resourceGradeLabel(activeGrade):resourceCategoryLabel("Всички")}`;
+        return;
+      }
       bar.innerHTML=showSubjects?categories.map(category=>`
         <button class="filter-btn ${category===activeCategory?"active":""}" data-cat="${escapeHtml(category)}">${escapeHtml(resourceCategoryLabel(category))}</button>
       `).join(""):"";
@@ -427,20 +436,26 @@ document.addEventListener("DOMContentLoaded",()=>{
       const params=new URLSearchParams();
       params.set("audience",activeAudience);
       if(activeCategory!=="Всички") params.set("category",activeCategory);
+      if(activeGrade) params.set("grade",activeGrade);
       history.replaceState(null,"",`${currentFile}?${params.toString()}`);
     }
 
     function render(){
       syncSubjectPanel();
-      if(activeAudience==="students"&&!(data.resources||[]).some(item=>resourceMatchesAudience(item,"students"))){
-        grid.innerHTML=`<div class="resource-coming-soon card"><span class="resource-coming-icon">${iconSvg("lightbulb")}</span><h3>Очаквайте скоро!</h3><p>Подготвяме специални материали за самостоятелна работа и упражнения за ученици.</p></div>`;
+      if(activeAudience==="students"&&!(data.resources||[]).some(item=>resourceMatchesAudience(item,"students")&&(!activeGrade||(item.grades||[]).includes(activeGrade)))){
+        grid.innerHTML=`<div class="resource-coming-soon card"><span class="resource-coming-icon">${iconSvg("lightbulb")}</span><h3>Очаквайте скоро!</h3><p>Подготвяме презентации за тези класове.</p></div>`;
         hydrateIcons(document);
         return;
       }
       const audienceItems=(data.resources||[]).filter(item=>resourceMatchesAudience(item,activeAudience));
       /* В „Игри“ първо са игрите, които се играят направо в браузъра. */
       if(activeAudience==="games") audienceItems.sort((a,b)=>/\.html/.test(b.link||"")-/\.html/.test(a.link||""));
-      const items=activeCategory==="Всички"
+      /* „За ученици“ е подредено по класове, от най-малките към най-големите. */
+      const gradeOrder=item=>{ const at=RESOURCE_GRADES.findIndex(grade=>(item.grades||[]).includes(grade.id)); return at<0?RESOURCE_GRADES.length:at; };
+      if(activeAudience==="students") audienceItems.sort((a,b)=>gradeOrder(a)-gradeOrder(b));
+      const items=activeGrade
+        ? audienceItems.filter(item=>(item.grades||[]).includes(activeGrade))
+        : activeCategory==="Всички"
         ? audienceItems
         : audienceItems.filter(item=>item.category===activeCategory);
 
@@ -478,7 +493,7 @@ document.addEventListener("DOMContentLoaded",()=>{
           <article class="card resource-card anchor-card ${image?"has-image":""}" id="resource-${escapeHtml(item.id)}">
             ${image?`<div class="resource-card-media"><img src="${escapeHtml(image)}" alt="Преглед на ${escapeHtml(item.title)}" loading="lazy"></div>`:""}
             <div class="resource-card-body">
-              <span class="tag">${escapeHtml(resourceCategoryLabel(item.category))}</span>
+              <div class="resource-tags"><span class="tag">${escapeHtml(resourceCategoryLabel(item.category))}</span>${activeAudience==="students"?(item.grades||[]).map(grade=>`<span class="tag resource-grade">${escapeHtml(resourceGradeLabel(grade))}</span>`).join(""):""}</div>
               <h3>${escapeHtml(item.title)}</h3>
               <p>${escapeHtml(item.description)}</p>
               <div class="meta resource-format"><span>Формат: ${escapeHtml(item.type)}</span></div>
@@ -497,6 +512,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(!button) return;
       activeAudience=button.dataset.audience;
       activeCategory="Всички";
+      activeGrade="";
       renderAudienceTabs();
       renderCategories();
       updateUrl();
@@ -506,6 +522,14 @@ document.addEventListener("DOMContentLoaded",()=>{
     bar.addEventListener("click",event=>{
       const button=event.target.closest(".filter-btn");
       if(!button) return;
+      if(button.dataset.grade!==undefined){
+        activeGrade=button.dataset.grade;
+        renderCategories();
+        bar.querySelector(".filter-btn.active")?.focus({preventScroll:true});
+        updateUrl();
+        render();
+        return;
+      }
       activeCategory=button.dataset.cat;
       bar.querySelectorAll(".filter-btn").forEach(item=>item.classList.toggle("active",item===button));
       if(subjectLabel) subjectLabel.textContent=`${resourceAudienceLabel(activeAudience)} · ${resourceCategoryLabel(activeCategory)}`;

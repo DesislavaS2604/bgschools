@@ -863,3 +863,8 @@ html body:not(#_) .resource-preview-header{padding-right:84px}
 /* Четвърти раздел в ресурсите: „Игри“ */
 @media(min-width:761px){html body:not(#_) .resource-audience-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1100px){html body:not(#_) .resource-audience-tabs{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1240px}}
+
+/* Клас върху картите в „За ученици“ */
+html body:not(#_) .tag.resource-grade{background:var(--green)!important;color:#fff!important}
+.resource-tags{display:flex;flex-wrap:wrap;gap:6px}
+html body:not(#_) .resource-audience-heading p{text-align:center!important}
